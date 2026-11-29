@@ -176,6 +176,7 @@ footer{border-top-color:var(--line)}
     <li><a href="#/clinical" data-p="clinical">Clinical</a></li>
     <li><a href="#/publications" data-p="publications">Publications</a></li>
     <li><a href="#/involvement" data-p="involvement">Leadership</a></li>
+    <li><a href="#/projects" data-p="projects">Projects</a></li>
     <li><a href="Karthikeya_Kusuma_CV.pdf" target="_blank" rel="noopener">CV</a></li>
     <li><a class="ext" href="portfolio.html">Portfolio <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></a></li>
   </ul></nav>
@@ -192,6 +193,7 @@ footer{border-top-color:var(--line)}
     <li><a href="#/research"><span class="k">Health research</span><span class="d">Lipidomics from a randomized trial (1,444 lipids, 107+ participants) at Fred Hutch, plus maternal viral load and gun violence data pipelines in R<span class="go">See health research</span></span></a></li>
     <li><a href="#/clinical"><span class="k">Clinical</span><span class="d">2,000+ hours in a neurology clinic, assisting 15+ neurologists across 1,000+ patients and 200+ neurological exams<span class="go">See clinical work</span></span></a></li>
     <li><a href="#/publications"><span class="k">Publications</span><span class="d">One paper published in PLOS ONE (2026) and five more in preparation or in progress<span class="go">See publications and talks</span></span></a></li>
+    <li><a href="#/projects"><span class="k">Projects</span><span class="d">Interatomic potential benchmarks, a hydrogel design model, protein nanocages, and write-ups from my research, outreach, and communication work<span class="go">See projects</span></span></a></li>
     <li><a href="#/involvement"><span class="k">Leadership</span><span class="d">Co-Director of Education for U-District Street Medicine from Sept 2025 to March 2026, leading a team of 40<span class="go">See leadership and outreach</span></span></a></li>
   </ul>
   <div class="sub2">Education</div>
@@ -204,8 +206,6 @@ footer{border-top-color:var(--line)}
   <h2 class="pt">Computation and ML</h2>
   <p class="key"><span class="mk">&#9679;</span> Resulted in a published paper &nbsp;&nbsp; <span class="mk">&#9675;</span> Paper in preparation &nbsp;&nbsp; No symbol: no paper yet. Click an underlined title to see its paper in <a href="#/publications">Publications</a>.</p>
   <div id="s-computation"></div>
-  <div class="sub2">Projects</div>
-  <div id="s-projects"></div>
 </main>
 
 <main id="p-research" class="page" data-title="Health research">
@@ -249,6 +249,15 @@ footer{border-top-color:var(--line)}
   <div id="s-leadership"></div>
 </main>
 
+<main id="p-projects" class="page" data-title="Projects">
+  <h2 class="pt">Projects</h2>
+  <p class="lead">Things I have built, analyzed, written, and run. Each one links to a longer write-up in my <a href="portfolio.html#g-projects">portfolio</a>.</p>
+  <div class="sub2">Computation and ML</div>
+  <div id="s-projects"></div>
+  <div class="sub2">Research, outreach, and communication</div>
+  <div id="s-other"></div>
+</main>
+
 <footer>Seattle, WA. <a href="#/">Home</a> &nbsp;/&nbsp; <a href="Karthikeya_Kusuma_CV.pdf" target="_blank" rel="noopener">CV</a></footer>
 </div>
 
@@ -287,7 +296,19 @@ function body(e){
 });
 (function(){var out="";P.forEach(function(p){out+='<div class="item"><div class="when">2026</div><div class="what"><div class="t">'+(p.g?'<a href="'+p.g+'">'+p.t+'</a>':p.t)+'</div><div class="o">'+p.k+'</div><p>'+hl(p.b[0])+'</p>'+pl(p)+'</div></div>';});document.getElementById("s-projects").innerHTML=out;})();
 
-var pages=["home","computation","research","clinical","publications","involvement"];
+(function(){
+  var O=[
+    ["2025 to 2026","Diet and Lipid Signatures in a Colorectal Cancer Prevention Trial","Lampe Lab, Fred Hutchinson Cancer Center","act-research-assistant-lampe-lab-aug-2025"],
+    ["2025","Linking Gun Violence Incident Data to Hospital Patient Records","Firearm Injury and Policy Research Program, UW School of Public Health","act-research-assistant-firearm-injury-and-policy-research-program-jul-2025"],
+    ["2026","Designing Microfluidic Devices to Capture Single Cancer Cells","Yang Lab, UW Materials Science and Engineering","act-research-assistant-yang-baker-lab-mar-2026"],
+    ["2025 to 2026","Bringing Health Resources to People Experiencing Homelessness","U-District Street Medicine: resource pamphlet and community podcast","act-co-director-of-education-u-district-street-medicine-sep-2025"],
+    ["2024 to 2025","Running a Science Education Platform With 25,000+ Followers","NeuroNotebook: social media and editing","act-social-media-manager-and-editor-neuronotebook-jul-2024"],
+    ["2026","Helping High School Students Navigate College and Financial Aid","Decatur Career Center posters and resource pages","act-college-and-career-readiness-assistant-intern-dream-project-sep-2026"]
+  ];
+  document.getElementById("s-other").innerHTML=O.map(function(o){return '<div class="item"><div class="when">'+o[0]+'</div><div class="what"><div class="t">'+o[1]+'</div><div class="o">'+o[2]+'</div><div><a class="pl" href="portfolio.html#'+o[3]+'">'+FOLDER+'<span>See portfolio</span></a></div></div></div>';}).join("");
+})();
+
+var pages=["home","computation","research","clinical","publications","involvement","projects"];
 function route(){
   var parts=location.hash.replace(/^#\/?/,"").split("/");
   var p=parts[0]||"home";
