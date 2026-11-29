@@ -55,10 +55,18 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:18px 0 48px;colo
 .eow .meta b{display:block;color:var(--ink);font-weight:700;margin-bottom:2px}
 .eow h3{font-family:Georgia,"Times New Roman",serif;font-size:1.3rem;font-weight:400;line-height:1.3;margin:0 0 12px;letter-spacing:-.005em}
 .eow p{margin:0 0 13px;max-width:68ch;font-size:.98rem;line-height:1.65}
-.art{margin:16px 0 0;padding:12px 14px;border:1px solid var(--line);background:#fffdf9;max-width:68ch}
-.art .ty{font-size:.76rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.art a{font-family:Georgia,serif;font-size:1.02rem}
+.art{position:relative;margin:16px 0 0;padding:14px 44px 14px 16px;border:1px solid var(--line);border-left:3px solid var(--line);background:#fffdf9;max-width:68ch;transition:border-color .15s,background .15s}
+.art:hover{border-left-color:var(--accent);background:#fff}
+.art .ty{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.art a{font-family:Georgia,serif;font-size:1.04rem}
+.art a::after{content:"";position:absolute;inset:0}
+.art::after{content:"\2197";position:absolute;right:16px;top:12px;color:var(--muted);font-size:1.1rem;transition:color .15s}
+.art:hover::after{color:var(--accent)}
 .art p{margin:4px 0 0;color:#4a463f;font-size:.9rem}
+.lead2{color:var(--muted);margin:6px 0 0}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:16px}
+.agrid .art{margin:0;max-width:none;display:flex;flex-direction:column}
+.agrid .from{margin-top:auto;padding-top:8px;font-size:.78rem;color:var(--muted)}
 figure{margin:16px 0 0;max-width:68ch}
 figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line)}
 figure.tall{max-width:380px}
@@ -119,7 +127,8 @@ section h2{margin-top:0}
     <div><b>Health advocacy and outreach</b><ul><li><a href="#eow-college-access">Helping High School Students Navigate College and Financial Aid Applications</a></li></ul></div>
   </div>
   <div class="jump" id="jump"></div>
-  <div id="out"></div>
+  <section id="artifacts"><h2>Artifacts</h2><p class="lead2">Documents, posters, and posts from my work. Each one opens in a new tab.</p><div class="agrid" id="agrid"></div></section>
+<div id="out"></div>
 
 <template id="tpl-eow-site-tours" data-cat="Professional communication">
         <h4>Connecting Teachers to Local Science Workplaces Through Site Tours</h4>
@@ -158,12 +167,15 @@ section h2{margin-top:0}
         <figure class="tall"><a href="portfolio/decatur-guaranteed-admission-flyer.jpg"><img src="portfolio/decatur-guaranteed-admission-flyer.jpg" alt="Flyer for Federal Way seniors explaining that Washington colleges including Central Washington, Eastern Washington, Evergreen State, Washington State, and Western Washington guarantee admission with a 3.0 GPA" loading="lazy" width="1000" height="1294"></a><figcaption>Flyer for Federal Way seniors explaining which Washington colleges guarantee admission at a 3.0 GPA, with a QR code to the full list.</figcaption></figure>
         <div class="art"><div class="ty">Artifact</div><a href="https://app.notion.com/p/Decatur-Career-Center-Poster-Links-40edfd62e3398197ab78c2464b7938db" target="_blank" rel="noopener">Decatur Career Center: Poster Links</a><p>Each poster at the Career Center has a QR code that opens a plain-language page on one topic, such as senior deadlines, guaranteed admission, FAFSA or WASFA, community college, and scholarships.</p></div>
 </template>
+<template id="tpl-art-street-medicine" data-cat="Artifacts">
+        <figure class="carousel" id="pamphlet" hidden aria-roledescription="carousel" aria-label="Street Medicine Resource Guide pages"></figure>
+        <div class="art"><div class="ty">Pamphlet</div><a href="https://canva.link/pqz8w8qhgkbsnpk" target="_blank" rel="noopener">Street Medicine Resource Guide</a><p>A group effort by the U-District Street Medicine education team, handed out to more than 200 people. Open it in Canva to see the full design.</p></div>
+</template>
 <template id="tpl-eow-street-medicine" data-cat="Health advocacy and outreach">
         <h4>Bringing Health Resources to People Experiencing Homelessness Through Street Medicine</h4>
         <p>From September 2025 to March 2026, I served as Co-Director of Education for U-District Street Medicine, a group that supports people experiencing homelessness in Seattle&rsquo;s University District. I led a team of 40 and focused on health education, which means deciding what people need to know and how to get it to them in a form they will use. Housing is a major social determinant of health, meaning a condition in daily life that shapes health long before anyone sees a clinician. People without housing often do not know which services exist or how to reach them, and information that is hard to read or hard to find does little good.</p>
         <p>Two projects shaped my role. First, we built a community resource podcast from scratch, and I worked with the team to define the audience, set a content roadmap, and plan how episodes would be distributed. Second, we made a street medicine resource pamphlet. It was a group effort across the education team, and I designed it. A printed pamphlet works without a phone or data plan, and a podcast reaches people who engage with audio, so the two formats cover different needs. Coordinating 40 people taught me to break a large goal into pieces that individual team members can own and finish. The pamphlet taught me that a first draft is a hypothesis: asking readers what confused them improved it more than polishing on my own. I plan to carry that habit of testing materials with their intended audience into my public health work.</p>
         <p>The pamphlet has been handed out to more than 200 people experiencing homelessness, and we revised it based on feedback from the people who received it.</p>
-        <figure class="carousel" id="pamphlet" hidden aria-roledescription="carousel" aria-label="Street Medicine Resource Guide pages"></figure>
         <div class="art"><div class="ty">Artifact</div><a href="https://canva.link/pqz8w8qhgkbsnpk" target="_blank" rel="noopener">Street Medicine Resource Guide</a><p>A group effort by the U-District Street Medicine education team, handed out to more than 200 people. Open it in Canva to see the full design.</p></div>
 </template>
 
@@ -177,10 +189,12 @@ section h2{margin-top:0}
   var HIDE={"act-research-assistant-lampe-lab-aug-2025":1,"act-co-director-of-education-u-district-street-medicine-sep-2025":1};
   var jump="",out="";
   function block(e,when){
-    var h='<article class="eow'+((e.pf&&!HIDE[e.id])||SC[e.id]?'':' blank')+'" id="'+e.id+'"><div class="meta">'+when+'</div><div><h3>'+e.t+'</h3>'+(e.o?'<p class="org">'+e.o+'</p>':'');
+    var h='<article class="eow'+((e.pf&&!HIDE[e.id])||SC[e.id]||(e.pf&&document.getElementById('tpl-art-'+e.pf.replace('eow-','')))?'':' blank')+'" id="'+e.id+'"><div class="meta">'+when+'</div><div><h3>'+e.t+'</h3>'+(e.o?'<p class="org">'+e.o+'</p>':'');
     if(e.pf&&!HIDE[e.id]){
       var t=document.getElementById("tpl-"+e.pf);
       h+='<div class="sc" id="'+e.pf+'"><div class="tag">Work showcase: '+t.getAttribute("data-cat")+'</div>'+t.innerHTML+'</div>';
+    } else if(e.pf&&document.getElementById("tpl-art-"+e.pf.replace("eow-",""))){
+      h+='<div class="sc"><div class="tag">Artifacts</div>'+document.getElementById("tpl-art-"+e.pf.replace("eow-","")).innerHTML+'</div>';
     } else if(SC[e.id]){
       var w=SC[e.id];
       h+='<div class="sc" id="sc-'+e.id+'"><div class="tag">Work showcase: '+w.cat+'</div><h4>'+w.t+'</h4><p>'+w.p.join('</p><p>')+'</p></div>';
@@ -199,6 +213,17 @@ section h2{margin-top:0}
   });
   document.getElementById("jump").innerHTML=jump;
   document.getElementById("out").innerHTML=out;
+  (function(){
+    var arts=document.querySelectorAll("#out .art"),g=document.getElementById("agrid"),n=0;
+    if(!g) return;
+    arts.forEach(function(a){
+      var art=a.closest("article"); if(!art) return;
+      var c=a.cloneNode(true),f=document.createElement("div");
+      f.className="from"; f.textContent=art.querySelector("h3").textContent;
+      c.appendChild(f); g.appendChild(c); n++;
+    });
+    if(!n) document.getElementById("artifacts").hidden=true;
+  })();
   if(location.hash){var el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView();}
 })();
 </script>
