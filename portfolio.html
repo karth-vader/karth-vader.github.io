@@ -250,17 +250,14 @@ var RAILS={
     var cfg=RAILS[root.getAttribute("data-rail")];if(!cfg)return;
     var found=[],pending=cfg.files.length;
     cfg.files.forEach(function(f,k){
-      var im=new Image();
-      im.onload=function(){found[k]={src:cfg.dir+f,alt:cfg.alt+parseInt(f.match(/\d+/)[0],10)};done();};
-      im.onerror=done;
-      im.src=cfg.dir+f;
+      fetch(cfg.dir+f,{method:"HEAD"}).then(function(r){if(r.ok)found[k]={src:cfg.dir+f,thumb:cfg.dir+"t/"+f,alt:cfg.alt+parseInt(f.match(/\d+/)[0],10)};done();}).catch(done);
     });
     function done(){if(--pending)return;var list=found.filter(Boolean);if(list.length)build(list);}
     function build(list){
       root.innerHTML='<button class="nav prev" type="button" aria-label="Scroll back">'+AR+'15 5l-7 7 7 7"/></svg></button><div class="track" tabindex="0"></div><button class="nav next" type="button" aria-label="Scroll forward">'+AR+'9 5l7 7-7 7"/></svg></button><div class="cap"></div>';
       root.querySelector(".cap").textContent=root.getAttribute("data-cap")||"";
       var tr=root.querySelector(".track"),pv=root.querySelector(".prev"),nx=root.querySelector(".next");
-      list.forEach(function(p,k){var b=document.createElement("button");b.type="button";b.className="slide";b.setAttribute("aria-label","Enlarge: "+p.alt);b.innerHTML='<img loading="lazy">';b.firstChild.src=p.src;b.firstChild.alt=p.alt;b.onclick=function(){open(list,k);};tr.appendChild(b);});
+      list.forEach(function(p,k){var b=document.createElement("button");b.type="button";b.className="slide";b.setAttribute("aria-label","Enlarge: "+p.alt);b.innerHTML='<img loading="lazy">';b.firstChild.src=p.thumb;b.firstChild.alt=p.alt;b.onclick=function(){open(list,k);};tr.appendChild(b);});
       function step(){var s=tr.querySelector(".slide");return s?s.offsetWidth+12:200;}
       function upd(){pv.disabled=tr.scrollLeft<4;nx.disabled=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4;}
       pv.onclick=function(){tr.scrollBy({left:-step()*2});};nx.onclick=function(){tr.scrollBy({left:step()*2});};
