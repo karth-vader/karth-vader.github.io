@@ -251,7 +251,7 @@ var RAILS={
     var found=[],pending=cfg.files.length;
     cfg.files.forEach(function(f,k){
       var im=new Image();
-      im.onload=function(){found[k]={src:cfg.dir+f,alt:cfg.alt+(k+1)};done();};
+      im.onload=function(){found[k]={src:cfg.dir+f,alt:cfg.alt+parseInt(f.match(/\d+/)[0],10)};done();};
       im.onerror=done;
       im.src=cfg.dir+f;
     });
