@@ -69,6 +69,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:18px 0 48px;colo
 .pubc .pt{font-family:Georgia,serif;font-size:1.02rem;line-height:1.4;margin:4px 0}
 .pubc .po{color:#4a463f;font-size:.9rem}
 .pubc .pl2{display:inline-block;margin-top:6px;font-size:.88rem}
+.gsub{color:var(--muted);margin:8px 0 0;max-width:68ch}
 .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:16px}
 .agrid .art{margin:0;max-width:none;display:flex;flex-direction:column}
 .agrid .from{margin-top:auto;padding-top:8px;font-size:.78rem;color:var(--muted)}
@@ -202,7 +203,7 @@ section h2{margin-top:0}
 <script src="showcase.js?v=5"></script>
 <script>
 (function(){
-  var G=[["computation","Computation and ML"],["research","Health research"],["clinical","Clinical"],["outreach","Education and outreach"],["leadership","Communication and leadership"]];
+  var G=[["computation","Learning How Molecules Behave","Simulation and machine learning, so we can explain and design the materials people depend on.",["computation"]],["research","Learning From Data About People","Public health research that starts with who is counted and who is missed.",["research"]],["clinical","Learning at the Bedside","Clinical work that shows me who the science is for.",["clinical"]],["teaching","Teaching, Mentoring, and Leading","Tutoring, college access, health education, and programs I help run, so more people can use what they learn.",["outreach","leadership"]]];
   var HIDE={};
   var jump="",out="";
   function block(e,when){
@@ -225,11 +226,11 @@ section h2{margin-top:0}
     return h+'</div></article>';
   }
   G.forEach(function(g){
-    var items=E.filter(function(e){return e.c===g[0];});
+    var items=[];
+    g[3].forEach(function(c){items=items.concat(E.filter(function(e){return e.c===c;}));});
     if(g[0]==="clinical") items.sort(function(a,b){return (b.hrs||0)-(a.hrs||0);});
-    var extra="";
     jump+='<a href="#g-'+g[0]+'">'+g[1]+'</a>';
-    out+='<section id="g-'+g[0]+'"><h2>'+g[1]+'</h2>'+items.map(function(e){return block(e,e.d);}).join("")+'</section>';
+    out+='<section id="g-'+g[0]+'"><h2>'+g[1]+'</h2><p class="gsub">'+g[2]+'</p>'+items.map(function(e){return block(e,e.d);}).join("")+'</section>';
   });
   jump+='<a href="#g-projects">Projects</a>';
   out+='<section id="g-projects"><h2>Projects</h2>'+P.map(function(q){return block({id:q.id,t:q.t,o:q.k},"2026");}).join("")+'</section>';
