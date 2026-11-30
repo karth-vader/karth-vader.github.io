@@ -201,7 +201,7 @@ section h2{margin-top:0}
   <footer>Seattle, WA. <a href="index.html">Home</a> &nbsp;/&nbsp; <a href="Karthikeya_Kusuma_CV.pdf" target="_blank" rel="noopener">CV</a></footer>
 </div>
 <script src="entries.js?v=3"></script>
-<script src="showcase.js?v=6"></script>
+<script src="showcase.js?v=7"></script>
 <script>
 (function(){
   var G=[["computation","Learning How Molecules Behave","Simulation and machine learning, so we can explain and design the materials people depend on.",["computation"]],["research","Learning From Data About People","Public health research that starts with who is counted and who is missed.",["research"]],["clinical","Learning at the Bedside","Clinical work that shows me who the science is for.",["clinical"]],["teaching","Teaching, Mentoring, and Leading","Tutoring, college access, health education, and programs I help run, so more people can use what they learn.",["outreach","leadership"]]];
@@ -229,12 +229,12 @@ section h2{margin-top:0}
   G.forEach(function(g){
     var items=[];
     g[3].forEach(function(c){items=items.concat(E.filter(function(e){return e.c===c;}));});
-    if(g[0]==="clinical") items.sort(function(a,b){return (b.hrs||0)-(a.hrs||0);});
+    items.sort(function(a,b){var x=ORDER.indexOf(a.id),y=ORDER.indexOf(b.id);return (x<0?99:x)-(y<0?99:y);});
     jump+='<a href="#g-'+g[0]+'">'+g[1]+'</a>';
     out+='<section id="g-'+g[0]+'"><h2>'+g[1]+'</h2><p class="gsub">'+g[2]+'</p>'+items.map(function(e){return block(e,e.d);}).join("")+'</section>';
   });
   jump+='<a href="#g-projects">Projects</a>';
-  out+='<section id="g-projects"><h2>Projects</h2>'+P.map(function(q){return block({id:q.id,t:q.t,o:q.k},"2026");}).join("")+'</section>';
+  out+='<section id="g-projects"><h2>Projects</h2>'+P.slice().sort(function(a,b){return ORDER.indexOf(a.id)-ORDER.indexOf(b.id);}).map(function(q){return block({id:q.id,t:q.t,o:q.k},"2026");}).join("")+'</section>';
   document.getElementById("jump").innerHTML=jump;
   document.getElementById("out").innerHTML=out;
   if(location.hash){var el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView();}

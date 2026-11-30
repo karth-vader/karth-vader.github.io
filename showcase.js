@@ -136,3 +136,13 @@ var TITLES = {
 "act-proteincage-symmetric-self-assembling-nanocages":"Teaching Proteins to Build Hollow Cages",
 "act-lattice-boltzmann-fluid-simulation-cylinder-wake":"Rebuilding the Swirl Behind a Cylinder"
 };
+
+/* Portfolio order inside each section: entries with artifacts first, then most to least impactful. */
+var ORDER = [
+"act-research-assistant-olsen-lab-jun-2026","act-undergraduate-researcher-dinpajooh-group-nov-2026","act-research-assistant-yang-baker-lab-mar-2026",
+"act-research-assistant-lawley-lab-sep-2025","act-research-assistant-lampe-lab-aug-2025","act-research-assistant-njuguna-lab-sep-2025","act-research-assistant-firearm-injury-and-policy-research-program-jul-2025","act-research-assistant-pemp-lab-mar-2025",
+"act-per-diem-medical-assistant-feb-2024","act-clinical-volunteer-colorectal-surgery-unit-sep-2024","act-clinical-volunteer-2023",
+"act-co-director-of-education-u-district-street-medicine-sep-2025","act-college-and-career-readiness-assistant-intern-dream-project-sep-2026","act-program-logistics-and-communications-intern-jan-2026","act-werc-and-l-i-radio-script-internship-sep-2025",
+"act-volunteer-math-tutor-sep-2025","act-project-team-member-nextgen-undergraduate-policy-competition-nov-2026","act-social-media-manager-and-editor-neuronotebook-jul-2024","act-gtm-and-strategy-associate-jan-2026","act-student-advisory-board-member-arch-committee-2025","act-student-advisory-board-member-nextgen-nov-2026","act-member-active-minds-sep-2025",
+"act-machine-learned-interatomic-potentials-for-molecular-dynamics","act-hydrogel-polymer-inverse-design-via-conditional-vae","act-proteincage-symmetric-self-assembling-nanocages","act-lattice-boltzmann-fluid-simulation-cylinder-wake"
+];
