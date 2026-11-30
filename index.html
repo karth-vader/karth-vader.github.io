@@ -178,7 +178,8 @@ footer{border-top-color:var(--line)}
     <li><a href="#/research" data-p="research">Research</a></li>
     <li><a href="#/clinical" data-p="clinical">Clinical</a></li>
     <li><a href="#/publications" data-p="publications">Publications</a></li>
-    <li><a href="#/involvement" data-p="involvement">Leadership</a></li>
+    <li><a href="#/teaching" data-p="teaching">Teaching</a></li>
+    <li><a href="#/leading" data-p="leading">Leadership</a></li>
     <li><a href="#/projects" data-p="projects">Projects</a></li>
     <li><a href="Karthikeya_Kusuma_CV.pdf" target="_blank" rel="noopener">CV</a></li>
     <li><a class="ext" href="portfolio.html">Portfolio <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></a></li>
@@ -196,8 +197,9 @@ footer{border-top-color:var(--line)}
     <li><a href="#/research"><span class="k">Health research</span><span class="d">Lipidomics from a randomized trial (1,444 lipids, 107+ participants) at Fred Hutch, plus maternal viral load and gun violence data pipelines in R<span class="go">See health research</span></span></a></li>
     <li><a href="#/clinical"><span class="k">Clinical</span><span class="d">2,000+ hours in a neurology clinic, assisting 15+ neurologists across 1,000+ patients and 200+ neurological exams<span class="go">See clinical work</span></span></a></li>
     <li><a href="#/publications"><span class="k">Publications</span><span class="d">One paper published in PLOS ONE (2026) and five more in preparation or in progress<span class="go">See publications and talks</span></span></a></li>
+    <li><a href="#/teaching"><span class="k">Teaching and Mentoring</span><span class="d">Co-Director of Education for U-District Street Medicine, college and career readiness at Decatur High School, and math tutoring for sixth graders<span class="go">See teaching and mentoring</span></span></a></li>
+    <li><a href="#/leading"><span class="k">Communication and Leadership</span><span class="d">Site tours for teachers at Ignited Education, a radio script built from grocery worker interviews, and student advisory boards at UW<span class="go">See communication and leadership</span></span></a></li>
     <li><a href="#/projects"><span class="k">Projects</span><span class="d">Interatomic potential benchmarks, a hydrogel design model, protein nanocages, and a fluid simulation<span class="go">See projects</span></span></a></li>
-    <li><a href="#/involvement"><span class="k">Leadership</span><span class="d">Co-Director of Education for U-District Street Medicine from Sept 2025 to March 2026, leading a team of 40<span class="go">See leadership and outreach</span></span></a></li>
   </ul>
   <div class="sub2">Education</div>
 
@@ -245,10 +247,13 @@ footer{border-top-color:var(--line)}
 
 </main>
 
-<main id="p-involvement" class="page" data-title="Leadership and outreach">
-  <h2 class="pt">Education and outreach</h2>
+<main id="p-teaching" class="page" data-title="Teaching and Mentoring">
+  <h2 class="pt">Teaching and Mentoring</h2>
   <div id="s-outreach"></div>
-  <div class="sub2">Communication and leadership</div>
+</main>
+
+<main id="p-leading" class="page" data-title="Communication and Leadership">
+  <h2 class="pt">Communication and Leadership</h2>
   <div id="s-leadership"></div>
 </main>
 
@@ -297,7 +302,7 @@ function body(e){
 });
 (function(){var out="";P.forEach(function(p){out+='<div class="item"><div class="when">2026</div><div class="what"><div class="t">'+(p.g?'<a href="'+p.g+'">'+p.t+'</a>':p.t)+'</div><div class="o">'+p.k+'</div><p>'+hl(p.b[0])+'</p>'+pl(p)+'</div></div>';});document.getElementById("s-projects").innerHTML=out;})();
 
-var pages=["home","computation","research","clinical","publications","involvement","projects"];
+var pages=["home","computation","research","clinical","publications","teaching","leading","projects"];
 function route(){
   var parts=location.hash.replace(/^#\/?/,"").split("/");
   var p=parts[0]||"home";
