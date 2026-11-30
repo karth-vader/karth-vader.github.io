@@ -29,12 +29,12 @@ nav{display:flex;gap:0 18px;font-size:.92rem}
 nav a{display:block;color:var(--muted);text-decoration:none;padding:0 0 10px;border-bottom:2px solid transparent}
 nav a:hover{color:var(--ink);border-bottom-color:var(--accent)}
 nav a.on{color:var(--ink);font-weight:700;border-bottom-color:var(--ink)}
-h1{font-size:2.4rem;font-weight:400;margin:36px 0 8px;letter-spacing:-.015em;line-height:1.1}
-.lead{color:var(--muted);margin:0 0 18px;max-width:68ch}
-.jump{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0 0 4px;font-size:.92rem}
+h1{font-size:2.1rem;font-weight:400;margin:20px 0 4px;letter-spacing:-.015em;line-height:1.1}
+.lead{color:var(--muted);margin:0 0 10px;max-width:68ch}
+.jump{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;font-size:.86rem}
 .jump a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
 .jump a:hover{color:var(--accent);border-bottom-color:var(--accent)}
-section{scroll-margin-top:90px;padding-top:44px}
+section{scroll-margin-top:90px;padding-top:32px}
 h2{font-size:1.5rem;font-weight:400;margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--ink);letter-spacing:-.01em}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .card{display:block;position:relative;border:1px solid var(--line);background:#fffdf9;padding:14px 16px;color:var(--ink);text-decoration:none;transition:border-color .15s,box-shadow .15s}
@@ -143,7 +143,7 @@ section h2{margin-top:0}
 </div></div>
 <div class="wrap">
   <h1>Portfolio</h1>
-  <p class="lead">Every entry on my CV has a section here. Where I have work to show, it is written up under the entry, with what I did, what I learned, and links to the work itself.</p>
+  <p class="lead">Every entry on my CV has a section here, with the work behind it where I have some to show.</p>
 
   <div class="jump" id="jump"></div>
 <div id="out"></div>
@@ -204,7 +204,7 @@ section h2{margin-top:0}
 <script src="showcase.js?v=7"></script>
 <script>
 (function(){
-  var G=[["computation","Learning How Molecules Behave","Simulation and machine learning, so we can explain and design the materials people depend on.",["computation"]],["research","Learning From Data About People","Public health research that starts with who is counted and who is missed.",["research"]],["clinical","Learning at the Bedside","Clinical work that shows me who the science is for.",["clinical"]],["teaching","Teaching, Mentoring, and Leading","Tutoring, college access, health education, and programs I help run, so more people can use what they learn.",["outreach","leadership"]]];
+  var G=[["computation","Learning How Molecules Behave","Simulation and machine learning, so we can explain and design the materials people depend on.",["computation"],"Molecules"],["research","Learning From Data About People","Public health research that starts with who is counted and who is missed.",["research"],"People"],["clinical","Learning at the Bedside","Clinical work that shows me who the science is for.",["clinical"],"Clinic"],["outreach","Teaching and Mentoring","Tutoring, college access, and health education, so more people can use what they learn.",["outreach"],"Teaching"],["leadership","Communicating and Leading","Writing, organizing, and advising, so good programs reach the people they are for.",["leadership"],"Leading"]];
   var HIDE={};
   var jump="",out="";
   function block(e,when){
@@ -230,7 +230,7 @@ section h2{margin-top:0}
     var items=[];
     g[3].forEach(function(c){items=items.concat(E.filter(function(e){return e.c===c;}));});
     items.sort(function(a,b){var x=ORDER.indexOf(a.id),y=ORDER.indexOf(b.id);return (x<0?99:x)-(y<0?99:y);});
-    jump+='<a href="#g-'+g[0]+'">'+g[1]+'</a>';
+    jump+='<a href="#g-'+g[0]+'">'+g[4]+'</a>';
     out+='<section id="g-'+g[0]+'"><h2>'+g[1]+'</h2><p class="gsub">'+g[2]+'</p>'+items.map(function(e){return block(e,e.d);}).join("")+'</section>';
   });
   jump+='<a href="#g-projects">Projects</a>';
