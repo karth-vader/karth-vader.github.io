@@ -237,7 +237,7 @@ var ICN={"computation": ["b", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><
     var items=[];
     g[3].forEach(function(c){items=items.concat(E.filter(function(e){return e.c===c;}));});
     if(g[0]==='research')items.push({id:'act-employment-anxiety',t:'Cross-Sectional Study of Employment and Anxiety',ref:'pub-employment',d:'2026',o:'UW School of Public Health. Seattle, WA'});
-    items.sort(function(a,b){var x=ORDER.indexOf(a.id),y=ORDER.indexOf(b.id);return (x<0?99:x)-(y<0?99:y);});
+    if(g[0]!=='outreach'&&g[0]!=='leadership')items.sort(function(a,b){var x=ORDER.indexOf(a.id),y=ORDER.indexOf(b.id);return (x<0?99:x)-(y<0?99:y);});
     jump+='<a href="#g-'+g[0]+'">'+g[1]+'</a>';
     out+='<section id="g-'+g[0]+'"><h2 class="gh">'+hic(g[0])+g[1]+'</h2><p class="gsub">'+g[2]+'</p>'+items.map(function(e){return block(e,e.d);}).join("")+'</section>';
   });
