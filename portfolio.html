@@ -230,7 +230,7 @@ section h2{margin-top:0}
     var items=[];
     g[3].forEach(function(c){items=items.concat(E.filter(function(e){return e.c===c;}));});
     items.sort(function(a,b){var x=ORDER.indexOf(a.id),y=ORDER.indexOf(b.id);return (x<0?99:x)-(y<0?99:y);});
-    jump+='<a href="#g-'+g[0]+'">'+g[4]+'</a>';
+    jump+='<a href="#g-'+g[0]+'">'+g[1]+'</a>';
     out+='<section id="g-'+g[0]+'"><h2>'+g[1]+'</h2><p class="gsub">'+g[2]+'</p>'+items.map(function(e){return block(e,e.d);}).join("")+'</section>';
   });
   jump+='<a href="#g-projects">Projects</a>';
