@@ -206,7 +206,7 @@ h2.gh{display:flex;align-items:center}
   <footer>Seattle, WA. <a href="index.html">Home</a> &nbsp;/&nbsp; <a href="Karthikeya_Kusuma_CV.pdf" target="_blank" rel="noopener">CV</a></footer>
 </div>
 <script src="entries.js?v=3"></script>
-<script src="showcase.js?v=7"></script>
+<script src="showcase.js?v=8"></script>
 <script>
 (function(){
   var G=[["computation","Learning How Molecules Behave","Simulation and machine learning, so we can explain and design the materials people depend on.",["computation"],"Molecules"],["research","Learning From Data About People","Public health research that starts with who is counted and who is missed.",["research"],"People"],["clinical","Learning at the Bedside","Clinical work that shows me who the science is for.",["clinical"],"Clinic"],["outreach","Teaching and Mentoring","Tutoring, college access, and health education, so more people can use what they learn.",["outreach"],"Teaching"],["leadership","Communicating and Leading","Writing, organizing, and advising, so good programs reach the people they are for.",["leadership"],"Leading"]];
@@ -236,6 +236,7 @@ var ICN={"computation": ["b", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><
   G.forEach(function(g){
     var items=[];
     g[3].forEach(function(c){items=items.concat(E.filter(function(e){return e.c===c;}));});
+    if(g[0]==='research')items.push({id:'act-employment-anxiety',t:'Cross-Sectional Study of Employment and Anxiety',ref:'pub-employment',d:'2026',o:'UW School of Public Health. Seattle, WA'});
     items.sort(function(a,b){var x=ORDER.indexOf(a.id),y=ORDER.indexOf(b.id);return (x<0?99:x)-(y<0?99:y);});
     jump+='<a href="#g-'+g[0]+'">'+g[1]+'</a>';
     out+='<section id="g-'+g[0]+'"><h2 class="gh">'+hic(g[0])+g[1]+'</h2><p class="gsub">'+g[2]+'</p>'+items.map(function(e){return block(e,e.d);}).join("")+'</section>';

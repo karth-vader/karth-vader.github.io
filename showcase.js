@@ -1,6 +1,11 @@
 /* Work showcase write-ups for CV entries that do not have a template on portfolio.html.
    Keyed by entry id (see entries.js). Shape: {cat, t, p:[paragraphs as HTML]} */
 var SC = {
+"act-employment-anxiety":{cat:"Research",t:"Asking Whether Paid Work Is Tied to Anxiety in College",p:[
+"Many UW undergraduates work while they study, and I wanted to see whether the hours they put in are linked to how anxious they feel. I ran a cross-sectional survey of 81 students that asked about paid work hours and measured generalized anxiety with the GAD-7.",
+"Because money shapes both who has to work and how stressed they are, I stratified by socioeconomic status and compared crude prevalence ratios with Mantel-Haenszel adjusted ones. The paper is still in progress, and the full draft is linked below.",
+"The project taught me how much a study depends on its comparison groups, and how much student wellbeing depends on circumstances that never show up in a single survey question. That is part of why I want to keep teaching and mentoring."
+]},
 "act-research-assistant-olsen-lab-jun-2026":{cat:"Research",t:"Writing a Machine-Readable Language for Protein Bioconjugates",p:[
 "Proteins linked to polymers, called bioconjugates, are used in medicine and materials, but they are hard to describe on a computer. Each batch is a mixture of slightly different molecules, and standard text notations like SMILES assume one exact structure. Since June 2026 I have been a research assistant in the Olsen Lab in MIT&rsquo;s Department of Chemical Engineering, working on a line notation that extends BigSMILES, the lab&rsquo;s notation for polymers, so these stochastic structures can be written as text and read by software.",
 "The work has three parts. The first is the notation itself. The second is an interface that lets people build and edit these structures, designed for biochemists who do not code, because a notation only helps if the people who make these molecules can actually use it. The third extends BioBIGSMILES to peptoids as part of the DOE Genesis Mission&rsquo;s multi-agent AI workflow, with collaborators at NVIDIA, PNNL, and MIT. I am first author on the in-preparation paper for the notation.",
@@ -104,11 +109,13 @@ var PUBS = {
 "pub-lipidome":{st:"In preparation",t:"Combined Fish Oil and Fermentable Fiber Supplementation Substantially Remodel the Circulating Lipidome in a Randomized Trial in Older Healthy Adults",o:"Lampe Lab, Fred Hutchinson Cancer Center. In prep, 2026"},
 "pub-mortality":{st:"In preparation",t:"Similar Post-Neonatal 3-Year Mortality Among Children With and Without Perinatal HIV Exposure",o:"Njuguna Lab, WACh. In prep, 2026"},
 "pub-biobigsmiles":{st:"In progress",t:"BioBIGSMILES: A Line Notation for Polymers",o:"Karthikeya Kusuma (first author). Olsen Lab, MIT Chemical Engineering. In progress, 2026"},
+"pub-employment":{st:"In progress",u:"employment-anxiety-study.pdf",t:"Employment Status and General Anxiety Among Undergraduate Students: A Cross-Sectional Study",o:"UW School of Public Health. In progress, 2026"},
 "pub-al":{st:"In progress",t:"Al<sup>3+</sup> and Cl<sup>&minus;</sup> Ion Pairing in Water from Machine-Learned Interatomic Potentials (working title)",o:"Dinpajooh Group, Pacific Northwest National Laboratory. In progress, 2026"}
 };
 
 /* Plain-language names for portfolio entries. The formal role still shows under each one. */
 var TITLES = {
+"act-employment-anxiety":"Does Working Through College Wear on Students?",
 "act-undergraduate-researcher-dinpajooh-group-nov-2026":"How Aluminum and Chloride Pair Up in Water",
 "act-research-assistant-olsen-lab-jun-2026":"A Written Language for Messy Molecules",
 "act-research-assistant-yang-baker-lab-mar-2026":"Catching Single Cancer Cells in Tiny Channels",
