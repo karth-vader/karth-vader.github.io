@@ -69,6 +69,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:18px 0 48px;colo
 .pubc .pt{font-family:Georgia,serif;font-size:1.02rem;line-height:1.4;margin:4px 0}
 .pubc .po{color:#4a463f;font-size:.9rem}
 .pubc .pl2{display:inline-block;margin-top:6px;font-size:.88rem}
+.role{color:var(--muted);font-size:.86rem;margin-top:2px}
 .gsub{color:var(--muted);margin:8px 0 0;max-width:68ch}
 .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:16px}
 .agrid .art{margin:0;max-width:none;display:flex;flex-direction:column}
@@ -200,14 +201,14 @@ section h2{margin-top:0}
   <footer>Seattle, WA. <a href="index.html">Home</a> &nbsp;/&nbsp; <a href="Karthikeya_Kusuma_CV.pdf" target="_blank" rel="noopener">CV</a></footer>
 </div>
 <script src="entries.js?v=3"></script>
-<script src="showcase.js?v=5"></script>
+<script src="showcase.js?v=6"></script>
 <script>
 (function(){
   var G=[["computation","Learning How Molecules Behave","Simulation and machine learning, so we can explain and design the materials people depend on.",["computation"]],["research","Learning From Data About People","Public health research that starts with who is counted and who is missed.",["research"]],["clinical","Learning at the Bedside","Clinical work that shows me who the science is for.",["clinical"]],["teaching","Teaching, Mentoring, and Leading","Tutoring, college access, health education, and programs I help run, so more people can use what they learn.",["outreach","leadership"]]];
   var HIDE={};
   var jump="",out="";
   function block(e,when){
-    var h='<article class="eow'+((e.pf&&!HIDE[e.id])||SC[e.id]||(e.pf&&document.getElementById('tpl-art-'+e.pf.replace('eow-','')))?'':' blank')+'" id="'+e.id+'"><div class="meta">'+when+'</div><div><h3>'+e.t+'</h3>'+(e.o?'<p class="org">'+e.o+'</p>':'');
+    var h='<article class="eow'+((e.pf&&!HIDE[e.id])||SC[e.id]||(e.pf&&document.getElementById('tpl-art-'+e.pf.replace('eow-','')))?'':' blank')+'" id="'+e.id+'"><div class="meta">'+when+'</div><div><h3>'+(TITLES[e.id]||e.t)+'</h3>'+(TITLES[e.id]?'<div class="role">'+e.t+'</div>':'')+''+(e.o?'<p class="org">'+e.o+'</p>':'');
     if(e.pf&&!HIDE[e.id]){
       var t=document.getElementById("tpl-"+e.pf);
       h+='<div class="sc" id="'+e.pf+'"><div class="tag">Work showcase: '+t.getAttribute("data-cat")+'</div>'+t.innerHTML+'</div>';

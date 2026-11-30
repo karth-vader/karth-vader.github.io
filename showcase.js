@@ -106,3 +106,33 @@ var PUBS = {
 "pub-biobigsmiles":{st:"In progress",t:"BioBIGSMILES: A Line Notation for Polymers",o:"Karthikeya Kusuma (first author). Olsen Lab, MIT Chemical Engineering. In progress, 2026"},
 "pub-al":{st:"In progress",t:"Al<sup>3+</sup> and Cl<sup>&minus;</sup> Ion Pairing in Water from Machine-Learned Interatomic Potentials (working title)",o:"Dinpajooh Group, Pacific Northwest National Laboratory. In progress, 2026"}
 };
+
+/* Plain-language names for portfolio entries. The formal role still shows under each one. */
+var TITLES = {
+"act-undergraduate-researcher-dinpajooh-group-nov-2026":"How Aluminum and Chloride Pair Up in Water",
+"act-research-assistant-olsen-lab-jun-2026":"A Written Language for Messy Molecules",
+"act-research-assistant-yang-baker-lab-mar-2026":"Catching Single Cancer Cells in Tiny Channels",
+"act-research-assistant-njuguna-lab-sep-2025":"Making a Maternal Viral Load Dataset Trustworthy",
+"act-research-assistant-lawley-lab-sep-2025":"Who HPV Prevention Is Missing",
+"act-research-assistant-lampe-lab-aug-2025":"What Fish Oil and Fiber Do to the Fats in Our Blood",
+"act-research-assistant-firearm-injury-and-policy-research-program-jul-2025":"Connecting Shooting Reports to Hospital Records",
+"act-research-assistant-pemp-lab-mar-2025":"Watching Dopamine Respond to Reward",
+"act-college-and-career-readiness-assistant-intern-dream-project-sep-2026":"Walking Seniors Through the Application Maze",
+"act-co-director-of-education-u-district-street-medicine-sep-2025":"Teaching Health Where People Actually Are",
+"act-member-active-minds-sep-2025":"Therapy Dogs and Easier Conversations About Mental Health",
+"act-volunteer-math-tutor-sep-2025":"Fractions and Confidence With Sixth Graders",
+"act-clinical-volunteer-colorectal-surgery-unit-sep-2024":"Watching a Surgical Team Work",
+"act-per-diem-medical-assistant-feb-2024":"Helping Patients Through Neurology Exams",
+"act-clinical-volunteer-2023":"Paperwork, Consent, and How Clinical Research Really Runs",
+"act-project-team-member-nextgen-undergraduate-policy-competition-nov-2026":"Finding Judges for a 100-Student Policy Contest",
+"act-student-advisory-board-member-nextgen-nov-2026":"A Student Voice in Campus Civic Programs",
+"act-program-logistics-and-communications-intern-jan-2026":"Getting Teachers Through the Doors of Science Workplaces",
+"act-gtm-and-strategy-associate-jan-2026":"Helping Social Ventures Find Their First Customers",
+"act-werc-and-l-i-radio-script-internship-sep-2025":"Interviewing Grocery Workers to Write Them a Radio Show",
+"act-student-advisory-board-member-arch-committee-2025":"Pushing for Equity in a Public Health School",
+"act-social-media-manager-and-editor-neuronotebook-jul-2024":"Editing Student Science for 25,000 Followers",
+"act-machine-learned-interatomic-potentials-for-molecular-dynamics":"Racing Three Kinds of Force Fields",
+"act-hydrogel-polymer-inverse-design-via-conditional-vae":"Asking a Model for the Hydrogel We Want",
+"act-proteincage-symmetric-self-assembling-nanocages":"Teaching Proteins to Build Hollow Cages",
+"act-lattice-boltzmann-fluid-simulation-cylinder-wake":"Rebuilding the Swirl Behind a Cylinder"
+};
