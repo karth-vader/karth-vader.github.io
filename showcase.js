@@ -97,3 +97,12 @@ var SC = {
 "The solver uses the lattice Boltzmann method on a 400 by 100 grid, with D2Q9 velocity discretization and a BGK collision operator. I applied reflective boundary conditions around the obstacle, computed how vorticity changes over time, and exported an 80-frame GIF in which the vortex street forms.",
 "The same ideas about flow connect to the microfluidics modeling I do in the Yang Lab. It also taught me to test a simulation against what I expect to see physically before trusting it."]}
 };
+
+/* Publications shown under their portfolio entry. Keyed by entry "ref" (matches ids on the Publications page). */
+var PUBS = {
+"pub-hpv":{st:"Published",u:"https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0360427",t:"HPV Awareness, Vaccination, and Screening Disparities Among Bisexual-Identifying Populations: A Systematic Review",o:"PLOS ONE, 2026. Lawley Lab, UW School of Public Health. doi:10.1371/journal.pone.0360427"},
+"pub-lipidome":{st:"In preparation",t:"Combined Fish Oil and Fermentable Fiber Supplementation Substantially Remodel the Circulating Lipidome in a Randomized Trial in Older Healthy Adults",o:"Lampe Lab, Fred Hutchinson Cancer Center. In prep, 2026"},
+"pub-mortality":{st:"In preparation",t:"Similar Post-Neonatal 3-Year Mortality Among Children With and Without Perinatal HIV Exposure",o:"Njuguna Lab, WACh. In prep, 2026"},
+"pub-biobigsmiles":{st:"In progress",t:"BioBIGSMILES: A Line Notation for Polymers",o:"Karthikeya Kusuma (first author). Olsen Lab, MIT Chemical Engineering. In progress, 2026"},
+"pub-al":{st:"In progress",t:"Al<sup>3+</sup> and Cl<sup>&minus;</sup> Ion Pairing in Water from Machine-Learned Interatomic Potentials (working title)",o:"Dinpajooh Group, Pacific Northwest National Laboratory. In progress, 2026"}
+};
