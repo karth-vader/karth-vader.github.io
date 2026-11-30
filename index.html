@@ -167,6 +167,22 @@ nav a.ext svg,.pl svg{width:15px;height:15px;fill:none;stroke:currentColor;strok
 .pl:hover span{text-decoration:underline;text-underline-offset:3px}
 footer{border-top-color:var(--line)}
 @media (max-width:640px){.hl a{grid-template-columns:1fr}.hl a:hover{padding-left:8px}.item::before{left:-10px}.soc{margin-left:-6px}}
+
+.c-b{--cb:#e3eef8;--ci:#3f6f99}.c-g{--cb:#e4efdc;--ci:#5a7b3f}.c-r{--cb:#f7e3e3;--ci:#a5525a}.c-s{--cb:#f5ebd0;--ci:#8c6c20}.c-p{--cb:#f9e5d6;--ci:#a85a2e}.c-l{--cb:#ebe5f6;--ci:#6b5b9e}.c-t{--cb:#dcefeb;--ci:#2f7b72}
+.ic{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:var(--cb);color:var(--ci);vertical-align:middle;margin-right:10px;flex:0 0 auto}
+.ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.hl .k{display:flex;align-items:center}
+.hl a:hover{box-shadow:inset 3px 0 0 var(--ci)}
+.hl a:hover .k,.hl a:hover .go{color:var(--ci)}
+.hl a{grid-template-columns:260px 1fr}
+.page h2.pt.c-b,.page h2.pt.c-g,.page h2.pt.c-r,.page h2.pt.c-s,.page h2.pt.c-p,.page h2.pt.c-l,.page h2.pt.c-t{display:flex;align-items:center;border-bottom:2px solid var(--cb)}
+.page h2.pt .ic{width:38px;height:38px;border-radius:11px}.page h2.pt .ic svg{width:22px;height:22px}
+nav a.ext{display:inline-flex;align-items:center;gap:7px;color:var(--ink)}
+nav a.ext svg{width:24px;height:24px;color:#c9822f;stroke-width:1.6}
+nav a.ext:hover svg{color:var(--accent)}
+.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px;margin-right:7px;color:#c9822f}
+.btn:hover svg{color:var(--bg)}
+@media (max-width:640px){.hl a{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -175,14 +191,14 @@ footer{border-top-color:var(--line)}
   <nav aria-label="Pages"><ul>
     <li><a href="#/" data-p="home">Home</a></li>
     <li><a href="#/computation" data-p="computation">Computation</a></li>
-    <li><a href="#/research" data-p="research">Research</a></li>
+    <li><a href="#/research" data-p="research">Health research</a></li>
     <li><a href="#/clinical" data-p="clinical">Clinical</a></li>
     <li><a href="#/publications" data-p="publications">Publications</a></li>
     <li><a href="#/teaching" data-p="teaching">Teaching</a></li>
     <li><a href="#/leading" data-p="leading">Leadership</a></li>
     <li><a href="#/projects" data-p="projects">Projects</a></li>
     <li><a href="Karthikeya_Kusuma_CV.pdf" target="_blank" rel="noopener">CV</a></li>
-    <li><a class="ext" href="portfolio.html">Portfolio <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></a></li>
+    <li><a class="ext" href="portfolio.html"><span>Portfolio</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></a></li>
   </ul></nav>
 </div></div>
 <div class="wrap">
@@ -191,15 +207,15 @@ footer{border-top-color:var(--line)}
   <h1>Karthikeya Kusuma</h1>
   <p class="tag">I study how molecules behave, and I work in the clinics where that knowledge has to land.</p>
   <p>I'm a junior at the University of Washington studying Biochemistry and Public-Global Health. I build machine-learned models for molecular dynamics, run health research on clinical trial and population data, and work in a neurology clinic. I plan to apply to PhD programs in Autumn 2027.</p>
-  <p class="contact"><a class="btn" href="Karthikeya_Kusuma_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a><a class="btn" href="portfolio.html">Portfolio</a></p>
+  <p class="contact"><a class="btn" href="Karthikeya_Kusuma_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a><a class="btn" href="portfolio.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Portfolio</a></p>
   <ul class="hl">
-    <li><a href="#/computation"><span class="k">Computation and ML</span><span class="d">Machine-learned interatomic potentials at PNNL, a first-author line notation at MIT, and deep learning surrogate models at UW and the Institute for Protein Design<span class="go">See computation and ML</span></span></a></li>
-    <li><a href="#/research"><span class="k">Health research</span><span class="d">Lipidomics from a randomized trial (1,444 lipids, 107+ participants) at Fred Hutch, plus maternal viral load and gun violence data pipelines in R<span class="go">See health research</span></span></a></li>
-    <li><a href="#/clinical"><span class="k">Clinical</span><span class="d">2,000+ hours in a neurology clinic, assisting 15+ neurologists across 1,000+ patients and 200+ neurological exams<span class="go">See clinical work</span></span></a></li>
-    <li><a href="#/publications"><span class="k">Publications</span><span class="d">One paper published in PLOS ONE (2026) and five more in preparation or in progress<span class="go">See publications and talks</span></span></a></li>
-    <li><a href="#/teaching"><span class="k">Teaching and Mentoring</span><span class="d">Co-Director of Education for U-District Street Medicine, college and career readiness at Decatur High School, and math tutoring for sixth graders<span class="go">See teaching and mentoring</span></span></a></li>
-    <li><a href="#/leading"><span class="k">Communication and Leadership</span><span class="d">Site tours for teachers at Ignited Education, a radio script built from grocery worker interviews, and student advisory boards at UW<span class="go">See communication and leadership</span></span></a></li>
-    <li><a href="#/projects"><span class="k">Projects</span><span class="d">Interatomic potential benchmarks, a hydrogel design model, protein nanocages, and a fluid simulation<span class="go">See projects</span></span></a></li>
+    <li><a href="#/computation" class="c-b"><span class="k"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></i>Computation and ML</span><span class="d">Machine-learned interatomic potentials at PNNL, a first-author line notation at MIT, and deep learning surrogate models at UW and the Institute for Protein Design<span class="go">See computation and ML</span></span></a></li>
+    <li><a href="#/research" class="c-g"><span class="k"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M8 14h8"/></svg></i>Health research</span><span class="d">Lipidomics from a randomized trial (1,444 lipids, 107+ participants) at Fred Hutch, plus maternal viral load and gun violence data pipelines in R<span class="go">See health research</span></span></a></li>
+    <li><a href="#/clinical" class="c-r"><span class="k"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></i>Clinical</span><span class="d">2,000+ hours in a neurology clinic, assisting 15+ neurologists across 1,000+ patients and 200+ neurological exams<span class="go">See clinical work</span></span></a></li>
+    <li><a href="#/publications" class="c-s"><span class="k"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></i>Publications</span><span class="d">One paper published in PLOS ONE (2026) and five more in preparation or in progress<span class="go">See publications and talks</span></span></a></li>
+    <li><a href="#/teaching" class="c-p"><span class="k"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></i>Teaching and Mentoring</span><span class="d">Co-Director of Education for U-District Street Medicine, college and career readiness at Decatur High School, and math tutoring for sixth graders<span class="go">See teaching and mentoring</span></span></a></li>
+    <li><a href="#/leading" class="c-l"><span class="k"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg></i>Communication and Leadership</span><span class="d">Site tours for teachers at Ignited Education, a radio script built from grocery worker interviews, and student advisory boards at UW<span class="go">See communication and leadership</span></span></a></li>
+    <li><a href="#/projects" class="c-t"><span class="k"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></i>Projects</span><span class="d">Interatomic potential benchmarks, a hydrogel design model, protein nanocages, and a fluid simulation<span class="go">See projects</span></span></a></li>
   </ul>
   <div class="sub2">Education</div>
 
@@ -208,25 +224,25 @@ footer{border-top-color:var(--line)}
 </main>
 
 <main id="p-computation" class="page" data-title="Computation and ML">
-  <h2 class="pt">Computation and ML</h2>
+  <h2 class="pt c-b"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></i>Computation and ML</h2>
   <p class="key"><span class="mk">&#9679;</span> Resulted in a published paper &nbsp;&nbsp; <span class="mk">&#9675;</span> Paper in preparation &nbsp;&nbsp; No symbol: no paper yet. Click an underlined title to see its paper in <a href="#/publications">Publications</a>.</p>
   <div id="s-computation"></div>
 </main>
 
 <main id="p-research" class="page" data-title="Health research">
-  <h2 class="pt">Health research</h2>
+  <h2 class="pt c-g"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M8 14h8"/></svg></i>Health research</h2>
   <p class="key"><span class="mk">&#9679;</span> Resulted in a published paper &nbsp;&nbsp; <span class="mk">&#9675;</span> Paper in preparation &nbsp;&nbsp; No symbol: no paper yet. Click an underlined title to see its paper in <a href="#/publications">Publications</a>.</p>
   <div id="s-research"></div>
 </main>
 
 <main id="p-clinical" class="page" data-title="Clinical">
-  <h2 class="pt">Clinical work</h2>
+  <h2 class="pt c-r"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></i>Clinical work</h2>
   <p class="lead">Ordered by hours.</p>
   <div id="s-clinical"></div>
 </main>
 
 <main id="p-publications" class="page" data-title="Publications">
-  <h2 class="pt">Publications</h2>
+  <h2 class="pt c-s"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></i>Publications</h2>
   <p>Full list on <a href="https://orcid.org/0009-0002-6812-4299">ORCID</a>.</p>
 
   <div class="item" id="pub-hpv"><div class="when"><span class="mk">&#9679;</span> Published</div><div class="what"><div class="t"><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0360427">HPV Awareness, Vaccination, and Screening Disparities Among Bisexual-Identifying Populations: A Systematic Review</a></div><div class="o">PLOS ONE, 2026. Lawley Lab, UW School of Public Health. doi:10.1371/journal.pone.0360427</div><ul class="pb"><li>Systematic review of HPV awareness, vaccination, and screening disparities among bisexual-identifying populations</li><li>Database searches and eligibility screening across PubMed, CINAHL, and PsycINFO (PROSPERO CRD420251252015)</li></ul></div></div>
@@ -248,17 +264,17 @@ footer{border-top-color:var(--line)}
 </main>
 
 <main id="p-teaching" class="page" data-title="Teaching and Mentoring">
-  <h2 class="pt">Teaching and Mentoring</h2>
+  <h2 class="pt c-p"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></i>Teaching and Mentoring</h2>
   <div id="s-outreach"></div>
 </main>
 
 <main id="p-leading" class="page" data-title="Communication and Leadership">
-  <h2 class="pt">Communication and Leadership</h2>
+  <h2 class="pt c-l"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg></i>Communication and Leadership</h2>
   <div id="s-leadership"></div>
 </main>
 
 <main id="p-projects" class="page" data-title="Projects">
-  <h2 class="pt">Projects</h2>
+  <h2 class="pt c-t"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></i>Projects</h2>
   <p class="lead">Things I have built, analyzed, written, and run. Each one links to a longer write-up in my <a href="portfolio.html#g-projects">portfolio</a>.</p>
   <div class="sub2">Computation and ML</div>
   <div id="s-projects"></div>
