@@ -18,7 +18,7 @@ var E = [
   "Automated a data cleaning and validation pipeline to flag inconsistent clinical records across longitudinal visit windows"]},
  {c:"research",s:"Sep 2025",d:"Sept 2025 – Sept 2026",t:"Research Assistant, Lawley Lab",ref:"pub-hpv",pub:"pub",o:"UW School of Public Health. Seattle, WA",b:[
   "Collaborating with a PhD candidate on a systematic review of HPV awareness, vaccination, and screening disparities among bisexual-identifying populations, running database searches and eligibility screening across PubMed, CINAHL, and PsycINFO (PROSPERO CRD420251252015)"]},
- {c:"research",s:"Aug 2025",d:"Aug 2025 – Feb 2026",t:"Research Assistant, Lampe Lab",pf:"eow-lipid",ref:"pub-lipidome",pub:"prep",o:"Fred Hutchinson Cancer Center, Public Health Sciences Division. Seattle, WA",b:[
+ {c:"research",s:"Aug 2025",d:"Aug 2025 – Feb 2026",t:"Research Assistant, Lampe Lab",pf:"eow-lipid",ref:"pub-lipidome",pub:"pub",o:"Fred Hutchinson Cancer Center, Public Health Sciences Division. Seattle, WA",b:[
   "Analyzed 1,444 lipids and 372 aqueous metabolites from 107+ participants in a randomized crossover trial of fish oil and fiber, using linear mixed models with covariate adjustment and FDR correction, plus PCA and LDA, to identify lipid signatures of dietary effects on colorectal cancer biomarkers"]},
  {c:"research",s:"Jul 2025",d:"July 2025 – Oct 2025",t:"Research Assistant, Firearm Injury and Policy Research Program",o:"UW School of Public Health. Seattle, WA",b:[
   "Linked gun violence incident data with 5,000+ patient cases at Harborview Medical Center, then merged, cleaned, and analyzed the datasets in R to investigate community-level risk factors and health disparities"]},
