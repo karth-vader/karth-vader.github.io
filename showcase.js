@@ -106,7 +106,7 @@ var SC = {
 /* Publications shown under their portfolio entry. Keyed by entry "ref" (matches ids on the Publications page). */
 var PUBS = {
 "pub-hpv":{st:"Published",u:"https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0360427",t:"HPV Awareness, Vaccination, and Screening Disparities Among Bisexual-Identifying Populations: A Systematic Review",o:"PLOS ONE, 2026. Lawley Lab, UW School of Public Health. doi:10.1371/journal.pone.0360427"},
-"pub-lipidome":{st:"In preparation",t:"Combined Fish Oil and Fermentable Fiber Supplementation Substantially Remodel the Circulating Lipidome in a Randomized Trial in Older Healthy Adults",o:"Lampe Lab, Fred Hutchinson Cancer Center. In prep, 2026"},
+"pub-lipidome":{st:"Accepted",t:"Combined Fish Oil and Fermentable Fiber Supplementation Substantially Remodel the Circulating Lipidome in a Randomized Trial in Older Healthy Adults",o:"The American Journal of Clinical Nutrition, accepted 2026 (in press). Lampe Lab, Fred Hutchinson Cancer Center"},
 "pub-mortality":{st:"In preparation",t:"Similar Post-Neonatal 3-Year Mortality Among Children With and Without Perinatal HIV Exposure",o:"Njuguna Lab, WACh. In prep, 2026"},
 "pub-biobigsmiles":{st:"In progress",t:"BioBIGSMILES: A Line Notation for Polymers",o:"Karthikeya Kusuma (first author). Olsen Lab, MIT Chemical Engineering. In progress, 2026"},
 "pub-employment":{st:"In progress",u:"employment-anxiety-study.pdf",t:"Employment Status and General Anxiety Among Undergraduate Students: A Cross-Sectional Study",o:"UW School of Public Health. In progress, 2026"},
