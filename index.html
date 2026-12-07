@@ -196,15 +196,6 @@ nav.site a:hover{color:var(--accent);text-decoration:underline;text-underline-of
 .portrait{flex:0 0 170px;margin:6px 0 0}
 .portrait img{display:block;width:170px;height:200px;object-fit:cover;border:1px solid var(--line);border-radius:4px}
 .dated{color:var(--muted);font-size:.86rem;margin:-2px 0 8px}
-.phil{margin:6px 0 0;padding:16px 20px;border-left:3px solid var(--accent);background:var(--tint);max-width:68ch}
-.phil .kw{font-family:Georgia,"Times New Roman",serif;font-size:1.25rem;margin:0 0 8px}
-.phil p{margin:0}
-.sel{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0 4px}
-.sel a{display:block;text-decoration:none;color:var(--ink)}
-.sel img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:top;border:1px solid var(--line);transition:border-color .15s}
-.sel a:hover img{border-color:var(--accent)}
-.sel span{display:block;font-size:.86rem;color:var(--muted);margin-top:6px;line-height:1.4}
-.sel a:hover span{color:var(--accent)}
 .pfig{float:right;width:250px;margin:4px 0 16px 28px}
 .pfig.wide{width:300px}
 .pfig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px}
@@ -212,6 +203,23 @@ nav.site a:hover{color:var(--accent);text-decoration:underline;text-underline-of
 .page::after{content:"";display:block;clear:both}
 footer p{margin:0 0 4px}
 @media (max-width:640px){.hero{flex-direction:column-reverse;gap:6px}.portrait{flex:none}.portrait img{width:120px;height:140px}.pfig,.pfig.wide{float:none;width:100%;max-width:320px;margin:4px 0 16px}.sel{grid-template-columns:repeat(3,1fr);gap:8px}.sel span{font-size:.78rem}}
+
+/* restrained pass: no colored tiles, accent only on hover */
+.ic{display:none!important}
+.page h2.pt.c-b,.page h2.pt.c-g,.page h2.pt.c-r,.page h2.pt.c-s,.page h2.pt.c-p,.page h2.pt.c-l,.page h2.pt.c-t{display:block;border-bottom:1px solid var(--ink)}
+.hl a,.hl a:hover{grid-template-columns:220px 1fr}
+.hl a:hover{box-shadow:inset 2px 0 0 var(--accent)}
+.hl a:hover .k,.hl a:hover .go{color:var(--accent)}
+.hl .k{font-size:1rem}
+.links{margin:4px 0 0;font-size:.95rem}
+.links .dot{color:var(--muted);margin:0 10px}
+.muted{color:var(--muted);font-size:.88rem}
+.kw{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:1.15rem;margin:14px 0 10px}
+.pfig,.pfig.wide{float:none;margin:6px 0 22px;width:300px}
+.pfig.wide{width:360px}
+.pfig img{border-radius:0}
+.pfig img[src$=".svg"]{border:0}
+@media (max-width:640px){.hl a,.hl a:hover{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -238,22 +246,13 @@ footer p{margin:0 0 4px}
   <p class="o">B.S. in Public-Global Health and B.S. in Honors Biochemistry, University of Washington, Class of 2028. Minors in Statistics and Applied Mathematics.</p>
   </div><figure class="portrait" hidden><img src="img/headshot.jpg" alt="Portrait of Karthikeya Kusuma" onload="this.parentNode.hidden=false" onerror="this.parentNode.remove()"></figure></div>
 
-  <div class="sub2" id="about">About me</div>
-  <p>I'm a junior at the University of Washington studying Public-Global Health and Honors Biochemistry. Some of my earliest work was in a neurology clinic, where I spent more than 2,000 hours helping patients through exams and saw how much good care depends on a clear explanation. That pulled me two ways at once: toward the science of how molecules and bodies work, and toward the people who have to live with what that science finds.</p>
-  <p>Today I build machine-learned models for molecular dynamics, analyze health data from clinical trials and population studies, and spend as much time as I can teaching. I led education for U-District Street Medicine, tutored sixth graders in math, and now help Decatur High School seniors through college and financial aid applications. The thread through all of it is education: making hard ideas usable by the people who need them, whether that is a patient, a student, or a researcher in another field. I plan to apply to PhD programs in Autumn 2027.</p>
+  <p class="links"><a href="showcase.html">Work Showcase</a><span class="dot">&middot;</span><a href="portfolio.html">Portfolio</a><span class="dot">&middot;</span><a href="Karthikeya_Kusuma_CV.pdf" target="_blank" rel="noopener">CV</a> <span class="muted">(PDF, updated December 2026)</span></p>
 
-  <div class="sub2" id="philosophy">My philosophy</div>
-  <div class="phil"><p class="kw">Learn it deeply. Explain it simply. Ask who is missing.</p><p>Science only improves health when people can use it. I try to understand things well enough to teach them, to listen before I explain, and to ask who a study, a program, or a pamphlet leaves out. Whether I am tuning a simulation or handing someone a resource guide on the street, I want my work to be careful, clear, and built for the person on the other end.</p></div>
+  <div class="sub2" id="philosophy">Philosophy</div>
+  <p class="kw">Learn it deeply. Explain it simply. Ask who is missing.</p>
+  <p>Science only improves health when people can use it. I try to understand things well enough to teach them, to listen before I explain, and to ask who a study, a program, or a pamphlet leaves out. Whether I am tuning a simulation or handing someone a resource guide on the street, I want my work to be careful, clear, and built for the person on the other end.</p>
 
-  <div class="sub2">Selected work</div>
-  <div class="sel">
-    <a href="showcase.html#eow-street-medicine"><img src="portfolio/street-medicine/t/page-01.jpg" alt="Cover of the University District Resource Guide, with purple title text over a light map of the University District" loading="lazy" width="420" height="420"><span>A resource guide for people experiencing homelessness, made with the U-District Street Medicine education team</span></a>
-    <a href="showcase.html#eow-college-access"><img src="portfolio/posters/t/poster-01.jpg" alt="Poster for Decatur High School seniors titled 'OK but when is everything due??' listing college and financial aid deadlines from November 15 to May 1, with a QR code" loading="lazy" width="420" height="543"><span>College and financial aid deadline posters for Decatur High School seniors</span></a>
-    <a href="showcase.html#eow-site-tours"><img src="portfolio/ignited/t/page-01.jpg" alt="Ignited Education schedule for Semiconductor Secrets week, June 2 to 6, 2025, listing daily site tours at Samsung, Applied Materials, Stanford, Intel, Nokia, and SEMI Foundation" loading="lazy" width="420" height="543"><span>Site tour schedules that brought teachers into science workplaces</span></a>
-  </div>
-  <p class="contact"><a class="btn" href="showcase.html">Work Showcase</a><a class="btn" href="Karthikeya_Kusuma_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a><a class="btn" href="portfolio.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Portfolio</a></p>
-  <p class="dated">CV last updated December 2026.</p>
-  <div class="sub2">Explore my experience</div>
+  <div class="sub2">Experience</div>
   <ul class="hl" style="margin-top:0;border-top:0">
     <li><a href="#/computation" class="c-b"><span class="k"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></i>Computation and ML</span><span class="d">Machine-learned interatomic potentials at PNNL, a first-author line notation at MIT, and deep learning surrogate models at UW and the Institute for Protein Design<span class="go">See computation and ML</span></span></a></li>
     <li><a href="#/research" class="c-g"><span class="k"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M8 14h8"/></svg></i>Health research</span><span class="d">Lipidomics from a randomized trial (1,444 lipids, 107+ participants) at Fred Hutch, plus maternal viral load and gun violence data pipelines in R<span class="go">See health research</span></span></a></li>
