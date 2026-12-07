@@ -139,75 +139,36 @@ section h2{margin-top:0}
 .ic{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:11px;background:var(--cb);color:var(--ci);margin-right:12px;flex:0 0 auto}
 .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 h2.gh{display:flex;align-items:center}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--bg);padding:8px 14px;z-index:99}
+.skip:focus{left:12px;top:8px}
+footer p{margin:0 0 4px}
+nav{flex-wrap:wrap}
+@media (max-width:640px){nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav a{white-space:nowrap}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="bar"><div class="wrap">
   <div class="top"><div class="soc"><a href="https://github.com/karth-vader" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a><a href="https://linkedin.com/in/karthikeya-kusuma" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a><a href="https://orcid.org/0009-0002-6812-4299" aria-label="ORCID" title="ORCID"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8.5 10.5v6M12 10.5h2.2a3 3 0 0 1 0 6H12z"/><circle cx="8.5" cy="7.8" r=".6"/></svg></a><a href="mailto:karth@uw.edu" aria-label="Email" title="karth@uw.edu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M22 6l-10 7L2 6"/></svg></a></div><span class="vr"></span><a class="me" href="index.html">Karthikeya Kusuma</a></div>
-  <nav aria-label="Site"><a href="index.html">Home</a><a class="on" href="portfolio.html">Portfolio</a><a href="Karthikeya_Kusuma_CV.pdf" target="_blank" rel="noopener">CV</a></nav>
+  <nav aria-label="Site"><a href="index.html">Home</a><a href="showcase.html">Work Showcase</a><a class="on" aria-current="page" href="portfolio.html">Portfolio</a><a href="Karthikeya_Kusuma_CV.pdf" target="_blank" rel="noopener">CV</a><a href="acknowledgements.html">Acknowledgements</a></nav>
 </div></div>
 <div class="wrap">
+<main id="main">
   <h1>Portfolio</h1>
-  <p class="lead">Every entry on my CV has a section here, with the work behind it where I have some to show.</p>
+  <p class="lead">Every entry on my CV has a section here, with the work behind it where I have some to show. For my three featured categories of work, see the <a href="showcase.html">Work Showcase</a>.</p>
 
   <div class="jump" id="jump"></div>
 <div id="out"></div>
 
-<template id="tpl-eow-site-tours" data-cat="Professional communication">
-        <h4>Connecting Teachers to Local Science Workplaces Through Site Tours</h4>
-        <p>As a logistics and communications intern with Ignited Education, I coordinate site tours that bring teachers into science and technology workplaces so they can see the careers their students might one day pursue. The tours are part of programs such as Bioeconomy Week, Science in the City, and Semiconductor Week. I contact host organizations, including the University of Washington&rsquo;s Institute for Protein Design and Heirloom Carbon, to settle dates and tour plans, then write the emails and internal updates that keep my managers and hosts working from the same information.</p>
-        <p>Most students never see the inside of a laboratory or a biotechnology company, and their teachers often have not either. When a teacher walks through a real workplace and meets the people in it, that picture travels back to a classroom and shapes who students believe belongs in science and health fields. Because I handle the details, scientists can spend their time on the tour itself instead of on scheduling.</p>
-        <p>I learned to write messages that a busy reader can act on in one pass: the date and time first, then the location, then what the person needs to do. I also learned to anticipate questions before they are asked, such as parking, building access, and group size, since each unanswered question costs a host or teacher another round of email. I now use the same habit when I draft workshop reminders for students and families, and when I explain my research to people outside engineering.</p>
-        <p>With a fellow intern, I produced a poster summarizing the program&rsquo;s reach. I also co-wrote a LinkedIn post to share what teachers took away from the visits. My own takeaway is that clear logistics are a form of respect for other people&rsquo;s time, and that respect is what makes partners say yes again.</p>
-        <div class="rail" data-rail="ignited" data-cap="Schedules for four of the 2025 teacher site tour weeks: Semiconductor Secrets, Science in the City, East Bay Sustainability, and South Bay Sustainability. Click a page to enlarge." hidden></div>
-        <div class="art"><div class="ty">Artifact</div><a href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7472720812140199937/" target="_blank" rel="noopener">LinkedIn post about the program</a><p>A LinkedIn post about my work with Ignited Education.</p></div>
-</template>
-<template id="tpl-eow-radio-script" data-cat="Professional communication">
-        <h4>Turning Grocery Workers&rsquo; Voices Into a Back Health Radio Program</h4>
-        <p>In fall 2025, I led the early development of a radio script on musculoskeletal health for grocery workers, through an internship connected to the Work Equity Research Center (WERC), part of the Washington State Department of Labor and Industries (L&amp;I), and the UW School of Public Health. Musculoskeletal disorders are injuries to muscles, joints, and the spine, and they are common in jobs with repetitive lifting and long hours on your feet. Occupational health guidance is usually written for researchers and managers, not the people doing the lifting. Audio can reach workers on a break or on the drive home, but only if it sounds like it was written for them.</p>
-        <p>I was asked to build a three-segment educational program from nothing, so I started by listening. I interviewed more than 20 frontline grocery employees about their daily tasks, what hurts by the end of a shift, and what safety advice they had already heard. I then rewrote ergonomic best practices from occupational medicine evidence as short, spoken advice. Writing for the ear meant one idea per sentence, no jargon, and a closing action in every segment. The interviews decided which tips stayed, because advice that ignores how a store really runs tends to be ignored. I also practiced turning evidence into behavior change messaging, the core of health communication. I now hold all my writing, from scripts to workshop slides to program emails, to one standard: a message is not finished until the person it is meant for can act on it.</p>
-        <p>The finished script gave WERC a draft that fit its broader product strategy.</p>
-        <div class="rail" data-rail="radio" data-cap="The radio script outline, 'Lift, Rest, Refresh: Put Your Foot Up for a Break!' Click a page to enlarge." hidden></div>
-        <div class="art"><div class="ty">Artifact</div><a href="https://docs.google.com/document/d/1Rzsadw0QAMvs7K59_YKMjUqlWPzrn669iuF6NuwDEFQ/edit?usp=sharing" target="_blank" rel="noopener">Radio Script for Grocery Store Workers</a><p>The script shows the plain-language, one-action-per-segment writing I developed from worker interviews.</p></div>
-</template>
-<template id="tpl-eow-microfluidics" data-cat="Research">
-        <h4>Designing Microfluidic Devices to Capture Single Cancer Cells</h4>
-        <p>I am a research assistant in the Yang Lab in the University of Washington&rsquo;s Department of Materials Science and Engineering. I first joined in Spring 2026. Our project focuses on circulating tumor cells, which are cancer cells that break away from a tumor and travel through the blood. They are rare, and studying them one at a time could reveal how cancer spreads. My goal is to design microfluidic devices, chips with channels thinner than a hair, that catch individual cells as fluid flows through them.</p>
-        <p>I adjust the shape and size of the channels to improve how reliably a single cell is trapped, and I use simulation software to model how pressure drives fluid through each design. These simulations let us test ideas before fabrication, which saves materials and weeks of lab time. I learned to treat each design as a hypothesis, to question what the model assumes, and to explain technical results to people outside engineering.</p>
-        <p>Testing every design by simulation is slow, so I am now developing a follow-up project, approved by my principal investigator, that trains a faster computer model on simulation results to suggest trap shapes automatically. This connects my wet lab and computational interests, and it is the direction I want my graduate research to take.</p>
-        <figure class="tall" data-opt><img src="portfolio/microfluidics.jpg" alt="Microfluidic single-cell trap design from the Yang Lab" loading="lazy" onerror="this.parentNode.remove()"><figcaption>Single-cell trap design from my work in the Yang Lab.</figcaption></figure>
-        <p>The work matters to public health because tools that make cancer biology measurable can eventually change how disease is understood and detected. It also taught me that careful, early testing is a form of stewardship over limited resources, a lesson I carry into my data and program work.</p>
-</template>
-<template id="tpl-eow-lipid" data-cat="Research">
-        <h4>Finding Diet-Related Lipid Signatures in a Colorectal Cancer Prevention Trial</h4>
-        <p>From August 2025 to February 2026, I was a research assistant in the Lampe Lab at the Fred Hutchinson Cancer Center, analyzing data from a randomized controlled crossover trial. In a crossover trial, every participant receives each intervention in turn, so people serve as their own comparison. More than 100 older, healthy adults took fish oil and fermentable fiber supplements, and I helped test how those supplements changed the lipids (fats) and aqueous metabolites (small water-soluble molecules made during metabolism) in their blood. These are biomarkers of colorectal cancer risk. Colorectal cancer is common, and diet is one of the few risk factors people can change. If we can show which dietary changes shift blood biomarkers, prevention advice can rest on measured evidence instead of guesses.</p>
-        <p>I worked with measurements of 1,444 lipids and 372 aqueous metabolites. With that many measurements, some will look significant by chance alone, so I used linear mixed models, which handle repeated measurements from the same person, and adjusted for covariates. I applied Benjamini-Hochberg false discovery rate correction, a method that limits how many false findings slip through. I then used principal component analysis and linear discriminant analysis, two methods for summarizing patterns, to see whether lipid patterns could tell the dietary interventions apart. I learned to ask what a result would look like if nothing were really happening before getting excited about it. I also learned that a result only helps if collaborators can follow it, so I presented our findings as the talk &ldquo;Ceramides and Gut Health&rdquo; to audiences at Fred Hutch and Texas A&amp;M.</p>
-        <p>The analysis is now part of a paper accepted at <i>The American Journal of Clinical Nutrition</i> in December 2026. <a href="index.html#/publications/pub-lipidome">See it under Publications</a>.</p>
-</template>
-<template id="tpl-eow-college-access" data-cat="Health advocacy and outreach">
-        <h4>Helping High School Students Navigate College and Financial Aid Applications</h4>
-        <p>Since September 2026, I have served as a College and Career Readiness Assistant with the Dream Project, a University of Washington program that supports high school students on their path to college. I am placed at Decatur High School in the Federal Way School District. My goal is to help students and their families get through the application process with fewer barriers. I lead workshops on the Free Application for Federal Student Aid (FAFSA) and the Washington Application for State Financial Aid (WASFA), the state form for students who cannot file the FAFSA, and I help seniors complete their college applications.</p>
-        <p>Education is one of the strongest social determinants of health, meaning a condition in people&rsquo;s lives that shapes health outcomes long before they reach a clinic. Cost and confusing paperwork keep many capable students from applying at all, so helping a student finish a financial aid form is a concrete way to widen access to opportunities linked to longer, healthier lives.</p>
-        <p>I learned to turn dense instructions into clear steps, to check understanding without making a student feel judged, and to plan workshops so families with different levels of familiarity with the system can all follow along. Information only helps when the reader can use it, a lesson I also apply when I write for teachers in my internship and for non-scientists when I describe my research.</p>
-        <p>The most direct impact is on individual students: a completed application is a door that stays open. Next, I am proposing a speaker and mentorship project at Decatur, with my site supervisor as mentor, that would connect students with people working in health and science careers.</p>
-        <div class="rail" data-rail="posters" data-cap="The Decatur Career Center poster set. Each poster has a QR code that opens a page with its links. Click a poster to enlarge." hidden></div>
-        <figure class="tall" data-fallback="posters"><a href="portfolio/decatur-guaranteed-admission-flyer.jpg"><img src="portfolio/decatur-guaranteed-admission-flyer.jpg" alt="Flyer for Federal Way seniors explaining that Washington colleges including Central Washington, Eastern Washington, Evergreen State, Washington State, and Western Washington guarantee admission with a 3.0 GPA" loading="lazy" width="1000" height="1294"></a><figcaption>Flyer for Federal Way seniors explaining which Washington colleges guarantee admission at a 3.0 GPA, with a QR code to the full list.</figcaption></figure>
-        <div class="art"><div class="ty">Artifact</div><a href="https://app.notion.com/p/Decatur-Career-Center-Poster-Links-40edfd62e3398197ab78c2464b7938db" target="_blank" rel="noopener">Decatur Career Center: Poster Links</a><p>Each poster at the Career Center has a QR code that opens a plain-language page on one topic, such as senior deadlines, guaranteed admission, FAFSA or WASFA, community college, and scholarships.</p></div>
-</template>
-<template id="tpl-eow-street-medicine" data-cat="Health advocacy and outreach">
-        <h4>Bringing Health Resources to People Experiencing Homelessness Through Street Medicine</h4>
-        <p>From September 2025 to March 2026, I served as Co-Director of Education for U-District Street Medicine, a group that supports people experiencing homelessness in Seattle&rsquo;s University District. I led a team of 40 and focused on health education, which means deciding what people need to know and how to get it to them in a form they will use. Housing is a major social determinant of health, meaning a condition in daily life that shapes health long before anyone sees a clinician. People without housing often do not know which services exist or how to reach them, and information that is hard to read or hard to find does little good.</p>
-        <p>Two projects shaped my role. First, we built a community resource podcast from scratch, and I worked with the team to define the audience, set a content roadmap, and plan how episodes would be distributed. Second, we made a street medicine resource pamphlet. It was a group effort across the education team, and I designed it. A printed pamphlet works without a phone or data plan, and a podcast reaches people who engage with audio, so the two formats cover different needs. Coordinating 40 people taught me to break a large goal into pieces that individual team members can own and finish. The pamphlet taught me that a first draft is a hypothesis: asking readers what confused them improved it more than polishing on my own. I plan to carry that habit of testing materials with their intended audience into my public health work.</p>
-        <p>The pamphlet has been handed out to more than 200 people experiencing homelessness, and we revised it based on feedback from the people who received it.</p>
-        <div class="rail" data-rail="pamphlet" data-cap="The full University District Resource Guide, a group effort by the U-District Street Medicine education team. Click a page to enlarge." hidden></div>
-        <div class="art"><div class="ty">Artifact</div><a href="https://canva.link/pqz8w8qhgkbsnpk" target="_blank" rel="noopener">Street Medicine Resource Guide</a><p>A group effort by the U-District Street Medicine education team, handed out to more than 200 people. Open it in Canva to see the full design.</p></div>
-</template>
 
-  <footer>Seattle, WA. <a href="index.html">Home</a> &nbsp;/&nbsp; <a href="Karthikeya_Kusuma_CV.pdf" target="_blank" rel="noopener">CV</a></footer>
+</main>
+  <footer><p>&copy; 2026 Karthikeya Kusuma. All rights reserved. <a href="acknowledgements.html">Acknowledgements and copyright</a></p><p>Seattle, WA. Site last updated December 2026.</p></footer>
 </div>
 <script src="entries.js?v=3"></script>
 <script src="showcase.js?v=9"></script>
+<script src="eows.js?v=1"></script>
 <script>
+Object.keys(EOW).forEach(function(k){var t=document.createElement("template");t.id="tpl-"+k;t.setAttribute("data-cat",EOW[k].cat);t.innerHTML=EOW[k].html;document.body.appendChild(t);});
 (function(){
   var G=[["computation","Learning How Molecules Behave","Simulation and machine learning, so we can explain and design the materials people depend on.",["computation"],"Molecules"],["research","Learning From Data About People","Public health research that starts with who is counted and who is missed.",["research"],"People"],["clinical","Learning at the Bedside","Clinical work that shows me who the science is for.",["clinical"],"Clinic"],["outreach","Teaching and Mentoring","Tutoring, college access, and health education, so more people can use what they learn.",["outreach"],"Teaching"],["leadership","Communicating and Leading","Writing, organizing, and advising, so good programs reach the people they are for.",["leadership"],"Leading"]];
 var ICN={"computation": ["b", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"6\" y=\"6\" width=\"12\" height=\"12\" rx=\"2\"/><path d=\"M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4\"/></svg>"], "research": ["g", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3\"/><path d=\"M8 14h8\"/></svg>"], "clinical": ["r", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 12h4l3-8 4 16 3-8h4\"/></svg>"], "outreach": ["p", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M2 9l10-5 10 5-10 5z\"/><path d=\"M6 11v5c3 2 9 2 12 0v-5\"/></svg>"], "leadership": ["l", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z\"/><path d=\"M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12\"/></svg>"], "projects": ["t", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3l9 5-9 5-9-5z\"/><path d=\"M3 13l9 5 9-5\"/></svg>"]};
@@ -248,49 +209,6 @@ var ICN={"computation": ["b", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><
   if(location.hash){var el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView();}
 })();
 </script>
-<script>
-/* Image rails (scrolling strips with click-to-enlarge). Files that do not exist yet are skipped,
-   so adding a file to the folder is all it takes to show it. */
-var RAILS={
-  employment:{dir:"portfolio/employment/",files:["page-1.jpg","page-2.jpg","page-3.jpg","page-4.jpg","page-5.jpg","page-6.jpg","page-7.jpg","page-8.jpg"],alt:"Employment and anxiety study draft, page "},
-  pamphlet:{dir:"portfolio/street-medicine/",files:["page-01.jpg","page-02.jpg","page-03.jpg","page-04.jpg","page-05.jpg","page-06.jpg","page-07.jpg","page-08.jpg","page-09.jpg","page-10.jpg","page-11.jpg","page-12.jpg","page-13.jpg","page-14.jpg","page-15.jpg","page-16.jpg","page-17.jpg","page-18.jpg","page-19.jpg","page-20.jpg","page-21.jpg","page-22.jpg","page-23.jpg","page-24.jpg","page-25.jpg","page-26.jpg","page-27.jpg","page-28.jpg","page-29.jpg"],alt:"University District Resource Guide, page "},
-  ignited:{dir:"portfolio/ignited/",files:["page-01.jpg","page-02.jpg","page-03.jpg","page-04.jpg"],alt:"Ignited Education 2025 program schedule, "},
-  radio:{dir:"portfolio/radio-script/",files:["page-01.jpg","page-02.jpg","page-03.jpg","page-04.jpg"],alt:"Radio script outline, page "},
-  posters:{dir:"portfolio/posters/",files:["poster-01.jpg","poster-02.jpg","poster-03.jpg","poster-04.jpg","poster-05.jpg","poster-06.jpg","poster-07.jpg","poster-08.jpg","poster-09.jpg","poster-10.jpg","poster-11.jpg","poster-12.jpg","poster-13.jpg"],alt:"Decatur Career Center poster "}
-};
-(function(){
-  var AR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M';
-  var L=document.createElement("div");L.className="lb";L.hidden=true;L.setAttribute("role","dialog");L.setAttribute("aria-label","Image viewer");
-  L.innerHTML='<button class="x" type="button" aria-label="Close">&times;</button><button class="nav prev" type="button" aria-label="Previous">'+AR+'15 5l-7 7 7 7"/></svg></button><img alt=""><button class="nav next" type="button" aria-label="Next">'+AR+'9 5l7 7-7 7"/></svg></button><div class="n"></div>';
-  document.body.appendChild(L);
-  var li=L.querySelector("img"),ln=L.querySelector(".n"),cur=[],ci=0;
-  function show(k){ci=(k+cur.length)%cur.length;li.src=cur[ci].src;li.alt=cur[ci].alt;ln.textContent=(ci+1)+" of "+cur.length;}
-  function open(list,k){cur=list;L.hidden=false;show(k);L.querySelector(".x").focus();}
-  function close(){L.hidden=true;li.removeAttribute("src");}
-  L.querySelector(".x").onclick=close;L.querySelector(".prev").onclick=function(){show(ci-1);};L.querySelector(".next").onclick=function(){show(ci+1);};
-  L.addEventListener("click",function(e){if(e.target===L)close();});
-  document.addEventListener("keydown",function(e){if(L.hidden)return;if(e.key==="Escape")close();else if(e.key==="ArrowLeft")show(ci-1);else if(e.key==="ArrowRight")show(ci+1);});
-  document.querySelectorAll(".rail[data-rail]").forEach(function(root){
-    var cfg=RAILS[root.getAttribute("data-rail")];if(!cfg)return;
-    var found=[],pending=cfg.files.length;
-    cfg.files.forEach(function(f,k){
-      fetch(cfg.dir+f,{method:"HEAD"}).then(function(r){if(r.ok)found[k]={src:cfg.dir+f,thumb:cfg.dir+"t/"+f,alt:cfg.alt+parseInt(f.match(/\d+/)[0],10)};done();}).catch(done);
-    });
-    function done(){if(--pending)return;var list=found.filter(Boolean);if(list.length)build(list);}
-    function build(list){
-      root.innerHTML='<button class="nav prev" type="button" aria-label="Scroll back">'+AR+'15 5l-7 7 7 7"/></svg></button><div class="track" tabindex="0"></div><button class="nav next" type="button" aria-label="Scroll forward">'+AR+'9 5l7 7-7 7"/></svg></button><div class="cap"></div>';
-      root.querySelector(".cap").textContent=root.getAttribute("data-cap")||"";
-      var tr=root.querySelector(".track"),pv=root.querySelector(".prev"),nx=root.querySelector(".next");
-      list.forEach(function(p,k){var b=document.createElement("button");b.type="button";b.className="slide";b.setAttribute("aria-label","Enlarge: "+p.alt);b.innerHTML='<img loading="lazy">';b.firstChild.src=p.thumb;b.firstChild.alt=p.alt;b.onclick=function(){open(list,k);};tr.appendChild(b);});
-      function step(){var s=tr.querySelector(".slide");return s?s.offsetWidth+12:200;}
-      function upd(){pv.disabled=tr.scrollLeft<4;nx.disabled=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4;}
-      pv.onclick=function(){tr.scrollBy({left:-step()*2});};nx.onclick=function(){tr.scrollBy({left:step()*2});};
-      tr.addEventListener("scroll",upd,{passive:true});window.addEventListener("resize",upd);
-      root.hidden=false;upd();
-      var fb=root.parentNode.querySelector('[data-fallback="'+root.getAttribute("data-rail")+'"]');if(fb)fb.hidden=true;
-    }
-  });
-})();
-</script>
+<script src="rails.js?v=1"></script>
 </body>
 </html>
