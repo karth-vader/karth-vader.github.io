@@ -138,7 +138,7 @@ nav a:hover{color:var(--ink);border-bottom-color:var(--accent)}
 nav a.on{color:var(--ink);border-bottom-color:var(--ink);font-weight:700}
 nav a.ext{display:flex;align-items:center;gap:6px}
 nav ul{gap:0 16px}
-nav ul li:nth-last-child(2){margin-left:auto;padding-left:20px;border-left:1px solid var(--line)}
+nav ul li.split{margin-left:auto;padding-left:20px;border-left:1px solid var(--line)}
 @media(max-width:900px){nav ul{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav ul::-webkit-scrollbar{display:none}nav li{flex:0 0 auto}}
 nav a.ext svg,.pl svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
 .page h1{font-weight:400}
@@ -183,12 +183,42 @@ nav a.ext:hover svg{color:var(--accent)}
 .btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px;margin-right:7px;color:#c9822f}
 .btn:hover svg{color:var(--bg)}
 @media (max-width:640px){.hl a{grid-template-columns:1fr}}
+
+nav.site{margin-left:auto;display:flex;flex-wrap:wrap;gap:0 18px;font-size:.92rem;position:static}
+nav.site a{display:inline;padding:0;border:0;color:var(--muted);text-decoration:none}
+nav.site a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){.top{flex-wrap:wrap}nav.site{margin-left:0;width:100%;gap:0 14px;padding:2px 0 4px}}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--bg);padding:8px 14px;z-index:99}
+.skip:focus{left:12px;top:8px}
+.pron{font-size:1.05rem;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--muted);font-weight:400;letter-spacing:0;margin-left:6px;white-space:nowrap}
+.hero{display:flex;gap:28px;align-items:flex-start}
+.hero .txt{flex:1;min-width:0}
+.portrait{flex:0 0 170px;margin:6px 0 0}
+.portrait img{display:block;width:170px;height:200px;object-fit:cover;border:1px solid var(--line);border-radius:4px}
+.dated{color:var(--muted);font-size:.86rem;margin:-2px 0 8px}
+.phil{margin:6px 0 0;padding:16px 20px;border-left:3px solid var(--accent);background:var(--tint);max-width:68ch}
+.phil .kw{font-family:Georgia,"Times New Roman",serif;font-size:1.25rem;margin:0 0 8px}
+.phil p{margin:0}
+.sel{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0 4px}
+.sel a{display:block;text-decoration:none;color:var(--ink)}
+.sel img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:top;border:1px solid var(--line);transition:border-color .15s}
+.sel a:hover img{border-color:var(--accent)}
+.sel span{display:block;font-size:.86rem;color:var(--muted);margin-top:6px;line-height:1.4}
+.sel a:hover span{color:var(--accent)}
+.pfig{float:right;width:250px;margin:4px 0 16px 28px}
+.pfig.wide{width:300px}
+.pfig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px}
+.pfig figcaption{color:var(--muted);font-size:.84rem;margin-top:6px;line-height:1.4}
+.page::after{content:"";display:block;clear:both}
+footer p{margin:0 0 4px}
+@media (max-width:640px){.hero{flex-direction:column-reverse;gap:6px}.portrait{flex:none}.portrait img{width:120px;height:140px}.pfig,.pfig.wide{float:none;width:100%;max-width:320px;margin:4px 0 16px}.sel{grid-template-columns:repeat(3,1fr);gap:8px}.sel span{font-size:.78rem}}
 </style>
 </head>
 <body>
+<a class="skip" href="#content">Skip to content</a>
 <div class="bar"><div class="wrap">
-  <div class="top"><div class="soc"><a href="https://github.com/karth-vader" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a><a href="https://linkedin.com/in/karthikeya-kusuma" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a><a href="https://orcid.org/0009-0002-6812-4299" aria-label="ORCID" title="ORCID"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8.5 10.5v6M12 10.5h2.2a3 3 0 0 1 0 6H12z"/><circle cx="8.5" cy="7.8" r=".6"/></svg></a><a href="mailto:karth@uw.edu" aria-label="Email" title="karth@uw.edu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M22 6l-10 7L2 6"/></svg></a></div><span class="vr"></span><a class="me" href="#/">Karthikeya Kusuma</a></div>
-  <nav aria-label="Pages"><ul>
+  <div class="top"><div class="soc"><a href="https://github.com/karth-vader" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a><a href="https://linkedin.com/in/karthikeya-kusuma" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a><a href="https://orcid.org/0009-0002-6812-4299" aria-label="ORCID" title="ORCID"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8.5 10.5v6M12 10.5h2.2a3 3 0 0 1 0 6H12z"/><circle cx="8.5" cy="7.8" r=".6"/></svg></a><a href="mailto:karth@uw.edu" aria-label="Email" title="karth@uw.edu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M22 6l-10 7L2 6"/></svg></a></div><span class="vr"></span><a class="me" href="#/">Karthikeya Kusuma</a><nav class="site" aria-label="Site"><a href="showcase.html">Work Showcase</a><a href="portfolio.html">Portfolio</a><a href="Karthikeya_Kusuma_CV.pdf" target="_blank" rel="noopener" title="CV, updated December 2026 (PDF)">CV</a><a href="acknowledgements.html">Acknowledgements</a></nav></div>
+  <nav aria-label="Experience"><ul>
     <li><a href="#/" data-p="home">Home</a></li>
     <li><a href="#/computation" data-p="computation">Computation</a></li>
     <li><a href="#/research" data-p="research">Health research</a></li>
@@ -197,18 +227,34 @@ nav a.ext:hover svg{color:var(--accent)}
     <li><a href="#/teaching" data-p="teaching">Teaching</a></li>
     <li><a href="#/leading" data-p="leading">Leadership</a></li>
     <li><a href="#/projects" data-p="projects">Projects</a></li>
-    <li><a href="Karthikeya_Kusuma_CV.pdf" target="_blank" rel="noopener">CV</a></li>
-    <li><a class="ext" href="portfolio.html"><span>Portfolio</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></a></li>
   </ul></nav>
 </div></div>
-<div class="wrap">
+<div class="wrap" id="content">
 
 <main id="p-home" class="page" data-title="Karthikeya Kusuma">
-  <h1>Karthikeya Kusuma</h1>
+  <div class="hero"><div class="txt">
+  <h1>Karthikeya Kusuma <span class="pron">(he/him)</span></h1>
   <p class="tag">I study how molecules behave, and I work in the clinics where that knowledge has to land.</p>
-  <p>I'm a junior at the University of Washington studying Biochemistry and Public-Global Health. I build machine-learned models for molecular dynamics, run health research on clinical trial and population data, and work in a neurology clinic. I plan to apply to PhD programs in Autumn 2027.</p>
-  <p class="contact"><a class="btn" href="Karthikeya_Kusuma_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a><a class="btn" href="portfolio.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Portfolio</a></p>
-  <ul class="hl">
+  <p class="o">B.S. in Public-Global Health and B.S. in Honors Biochemistry, University of Washington, Class of 2028. Minors in Statistics and Applied Mathematics.</p>
+  </div><figure class="portrait" hidden><img src="img/headshot.jpg" alt="Portrait of Karthikeya Kusuma" onload="this.parentNode.hidden=false" onerror="this.parentNode.remove()"></figure></div>
+
+  <div class="sub2" id="about">About me</div>
+  <p>I'm a junior at the University of Washington studying Public-Global Health and Honors Biochemistry. Some of my earliest work was in a neurology clinic, where I spent more than 2,000 hours helping patients through exams and saw how much good care depends on a clear explanation. That pulled me two ways at once: toward the science of how molecules and bodies work, and toward the people who have to live with what that science finds.</p>
+  <p>Today I build machine-learned models for molecular dynamics, analyze health data from clinical trials and population studies, and spend as much time as I can teaching. I led education for U-District Street Medicine, tutored sixth graders in math, and now help Decatur High School seniors through college and financial aid applications. The thread through all of it is education: making hard ideas usable by the people who need them, whether that is a patient, a student, or a researcher in another field. I plan to apply to PhD programs in Autumn 2027.</p>
+
+  <div class="sub2" id="philosophy">My philosophy</div>
+  <div class="phil"><p class="kw">Learn it deeply. Explain it simply. Ask who is missing.</p><p>Science only improves health when people can use it. I try to understand things well enough to teach them, to listen before I explain, and to ask who a study, a program, or a pamphlet leaves out. Whether I am tuning a simulation or handing someone a resource guide on the street, I want my work to be careful, clear, and built for the person on the other end.</p></div>
+
+  <div class="sub2">Selected work</div>
+  <div class="sel">
+    <a href="showcase.html#eow-street-medicine"><img src="portfolio/street-medicine/t/page-01.jpg" alt="Cover of the University District Resource Guide, with purple title text over a light map of the University District" loading="lazy" width="420" height="420"><span>A resource guide for people experiencing homelessness, made with the U-District Street Medicine education team</span></a>
+    <a href="showcase.html#eow-college-access"><img src="portfolio/posters/t/poster-01.jpg" alt="Poster for Decatur High School seniors titled 'OK but when is everything due??' listing college and financial aid deadlines from November 15 to May 1, with a QR code" loading="lazy" width="420" height="543"><span>College and financial aid deadline posters for Decatur High School seniors</span></a>
+    <a href="showcase.html#eow-site-tours"><img src="portfolio/ignited/t/page-01.jpg" alt="Ignited Education schedule for Semiconductor Secrets week, June 2 to 6, 2025, listing daily site tours at Samsung, Applied Materials, Stanford, Intel, Nokia, and SEMI Foundation" loading="lazy" width="420" height="543"><span>Site tour schedules that brought teachers into science workplaces</span></a>
+  </div>
+  <p class="contact"><a class="btn" href="showcase.html">Work Showcase</a><a class="btn" href="Karthikeya_Kusuma_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a><a class="btn" href="portfolio.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Portfolio</a></p>
+  <p class="dated">CV last updated December 2026.</p>
+  <div class="sub2">Explore my experience</div>
+  <ul class="hl" style="margin-top:0;border-top:0">
     <li><a href="#/computation" class="c-b"><span class="k"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></i>Computation and ML</span><span class="d">Machine-learned interatomic potentials at PNNL, a first-author line notation at MIT, and deep learning surrogate models at UW and the Institute for Protein Design<span class="go">See computation and ML</span></span></a></li>
     <li><a href="#/research" class="c-g"><span class="k"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M8 14h8"/></svg></i>Health research</span><span class="d">Lipidomics from a randomized trial (1,444 lipids, 107+ participants) at Fred Hutch, plus maternal viral load and gun violence data pipelines in R<span class="go">See health research</span></span></a></li>
     <li><a href="#/clinical" class="c-r"><span class="k"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></i>Clinical</span><span class="d">2,000+ hours in a neurology clinic, assisting 15+ neurologists across 1,000+ patients and 200+ neurological exams<span class="go">See clinical work</span></span></a></li>
@@ -219,30 +265,34 @@ nav a.ext:hover svg{color:var(--accent)}
   </ul>
   <div class="sub2">Education</div>
 
-  <div class="item"><div class="when">2025 to 2028</div><div class="what"><div class="t">University of Washington, Seattle</div><div class="o">B.S. in Public-Global Health and B.S. in Biochemistry; Minors in Statistics and Applied Mathematics</div><p>Coursework: Biochemistry, Physical Chemistry, Advanced Bio-Organic Chemistry, Organic Chemistry, General Chemistry, General Biology, Calculus-Based Physics, Biostatistics, Graduate Global Health, Graduate Chemistry and Materials Science</p></div></div>
+  <div class="item"><div class="when">2025 to 2028</div><div class="what"><div class="t">University of Washington, Seattle</div><div class="o">B.S. in Public-Global Health and B.S. in Honors Biochemistry; Minors in Statistics and Applied Mathematics</div><p>Coursework: Biochemistry, Physical Chemistry, Advanced Bio-Organic Chemistry, Organic Chemistry, General Chemistry, General Biology, Calculus-Based Physics, Biostatistics, Graduate Global Health, Graduate Chemistry and Materials Science</p></div></div>
 
 </main>
 
 <main id="p-computation" class="page" data-title="Computation and ML">
   <h2 class="pt c-b"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></i>Computation and ML</h2>
+  <figure class="pfig wide"><img src="img/computation.svg" alt="Illustration of a ball-and-stick molecule next to an atom surrounded by dotted force-field contours" width="560" height="240" loading="lazy"><figcaption>Illustration: molecules and the forces between them, the subject of my machine-learning work.</figcaption></figure>
   <p class="key"><span class="mk">&#9679;</span> Resulted in a published or accepted paper &nbsp;&nbsp; <span class="mk">&#9675;</span> Paper in preparation &nbsp;&nbsp; No symbol: no paper yet. Click an underlined title to see its paper in <a href="#/publications">Publications</a>.</p>
   <div id="s-computation"></div>
 </main>
 
 <main id="p-research" class="page" data-title="Health research">
   <h2 class="pt c-g"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M8 14h8"/></svg></i>Health research</h2>
+  <figure class="pfig wide"><img src="img/gad7-chart.jpg" alt="Bar chart titled Working Status versus GAD-7 Score, comparing high and low GAD-7 anxiety scores for students who do and do not work in a paid position. The high-score bar is tallest among working students." width="700" height="453" loading="lazy"><figcaption>Figure from my cross-sectional study of paid work and anxiety among 81 UW undergraduates.</figcaption></figure>
   <p class="key"><span class="mk">&#9679;</span> Resulted in a published or accepted paper &nbsp;&nbsp; <span class="mk">&#9675;</span> Paper in preparation &nbsp;&nbsp; No symbol: no paper yet. Click an underlined title to see its paper in <a href="#/publications">Publications</a>.</p>
   <div id="s-research"></div>
 </main>
 
 <main id="p-clinical" class="page" data-title="Clinical">
   <h2 class="pt c-r"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></i>Clinical work</h2>
+  <figure class="pfig wide"><img src="img/clinical.svg" alt="Illustration of six channels of brain wave (EEG) traces, one showing a sharp spike" width="560" height="240" loading="lazy"><figcaption>Illustration: EEG traces, a nod to the neurology clinic where I have worked since 2024.</figcaption></figure>
   <p class="lead">Ordered by hours.</p>
   <div id="s-clinical"></div>
 </main>
 
 <main id="p-publications" class="page" data-title="Publications">
   <h2 class="pt c-s"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></i>Publications</h2>
+  <figure class="pfig"><img src="portfolio/employment/t/page-1.jpg" alt="First page of the draft paper Employment Status and General Anxiety Among Undergraduate Students: A Cross-Sectional Study" width="360" height="466" loading="lazy"><figcaption>First page of my in-progress paper on employment and anxiety among undergraduates.</figcaption></figure>
   <p>Full list on <a href="https://orcid.org/0009-0002-6812-4299">ORCID</a>.</p>
 
   <div class="item" id="pub-hpv"><div class="when"><span class="mk">&#9679;</span> Published</div><div class="what"><div class="t"><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0360427">HPV Awareness, Vaccination, and Screening Disparities Among Bisexual-Identifying Populations: A Systematic Review</a></div><div class="o">PLOS ONE, 2026. Lawley Lab, UW School of Public Health. doi:10.1371/journal.pone.0360427</div><ul class="pb"><li>Systematic review of HPV awareness, vaccination, and screening disparities among bisexual-identifying populations</li><li>Database searches and eligibility screening across PubMed, CINAHL, and PsycINFO (PROSPERO CRD420251252015)</li></ul></div></div>
@@ -265,22 +315,25 @@ nav a.ext:hover svg{color:var(--accent)}
 
 <main id="p-teaching" class="page" data-title="Teaching and Mentoring">
   <h2 class="pt c-p"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></i>Teaching and Mentoring</h2>
+  <figure class="pfig"><img src="portfolio/posters/t/poster-01.jpg" alt="Poster for Decatur High School seniors titled OK but when is everything due, listing college and financial aid deadlines with a QR code" width="420" height="543" loading="lazy"><figcaption>One of the deadline posters I made for the Decatur High School Career Center.</figcaption></figure>
   <div id="s-outreach"></div>
 </main>
 
 <main id="p-leading" class="page" data-title="Communication and Leadership">
   <h2 class="pt c-l"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg></i>Communication and Leadership</h2>
+  <figure class="pfig"><img src="portfolio/ignited/t/page-01.jpg" alt="Ignited Education schedule for Semiconductor Secrets week, June 2 to 6, 2025, listing daily teacher site tours" width="420" height="543" loading="lazy"><figcaption>A site tour schedule from my internship with Ignited Education.</figcaption></figure>
   <div id="s-leadership"></div>
 </main>
 
 <main id="p-projects" class="page" data-title="Projects">
   <h2 class="pt c-t"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></i>Projects</h2>
+  <figure class="pfig wide"><img src="img/vortex.svg" alt="Illustration of a von Karman vortex street: alternating swirls trailing behind a circular cylinder" width="560" height="240" loading="lazy"><figcaption>Illustration: the swirling wake behind a cylinder, which I simulated with the lattice Boltzmann method.</figcaption></figure>
   <p class="lead">Things I have built, analyzed, written, and run. Each one links to a longer write-up in my <a href="portfolio.html#g-projects">portfolio</a>.</p>
   <div class="sub2">Computation and ML</div>
   <div id="s-projects"></div>
 </main>
 
-<footer>Seattle, WA. <a href="#/">Home</a> &nbsp;/&nbsp; <a href="Karthikeya_Kusuma_CV.pdf" target="_blank" rel="noopener">CV</a></footer>
+<footer><p>&copy; 2026 Karthikeya Kusuma. All rights reserved. <a href="acknowledgements.html">Acknowledgements and copyright</a></p><p>Seattle, WA. Site last updated December 2026. <a href="Karthikeya_Kusuma_CV.pdf" target="_blank" rel="noopener">CV</a> updated December 2026.</p></footer>
 </div>
 
 <script src="entries.js?v=3"></script>
@@ -324,7 +377,7 @@ function route(){
   var p=parts[0]||"home";
   if(pages.indexOf(p)<0)p="home";
   pages.forEach(function(n){document.getElementById("p-"+n).classList.toggle("on",n===p);});
-  document.querySelectorAll("nav a[data-p]").forEach(function(a){a.classList.toggle("on",a.getAttribute("data-p")===p);});
+  document.querySelectorAll("nav a[data-p]").forEach(function(a){var on=a.getAttribute("data-p")===p;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
   document.title=(p==="home"?"":document.getElementById("p-"+p).getAttribute("data-title")+" | ")+"Karthikeya Kusuma";
   document.querySelectorAll(".hit").forEach(function(x){x.classList.remove("hit");});
   var el=parts[1]&&document.getElementById(parts[1]);
