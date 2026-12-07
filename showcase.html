@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work Showcase | Karthikeya Kusuma</title>
+<meta name="description" content="Work Showcase for Karthikeya Kusuma: professional communication, research, and health advocacy and outreach, with artifacts.">
+<link rel="canonical" href="https://karth-vader.github.io/showcase.html">
+<style>
+:root{--bg:#faf8f3;--ink:#1f1d1a;--muted:#6b665d;--line:#e4dfd3;--accent:#9c4a2f;--tint:#f0e9da}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%;overflow-wrap:break-word}
+a{color:var(--ink);text-decoration:underline;text-decoration-color:#cbc3b0;text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--accent);text-decoration-color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,.me{font-family:Georgia,"Times New Roman",serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px}
+.bar{position:sticky;top:0;background:rgba(250,248,243,.97);border-bottom:1px solid var(--line);z-index:5}
+.bar .wrap{padding-top:8px}
+.top{display:flex;align-items:center;gap:14px;padding:2px 0 4px}
+.soc{display:flex;align-items:center;gap:2px;margin-left:-8px}
+.soc a{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;color:var(--muted);text-decoration:none}
+.soc a:hover{color:var(--accent);background:var(--tint)}
+.soc svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.vr{width:1px;height:22px;background:var(--line)}
+.me{font-size:1.15rem;color:var(--ink);text-decoration:none}
+.me:hover{color:var(--accent)}
+nav{display:flex;gap:0 18px;font-size:.92rem}
+nav a{display:block;color:var(--muted);text-decoration:none;padding:0 0 10px;border-bottom:2px solid transparent}
+nav a:hover{color:var(--ink);border-bottom-color:var(--accent)}
+nav a.on{color:var(--ink);font-weight:700;border-bottom-color:var(--ink)}
+h1{font-size:2.1rem;font-weight:400;margin:20px 0 4px;letter-spacing:-.015em;line-height:1.1}
+.lead{color:var(--muted);margin:0 0 10px;max-width:68ch}
+.jump{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;font-size:.86rem}
+.jump a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+.jump a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+section{scroll-margin-top:90px;padding-top:32px}
+h2{font-size:1.5rem;font-weight:400;margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--ink);letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{display:block;position:relative;border:1px solid var(--line);background:#fffdf9;padding:14px 16px;color:var(--ink);text-decoration:none;transition:border-color .15s,box-shadow .15s}
+a.card:hover{border-color:#cfc6b1;box-shadow:inset 3px 0 0 var(--accent)}
+.card .ty{font-size:.76rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.card .ct{font-family:Georgia,serif;font-size:1.05rem;line-height:1.35;margin:4px 0}
+a.card:hover .ct{color:var(--accent)}
+.card .cd{color:#4a463f;font-size:.93rem;margin:0}
+.card .cm{color:var(--muted);font-size:.85rem;margin-top:8px}
+.empty{color:var(--muted);font-size:.95rem;margin:0}
+footer{margin-top:56px;border-top:1px solid var(--line);padding:18px 0 48px;color:var(--muted);font-size:.9rem}
+
+.cat-note{color:var(--muted);margin:0 0 6px;max-width:68ch;font-size:.95rem}
+.eow{display:grid;grid-template-columns:170px 1fr;gap:0 28px;padding:26px 0;border-bottom:1px solid var(--line);scroll-margin-top:90px;position:relative}
+.eow:last-child{border-bottom:0}
+.eow:target{background:var(--tint)}
+.eow .meta{color:var(--muted);font-size:.88rem;padding-top:6px}
+.eow .meta b{display:block;color:var(--ink);font-weight:700;margin-bottom:2px}
+.eow h3{font-family:Georgia,"Times New Roman",serif;font-size:1.3rem;font-weight:400;line-height:1.3;margin:0 0 12px;letter-spacing:-.005em}
+.eow p{margin:0 0 13px;max-width:68ch;font-size:.98rem;line-height:1.65}
+.art{position:relative;margin:16px 0 0;padding:14px 44px 14px 16px;border:1px solid var(--line);border-left:3px solid var(--line);background:#fffdf9;max-width:68ch;transition:border-color .15s,background .15s}
+.art:hover{border-left-color:var(--accent);background:#fff}
+.art .ty{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.art a{font-family:Georgia,serif;font-size:1.04rem}
+.art a::after{content:"";position:absolute;inset:0}
+.art::after{content:"\2197";position:absolute;right:16px;top:12px;color:var(--muted);font-size:1.1rem;transition:color .15s}
+.art:hover::after{color:var(--accent)}
+.art p{margin:4px 0 0;color:#4a463f;font-size:.9rem}
+.lead2{color:var(--muted);margin:6px 0 0}
+.pubc{margin:18px 0 0;padding:12px 16px;border:1px solid var(--line);border-left:3px solid var(--muted);background:#fffdf9;max-width:68ch}
+.pubc .ty{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pubc .pt{font-family:Georgia,serif;font-size:1.02rem;line-height:1.4;margin:4px 0}
+.pubc .po{color:#4a463f;font-size:.9rem}
+.pubc .pl2{display:inline-block;margin-top:6px;font-size:.88rem}
+.role{color:var(--muted);font-size:.86rem;margin-top:2px}
+.gsub{color:var(--muted);margin:8px 0 0;max-width:68ch}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:16px}
+.agrid .art{margin:0;max-width:none;display:flex;flex-direction:column}
+.agrid .from{margin-top:auto;padding-top:8px;font-size:.78rem;color:var(--muted)}
+figure{margin:16px 0 0;max-width:68ch}
+figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line)}
+figure.tall{max-width:380px}
+figcaption{color:var(--muted);font-size:.86rem;margin-top:6px}
+
+.carousel{max-width:420px;margin:18px 0 0}
+.carousel[hidden]{display:none}
+.cv{position:relative;border:1px solid var(--line);background:#fffdf9;touch-action:pan-y}
+.cv img{display:block;width:100%;height:auto}
+.cv .nav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(250,248,243,.92);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:color .15s,border-color .15s}
+.cv .nav:hover{color:var(--accent);border-color:var(--accent)}
+.cv .nav:focus-visible{outline:2px solid var(--accent)}
+.cv .nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cv .prev{left:8px}.cv .next{right:8px}
+.cv .nav[disabled]{opacity:.3;cursor:default}
+.cv-meta{display:flex;align-items:center;justify-content:space-between;margin-top:8px;font-size:.86rem;color:var(--muted)}
+.dots{display:flex;gap:6px}
+.dots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer}
+.dots button[aria-current="true"]{background:var(--ink)}
+.dots button:hover{background:var(--accent)}
+
+.grp{font-family:Georgia,"Times New Roman",serif;font-size:1.1rem;font-weight:400;margin:30px 0 0;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.eow.blank{padding:18px 0}
+.eow.blank h3{font-size:1.1rem;margin:0 0 4px}
+.eow.blank .soon{color:var(--muted);font-size:.9rem;margin:0}
+
+.sub2x{font-family:Georgia,"Times New Roman",serif;font-size:1.1rem;margin:26px 0 0;padding-bottom:6px;border-bottom:1px solid var(--ink)}
+.idx{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 28px;margin:14px 0 6px;font-size:.92rem}
+.idx b{display:block;color:var(--muted);font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.idx ul{list-style:none;margin:0;padding:0}
+.idx li{margin:0 0 8px;line-height:1.35}
+.eow h3{font-size:1.2rem;margin:0 0 2px}
+.eow .org{color:var(--muted);font-size:.93rem;margin:0 0 4px}
+.sc{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);scroll-margin-top:90px}
+.sc:target{background:var(--tint)}
+.sc .tag{font-size:.76rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.sc h4{font-family:Georgia,"Times New Roman",serif;font-size:1.15rem;font-weight:400;line-height:1.3;margin:0 0 12px}
+.eow.blank .soon{margin:6px 0 0}
+section h2{margin-top:0}
+
+.rail{margin:18px 0 0;position:relative;max-width:100%}
+.rail[hidden]{display:none}
+.rail .track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:2px 2px 8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.rail .slide{flex:0 0 min(230px,62%);scroll-snap-align:start;border:1px solid var(--line);background:#fffdf9;padding:0;cursor:zoom-in;display:block}
+.rail .slide img{display:block;width:100%;height:auto}
+.rail .nav{position:absolute;top:calc(50% - 22px);width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(250,248,243,.95);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;z-index:2}
+.rail .nav:hover{color:var(--accent);border-color:var(--accent)}
+.rail .nav[disabled]{opacity:.3;cursor:default}
+.rail .nav svg,.lb .nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rail .prev{left:-8px}.rail .next{right:-8px}
+.rail .cap{color:var(--muted);font-size:.86rem;margin-top:4px}
+.lb{position:fixed;inset:0;background:rgba(20,18,15,.88);z-index:50;display:flex;align-items:center;justify-content:center;padding:24px}
+.lb[hidden]{display:none}
+.lb img{max-width:min(92vw,900px);max-height:90vh;width:auto;height:auto;background:#fff}
+.lb .nav,.lb .x{position:absolute;background:rgba(250,248,243,.95);border:0;border-radius:50%;width:42px;height:42px;cursor:pointer;color:var(--ink);display:flex;align-items:center;justify-content:center;padding:0;font-size:1.4rem;line-height:1}
+.lb .prev{left:14px;top:50%}.lb .next{right:14px;top:50%}.lb .x{right:14px;top:14px}
+.lb .n{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#eee;font-size:.86rem}
+@media (max-width:760px){.idx{grid-template-columns:1fr}}
+@media (max-width:760px){.eow{grid-template-columns:1fr;gap:4px 0;padding:22px 0}.eow .meta{padding:0}}
+@media (max-width:640px){.wrap{padding:0 18px}h1{font-size:1.85rem}.soc{margin-left:-6px}}
+
+.c-b{--cb:#e3eef8;--ci:#3f6f99}.c-g{--cb:#e4efdc;--ci:#5a7b3f}.c-r{--cb:#f7e3e3;--ci:#a5525a}.c-s{--cb:#f5ebd0;--ci:#8c6c20}.c-p{--cb:#f9e5d6;--ci:#a85a2e}.c-l{--cb:#ebe5f6;--ci:#6b5b9e}.c-t{--cb:#dcefeb;--ci:#2f7b72}
+.ic{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:11px;background:var(--cb);color:var(--ci);margin-right:12px;flex:0 0 auto}
+.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+h2.gh{display:flex;align-items:center}
+
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--bg);padding:8px 14px;z-index:99}
+.skip:focus{left:12px;top:8px}
+footer p{margin:0 0 4px}
+nav{flex-wrap:wrap}
+@media (max-width:640px){nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav a{white-space:nowrap}}
+
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;border-bottom:1px solid var(--line)}
+.tabs button{font:inherit;font-size:.95rem;background:transparent;border:0;border-bottom:2px solid transparent;padding:8px 2px 10px;margin-right:18px;color:var(--muted);cursor:pointer}
+.tabs button:hover{color:var(--ink);border-bottom-color:var(--accent)}
+.tabs button[aria-selected="true"]{color:var(--ink);font-weight:700;border-bottom-color:var(--ink)}
+.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.panel{padding-top:26px}
+.panel[hidden]{display:none}
+.panel h2{display:flex;align-items:center}
+.panel h2 small{display:block;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:.76rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.intro{max-width:68ch;margin:0 0 6px;font-size:1.02rem;line-height:1.65}
+.eow h3.et{font-family:Georgia,"Times New Roman",serif;font-size:1.3rem;font-weight:400;line-height:1.3;margin:0 0 4px}
+.eow .role{margin:0 0 12px}
+.n2{color:var(--muted);font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+@media (max-width:640px){.tabs button{margin-right:10px}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bar"><div class="wrap">
+  <div class="top"><div class="soc"><a href="https://github.com/karth-vader" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a><a href="https://linkedin.com/in/karthikeya-kusuma" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a><a href="https://orcid.org/0009-0002-6812-4299" aria-label="ORCID" title="ORCID"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8.5 10.5v6M12 10.5h2.2a3 3 0 0 1 0 6H12z"/><circle cx="8.5" cy="7.8" r=".6"/></svg></a><a href="mailto:karth@uw.edu" aria-label="Email" title="karth@uw.edu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M22 6l-10 7L2 6"/></svg></a></div><span class="vr"></span><a class="me" href="index.html">Karthikeya Kusuma</a></div>
+  <nav aria-label="Site"><a href="index.html">Home</a><a class="on" aria-current="page" href="showcase.html">Work Showcase</a><a href="portfolio.html">Portfolio</a><a href="Karthikeya_Kusuma_CV.pdf" target="_blank" rel="noopener">CV</a><a href="acknowledgements.html">Acknowledgements</a></nav>
+</div></div>
+<div class="wrap">
+<main id="main">
+<h1>Work Showcase</h1>
+<p class="lead">Three categories of my work, each with a short introduction and examples. Every example includes the artifact behind it, with a caption. Choose a category below.</p>
+<div class="tabs" role="tablist" aria-label="Work showcase categories"><button type="button" role="tab" id="tab-communication" aria-controls="panel-communication" aria-selected="true">Professional communication</button><button type="button" role="tab" id="tab-research" aria-controls="panel-research" aria-selected="false" tabindex="-1">Research</button><button type="button" role="tab" id="tab-advocacy" aria-controls="panel-advocacy" aria-selected="false" tabindex="-1">Health advocacy and outreach</button></div>
+<section class="panel" role="tabpanel" id="panel-communication" aria-labelledby="tab-communication">
+<h2 class="c-l"><i class="ic" data-ic="communication"></i><span><small>Professional communication</small>Writing So People Can Act</span></h2>
+<p class="intro">In public health, a good idea only helps if the right person understands it and knows what to do next. My communication work has taught me to start with the reader: a teacher deciding whether to join a site tour, or a grocery worker listening to a radio segment on a break. These examples show how I plan logistics so partners can say yes, interview an audience before writing for it, and turn evidence into one clear action.</p>
+<div class="list" data-eows='["eow-site-tours", "eow-radio-script"]' data-scs='[]'></div>
+</section>
+<section class="panel" role="tabpanel" id="panel-research" aria-labelledby="tab-research" hidden>
+<h2 class="c-g"><i class="ic" data-ic="research"></i><span><small>Research</small>Asking Careful Questions</span></h2>
+<p class="intro">Research is where I learned to treat every result as a question about who was measured and who was missed. My work runs from a randomized nutrition trial, to microfluidic chips that trap single cancer cells, to a survey of my own classmates. Across all three I practiced checking assumptions, handling messy data honestly, and explaining findings to people outside my field.</p>
+<div class="list" data-eows='["eow-lipid", "eow-microfluidics"]' data-scs='["act-employment-anxiety"]' data-first></div>
+</section>
+<section class="panel" role="tabpanel" id="panel-advocacy" aria-labelledby="tab-advocacy" hidden>
+<h2 class="c-p"><i class="ic" data-ic="advocacy"></i><span><small>Health advocacy and outreach</small>Meeting People Where They Are</span></h2>
+<p class="intro">The thread through my outreach work is education: giving people information they can use, in a place and format that fits their lives. With U-District Street Medicine, our education team built a resource guide for people experiencing homelessness, and at Decatur High School I help seniors through college and financial aid applications. Both taught me that access is a design problem, and that listening comes before teaching.</p>
+<div class="list" data-eows='["eow-street-medicine", "eow-college-access"]' data-scs='[]'></div>
+</section>
+
+</main>
+<footer><p>&copy; 2026 Karthikeya Kusuma. All rights reserved. <a href="acknowledgements.html">Acknowledgements and copyright</a></p><p>Seattle, WA. Site last updated December 2026.</p></footer>
+</div>
+<script src="entries.js?v=3"></script>
+<script src="showcase.js?v=9"></script>
+<script src="eows.js?v=1"></script>
+<script>
+(function(){
+  var ICN={communication:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg>',research:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M8 14h8"/></svg>',advocacy:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>'};
+  document.querySelectorAll("[data-ic]").forEach(function(i){i.innerHTML=ICN[i.getAttribute("data-ic")];});
+  function byId(id){return E.filter(function(e){return e.id===id;})[0];}
+  function byPf(pf){return E.filter(function(e){return e.pf===pf;})[0];}
+  function art(id,e,ttl,html){
+    var meta=e?'<b>'+e.d+'</b>':'<b>2026</b>';
+    return '<article class="eow" id="'+id+'"><div class="meta">'+meta+'</div><div><h3 class="et">'+ttl+'</h3>'+(e?'<div class="role">'+e.t+'. '+e.o+'</div>':'')+html+'</div></article>';
+  }
+  document.querySelectorAll(".list[data-eows]").forEach(function(box){
+    var out="";
+    JSON.parse(box.getAttribute("data-eows")).forEach(function(k){
+      var w=EOW[k],m=w.html.match(/<h4>([\s\S]*?)<\/h4>/);
+      out+=art(k,byPf(k),m?m[1]:"",w.html.replace(/<h4>[\s\S]*?<\/h4>/,""));
+    });
+    JSON.parse(box.getAttribute("data-scs")).forEach(function(id){
+      var w=SC[id],e=byId(id);
+      out+=art(id,e||{d:"2026",t:"Cross-sectional study",o:"UW School of Public Health. Seattle, WA"},w.t,'<p>'+w.p.join('</p><p>')+'</p>'+(w.a||''));
+    });
+    if(box.hasAttribute("data-first")){var tmp=document.createElement("div");tmp.innerHTML=out;var arts=[].slice.call(tmp.children);arts.unshift(arts.pop());out=arts.map(function(a){return a.outerHTML;}).join("");}
+    box.innerHTML=out;
+  });
+  var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
+  function sel(k,focus){
+    tabs.forEach(function(t){var on=t.id==="tab-"+k;t.setAttribute("aria-selected",on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute("aria-controls")).hidden=!on;if(on&&focus)t.focus();});
+    window.dispatchEvent(new Event("resize"));
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener("click",function(){var k=t.id.slice(4);history.replaceState(null,"","#"+k);sel(k);});
+    t.addEventListener("keydown",function(e){var d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(!d)return;var n=tabs[(i+d+tabs.length)%tabs.length];n.click();n.focus();});
+  });
+  function fromHash(){var h=location.hash.slice(1);if(!h)return;var p=document.getElementById(h);if(document.getElementById("tab-"+h)){sel(h);return;}if(p){var pn=p.closest(".panel");if(pn){sel(pn.id.slice(6));p.scrollIntoView();}}}
+  window.addEventListener("hashchange",fromHash);fromHash();
+})();
+</script>
+<script src="rails.js?v=1"></script>
+</body>
+</html>
