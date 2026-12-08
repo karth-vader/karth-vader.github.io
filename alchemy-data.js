@@ -60,7 +60,7 @@ var ALCHEMY = {
    show:["act-per-diem-medical-assistant-feb-2024","act-clinical-volunteer-colorectal-surgery-unit-sep-2024","act-clinical-volunteer-2023"],
    link:["Clinical work on my site","#/clinical"]},
   pubs: {sym:"Pb", name:"Publications and talks", icon:"book", tint:"s",
-   blurb:"A paper in PLOS ONE, one accepted at The American Journal of Clinical Nutrition, four more in preparation or in progress, and four talks.",
+   blurb:"Papers in PLOS ONE and The American Journal of Clinical Nutrition, four more in preparation or in progress, and four talks.",
    show:["pub-hpv","pub-lipidome","pub-mortality","pub-biobigsmiles","pub-al","pub-employment","talk-biobigsmiles","talk-microfluidics","talk-ceramides","talk-cele"],
    link:["Publications and talks on my site","#/publications"]},
   teaching: {sym:"Te", name:"Teaching and mentoring", icon:"board", tint:"p",
@@ -157,7 +157,7 @@ var ALCHEMY = {
 
   "pub-hpv": {t:"HPV Awareness, Vaccination, and Screening Disparities Among Bisexual-Identifying Populations: A Systematic Review", o:"PLOS ONE, 2026. Lawley Lab, UW School of Public Health", d:"Published",
    href:"https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0360427", hl:"Read the paper"},
-  "pub-lipidome": {t:"Combined Fish Oil and Fermentable Fiber Supplementation Substantially Remodel the Circulating Lipidome in a Randomized Trial in Older Healthy Adults", o:"The American Journal of Clinical Nutrition, accepted 2026. Lampe Lab, Fred Hutchinson Cancer Center", d:"Accepted", page:"#/publications"},
+  "pub-lipidome": {t:"Combined Fish Oil and Fermentable Fiber Supplementation Substantially Remodel the Circulating Lipidome in a Randomized Trial in Older Healthy Adults", o:"The American Journal of Clinical Nutrition, 2026, article 101665. Lampe Lab, Fred Hutchinson Cancer Center", d:"Published", page:"#/publications"},
   "pub-mortality": {t:"Similar Post-Neonatal 3-Year Mortality Among Children With and Without Perinatal HIV Exposure", o:"Njuguna Lab, WACh", d:"In preparation", page:"#/publications"},
   "pub-biobigsmiles": {t:"BioBIGSMILES: A Line Notation for Polymers", o:"First author. Olsen Lab, MIT Chemical Engineering", d:"In progress", page:"#/publications"},
   "pub-al": {t:"Al<sup>3+</sup> and Cl<sup>−</sup> Ion Pairing in Water from Machine-Learned Interatomic Potentials (working title)", o:"Dinpajooh Group, Pacific Northwest National Laboratory", d:"In progress", page:"#/publications"},
