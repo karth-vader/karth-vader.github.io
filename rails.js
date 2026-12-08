@@ -19,7 +19,9 @@ var RAILS={
   L.querySelector(".x").onclick=close;L.querySelector(".prev").onclick=function(){show(ci-1);};L.querySelector(".next").onclick=function(){show(ci+1);};
   L.addEventListener("click",function(e){if(e.target===L)close();});
   document.addEventListener("keydown",function(e){if(L.hidden)return;if(e.key==="Escape")close();else if(e.key==="ArrowLeft")show(ci-1);else if(e.key==="ArrowRight")show(ci+1);});
-  document.querySelectorAll(".rail[data-rail]").forEach(function(root){
+  /* initRails(scope) wires up any rails inside scope; pages that render content later call it again. */
+  window.initRails=function(scope){(scope||document).querySelectorAll(".rail[data-rail]:not([data-on])").forEach(function(root){
+    root.setAttribute("data-on","1");
     var cfg=RAILS[root.getAttribute("data-rail")];if(!cfg)return;
     var found=[],pending=cfg.files.length;
     cfg.files.forEach(function(f,k){
@@ -38,5 +40,6 @@ var RAILS={
       root.hidden=false;upd();
       var fb=root.parentNode.querySelector('[data-fallback="'+root.getAttribute("data-rail")+'"]');if(fb)fb.hidden=true;
     }
-  });
+  });};
+  initRails(document);
 })();
