@@ -98,7 +98,7 @@ const SCX = typeof SC !== "undefined" ? SC : {}, EOWX = typeof EOW !== "undefine
 const TIT = typeof TITLES !== "undefined" ? TITLES : {}, PUB = typeof PUBS !== "undefined" ? PUBS : {};
 function pubCard(ref){
  const u = PUB[ref]; if (!u) return "";
- return '<div class="pubc"><div class="pt">' + (u.u ? '<a href="' + u.u + '">' + u.t + "</a>" : u.t) + '</div><div class="po">' + u.o + '</div><a class="pl2" href="' + url("index.html#/publications") + '">See on Publications page</a></div>';
+ return '<div class="pubc"><div class="pt">' + (u.u ? '<a href="' + u.u + '">' + u.t + "</a>" : u.t) + '</div><div class="po">' + u.o + '</div>' + (u.ci ? '<p class="cite">' + u.ci + '</p>' : "") + '<a class="pl2" href="' + url("index.html#/publications") + '">See on Publications page</a></div>';
 }
 function block(ref){
  const e = LOOK[ref], x = A.items[ref];
