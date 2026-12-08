@@ -116,7 +116,7 @@ var PUBS = {
 /* Plain-language names for portfolio entries. The formal role still shows under each one. */
 var TITLES = {
 "act-employment-anxiety":"Does Working Through College Wear on Students?",
-"act-undergraduate-researcher-dinpajooh-group-nov-2026":"How Aluminum and Chloride Pair Up in Water",
+"act-undergraduate-researcher-dinpajooh-group-nov-2026":"Computing How Ions Pair Up in Water, With AI Agents",
 "act-research-assistant-olsen-lab-jun-2026":"A Written Language for Messy Molecules",
 "act-research-assistant-yang-baker-lab-mar-2026":"Catching Single Cancer Cells in Tiny Channels",
 "act-research-assistant-njuguna-lab-sep-2025":"Making a Maternal Viral Load Dataset Trustworthy",
