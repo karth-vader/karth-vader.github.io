@@ -125,8 +125,6 @@ html:has(.pop){overflow:hidden}
 html,body{overflow-x:clip}
 .e3layer{position:absolute;inset:0;pointer-events:none}.e3layer .e3{pointer-events:auto}
 .orb{position:absolute!important;inset:0 0 30px 0;width:auto!important;aspect-ratio:auto!important}
-/* wide screens: in the system view the heading becomes a column on the left and the complex gets the full height beside it */
-@media (min-width:1000px) and (min-aspect-ratio:5/4){main.lab.sys .ltop{position:absolute;left:0;top:0;width:min(400px,34%);z-index:3;pointer-events:none}main.lab.sys .ltop *{pointer-events:auto}}
 .stage{padding:0!important}
 .nb{position:absolute;left:0;top:0;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;will-change:transform}
 .nb span{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:2px;padding:2px 8px;border-radius:6px;background:rgba(18,16,22,.7);color:#f3efe6;font-size:13px;line-height:1.25;white-space:nowrap;text-align:center}
@@ -367,11 +365,8 @@ class Solar extends Component {
     const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
     /* ME is the central atom of a seven-coordinate complex: five ligands around the equator, one above and one below
        (a pentagonal bipyramid, like IF7). The whole complex turns as one rigid shape; each ligand points one lobe at ME. */
-    const s=this.state,N=SLIDES.length,tall=H>W*1.1;
-    /* on wide screens the heading sits in a column on the left, over the canvas: center the complex in the space to its right */
-    const lt=document.querySelector('.ltop'),cr=cv.getBoundingClientRect(),side=s.mode==='system'&&lt&&getComputedStyle(lt).position==='absolute'?Math.max(0,lt.getBoundingClientRect().right-cr.left):0;
-    const aW=W-side,aH=H-52,R=Math.min(W,H),cx=side+aW/2,cy=s.mode==='system'?aH/2+8:H/2;
-    const rA=tall?Math.min(W*0.40,aH*0.40):Math.min(aH*0.40,aW*0.36);
+    const R=Math.min(W,H),cx=W/2,cy=H/2,tall=H>W*1.1,s=this.state,N=SLIDES.length;
+    const rA=tall?W*0.34:Math.min(H*0.33,W*0.30);
     if(!this.geo){this.geo=SLIDES.map((S,k)=>{if(!k)return[0,0,0];if(k<=5){const t=(k-1)*2*Math.PI/5;return[Math.cos(t),0,Math.sin(t)];}return[0,k===6?1:-1,0];});
       const rot=(u,v)=>{const c=u[0]*v[0]+u[1]*v[1]+u[2]*v[2];let x=u[1]*v[2]-u[2]*v[1],y=u[2]*v[0]-u[0]*v[2],z=u[0]*v[1]-u[1]*v[0];const sn=Math.hypot(x,y,z);
         if(sn<1e-6){if(c>0)return[1,0,0,0,1,0,0,0,1];const p=Math.abs(u[0])<0.9?[1,0,0]:[0,1,0];x=u[1]*p[2]-u[2]*p[1];y=u[2]*p[0]-u[0]*p[2];z=u[0]*p[1]-u[1]*p[0];const m=Math.hypot(x,y,z);x/=m;y/=m;z/=m;
@@ -379,8 +374,8 @@ class Solar extends Component {
         x/=sn;y/=sn;z/=sn;const C=1-c;return[c+x*x*C,x*y*C-z*sn,x*z*C+y*sn,y*x*C+z*sn,c+y*y*C,y*z*C-x*sn,z*x*C-y*sn,z*y*C+x*sn,c+z*z*C];};
       this.lig=SLIDES.map((S,k)=>{if(!k||!S.lb||!S.lb.length)return null;const l=S.lb[0],m=Math.hypot(l[0],l[1],l[2])||1,p=this.geo[k];return rot([l[0]/m,l[1]/m,l[2]/m],[-p[0],-p[1],-p[2]]);});}
     const cY=Math.cos(this.yaw),sY=Math.sin(this.yaw),cP=Math.cos(this.pitch),sP=Math.sin(this.pitch);
-    const rb=rA*0.30;
-    const slots=SLIDES.map((S,k)=>{if(!k){const mr=rA*0.3;return{x:cx,y:cy,r:mr,rmax:mr,d:0};}const[a,b,c]=this.geo[k];
+    const rb=Math.min(R*0.1,rA*0.2);
+    const slots=SLIDES.map((S,k)=>{if(!k){const mr=Math.min(R*0.12,rA*0.2);return{x:cx,y:cy,r:mr,rmax:mr,d:0};}const[a,b,c]=this.geo[k];
       const X=a*cY+c*sY,Z1=-a*sY+c*cY,Y=b*cP-Z1*sP,Z=b*sP+Z1*cP,pk=1/(1-0.22*Z);
       return{x:cx+X*rA*pk,y:cy-Y*rA*pk,r:rb*pk*(0.8+0.2*(Z+1)/2),rmax:rb*1.3,d:Z};});
     this.slots=slots;this.rxy=1;
