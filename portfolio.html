@@ -475,8 +475,12 @@ $('orb').addEventListener('pointerdown',e=>C.grab(Object.assign(e,{})));
 {let d0=null;$('main').addEventListener('pointerdown',e=>{d0=[e.clientX,e.clientY];},true);
  $('main').addEventListener('click',e=>{if(C.state.mode!=='focus'||C.state.pop||!d0)return;if(Math.hypot(e.clientX-d0[0],e.clientY-d0[1])>6)return;
   if(e.target.closest('button,a,input,label,[data-e3],#top,#card,.ltop'))return;
-  const o=$('orb').getBoundingClientRect();if(o.width&&e.clientX>o.left&&e.clientX<o.right&&e.clientY>o.top&&e.clientY<o.bottom){
-    const r=Math.min(o.width,o.height),dx=e.clientX-(o.left+o.width/2),dy=e.clientY-(o.top+o.height/2+r*0.02);if(Math.hypot(dx,dy)<r*0.42)return;}
+  /* on the canvas, look at what is actually drawn under the click: dark means empty space, glow means the cloud */
+  const cv=$('cv'),o=cv.getBoundingClientRect();if(o.width&&e.clientX>o.left&&e.clientX<o.right&&e.clientY>o.top&&e.clientY<o.bottom){
+    try{const k=cv.width/o.width,h=Math.max(2,Math.round(14*k)),x=Math.round((e.clientX-o.left)*k)-h,y=Math.round((e.clientY-o.top)*k)-h;
+      const d=cv.getContext('2d').getImageData(Math.max(0,x),Math.max(0,y),2*h,2*h).data;let sum=0,n=0;
+      for(let i=0;i<d.length;i+=4){sum+=(d[i]*0.3+d[i+1]*0.59+d[i+2]*0.11)*d[i+3]/255;n++;}
+      if(n&&sum/n>5)return;}catch(err){}}
   C.back();});}
 $('find').addEventListener('input',e=>C.setState({q:e.target.value}));
 const sync=()=>document.body.classList.toggle('listup',$('rail').classList.contains('up'));$('railBtn').addEventListener('click',()=>{V.railUp();setTimeout(sync)});$('railX').addEventListener('click',()=>{V.railUp();setTimeout(sync)});new MutationObserver(sync).observe($('rail'),{attributes:true,attributeFilter:['class']});
