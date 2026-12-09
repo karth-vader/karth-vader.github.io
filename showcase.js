@@ -72,8 +72,8 @@ var SC = {
 "I learned to separate what founders hope is true from what customers actually say. I also saw how an organization can help people only if it reaches them in a form they can use. That applies to products, and to the way I want to share science."]},
 
 "act-student-advisory-board-member-arch-committee-2025":{cat:"Health advocacy and outreach",t:"Contributing to Equity and Anti-Racism Work in the School of Public Health",p:[
-"Since 2025 I have served as a student advisory board member on the ARCH Committee at the UW School of Public Health. The committee works on equity and anti-racism in the school and its programs.",
-"I have contributed to the equity and anti-racism workgroup&rsquo;s development, including academic support programming, building coalitions with campus student organizations and community-based organizations, and initiatives on critical thinking about the use of AI.",
+"From 2025 to 2026 I served as a student advisory board member on the ARCH Committee at the UW School of Public Health. The committee works on equity and anti-racism in the school and its programs.",
+"I contributed to the equity and anti-racism workgroup&rsquo;s development, including academic support programming, building coalitions with campus student organizations and community-based organizations, and initiatives on critical thinking about the use of AI.",
 "I learned that equity work moves slowly and depends on relationships. It also made me think about who gets access to science and mentorship, a question I want to keep asking as I move toward graduate research."]},
 
 "act-social-media-manager-and-editor-neuronotebook-jul-2024":{cat:"Professional communication",t:"Running a Science Education Platform With 25,000+ Followers",p:[
