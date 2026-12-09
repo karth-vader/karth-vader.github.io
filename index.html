@@ -490,7 +490,10 @@ $('orb').addEventListener('pointerdown',e=>C.grab(Object.assign(e,{})));
 /* inside a nucleus, a click on the dark space around the cloud goes back to the system */
 {let d0=null;$('main').addEventListener('pointerdown',e=>{d0=[e.clientX,e.clientY];},true);
  $('main').addEventListener('click',e=>{if(C.state.mode!=='focus'||C.state.pop||!d0)return;if(Math.hypot(e.clientX-d0[0],e.clientY-d0[1])>6)return;
-  if(e.target.closest('button,a,input,label,[data-e3],#top,#card,.ltop'))return;
+  if(e.target.closest('button,a,input,label,[data-e3],#card,.ltop'))return;
+  /* in the heading area, only the words themselves count; the empty space beside them is dark space */
+  const tp=e.target.closest('#top');if(tp&&e.target!==tp){const r=document.createRange();r.selectNodeContents(e.target);
+    if([...r.getClientRects()].some(q=>e.clientX>=q.left-4&&e.clientX<=q.right+4&&e.clientY>=q.top-4&&e.clientY<=q.bottom+4))return;}
   /* on the canvas, look at what is actually drawn under the click: dark means empty space, glow means the cloud */
   const cv=$('cv'),o=cv.getBoundingClientRect();if(o.width&&e.clientX>o.left&&e.clientX<o.right&&e.clientY>o.top&&e.clientY<o.bottom){
     try{const k=cv.width/o.width,h=Math.max(2,Math.round(14*k)),x=Math.round((e.clientX-o.left)*k)-h,y=Math.round((e.clientY-o.top)*k)-h;
