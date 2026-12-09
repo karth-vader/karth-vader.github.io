@@ -303,7 +303,7 @@ const hash=location.hash.slice(1),startI=Math.max(0,SLIDES.findIndex(s=>s.f===ha
 class Solar extends Component {
   constructor(p){super(p);this.state.mode='system';this.state.sel=null;this.orbit=0.35;this.slots=[];this.fade=1;}
   componentDidMount(){super.componentDidMount();
-    this.subs=this.clouds.map(A=>{const n=A.length/4,st=Math.max(1,Math.round(n/(this.lite?900:1700))),o=[];for(let k=0;k<n;k+=st)o.push(k);return o;});
+    this.resub();
     this.glows=PAL.map(c=>{const s=document.createElement('canvas');s.width=s.height=64;const g=s.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);
       r.addColorStop(0,c);r.addColorStop(.35,c+'99');r.addColorStop(1,c+'00');g.fillStyle=r;g.fillRect(0,0,64,64);return s;});}
   go(i,sel){const n=SLIDES.length;i=(i+n)%n;const s=this.state;
@@ -317,11 +317,11 @@ class Solar extends Component {
     const cy=Math.cos(this.yaw),sy=Math.sin(this.yaw),cp=Math.cos(this.pitch),sp=Math.sin(this.pitch),sc=r/127;
     const proj=(a,b,c)=>{const X=a*cy+c*sy,Z1=-a*sy+c*cy,Y=b*cp-Z1*sp,Z=b*sp+Z1*cp,k=1/(1-Z/700);return[x+X*sc*k,y-Y*sc*k,Z];};
     const list=full?null:idx,n=full?A.length/4:idx.length,bins=[];for(let b=0;b<10;b++)bins.push([]);
-    const P=new Float32Array((A.length/4)*3);const step=full&&this.lite?2:1;
+    const P=new Float32Array((A.length/4)*3);const step=full?Math.max(this.lite?2:1,[1,2,3,4][this.q||0]):1;
     for(let j=0;j<n;j+=step){const k=list?list[j]:j,q=proj(A[4*k],A[4*k+1],A[4*k+2]);P[3*k]=q[0];P[3*k+1]=q[1];bins[Math.max(0,Math.min(9,((q[2]+130)/26)|0))].push(k);}
     /* a soft haze first, so the points read as one density rather than separate stars */
-    if(this.glows){g.globalCompositeOperation='lighter';const gr=full?r*0.11:r*0.2,gs=full?3:2;
-      for(let b=0;b<10;b++){g.globalAlpha=(full?0.05:0.07)*(A===this.clouds[0]?0.3:1)*alpha*(0.5+b/18);const L=bins[b];for(let j=0;j<L.length;j+=gs){const k=L[j];g.drawImage(this.glows[A[4*k+3]],P[3*k]-gr,P[3*k+1]-gr,2*gr,2*gr);}}
+    if(this.glows){g.globalCompositeOperation='lighter';const gr=full?r*0.11:r*0.2,gs=(full?3:2)*((this.q||0)>=3&&full?3:(this.q||0)>=2?2:1);
+      for(let b=0;b<10;b++){g.globalAlpha=(full?0.05:0.07*(this.gboost||1)*(this.gk||1))*(A===this.clouds[0]?0.3:1)*alpha*(0.5+b/18);const L=bins[b];for(let j=0;j<L.length;j+=gs){const k=L[j];g.drawImage(this.glows[A[4*k+3]],P[3*k]-gr,P[3*k+1]-gr,2*gr,2*gr);}}
       g.globalCompositeOperation='source-over';}
     const base=full?(R/700)*(this.lite?1.25:1):Math.max(.4,r/240);
     for(let b=0;b<10;b++){const d=b/9,rr=(full?(1.15+1.35*d):(0.8+0.9*d))*base;g.globalAlpha=(full?(0.28+0.72*d):(0.35+0.55*d))*alpha;
@@ -343,16 +343,27 @@ class Solar extends Component {
       if(this.moved){const stop=ev=>{ev.stopPropagation();ev.preventDefault();};window.addEventListener('click',stop,true);setTimeout(()=>window.removeEventListener('click',stop,true),0);}};
     this.off=()=>{window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',end);window.removeEventListener('pointercancel',end);};
     window.addEventListener('pointermove',move);window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end);}
-  draw(t,spin){const cv=document.querySelector('canvas[data-den]');if(!cv||!this.subs)return;const dt=Math.min(50,t-(this.last||t));this.last=t;
+  /* adaptive quality: if frames take too long, step down (fewer points, less haze, fewer pixels) and stay there */
+  draw(t,spin){const t0=performance.now();this.built=0;this.born=this.born||t0;this.drawIn(t,spin);const took=performance.now()-t0;
+    this.q=this.q||0;document.documentElement.dataset.q=this.q;if(this.built>2||t0-this.born<1500||this.fade<1)return;this.avg=this.avg==null?took:this.avg*0.85+took*0.15;this.nq=(this.nq||0)+1;
+    if(!/[?&]hq/.test(location.search)&&this.nq>8&&this.avg>(this.state.mode==='focus'?16:11)&&this.q<3){this.q++;this.nq=0;this.avg=null;this.cache=null;this.subs=null;this.resub();}}
+  resub(){const per=[1700,1000,650,420][this.q||0]*(this.lite?0.6:1);this.gboost=Math.min(3,1700/per);
+    this.subs=this.clouds.map(A=>{const n=A.length/4,st=Math.max(1,Math.round(n/per)),o=[];for(let k=0;k<n;k+=st)o.push(k);return o;});}
+  /* the small orbiting clouds are drawn once into their own little canvas and reused; a couple are refreshed each frame as they turn */
+  blit(g,k,p,alpha,R,dpr){if(alpha<=0.01)return;const C=this.cache||(this.cache=[]),rm=Math.max(4,p.rmax),h=Math.ceil(rm*1.6),px=Math.ceil(h*2*dpr);
+    let c=C[k];if(!c||c.px!==px){const cv=document.createElement('canvas');cv.width=cv.height=px;c=C[k]={cv,px,h,yaw:1e9,pitch:0,want:true};}
+    if(c.want){const x=c.cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,2*h,2*h);this.gk=0.58;this.cloud(x,this.clouds[k],this.subs[k],h,h,rm,1,false,R);this.gk=1;c.yaw=this.yaw;c.pitch=this.pitch;c.want=false;this.built=(this.built||0)+1;}
+    const sc=p.r/rm,hw=h*sc;g.globalAlpha=Math.min(1,alpha);g.drawImage(c.cv,p.x-hw,p.y-hw,2*hw,2*hw);g.globalAlpha=1;}
+  drawIn(t,spin){const cv=document.querySelector('canvas[data-den]');if(!cv||!this.subs)return;const dt=Math.min(50,t-(this.last||t));this.last=t;
     if(this.ov&&!this.dragging){this.orbit+=this.ov*dt;this.yaw+=this.ov*dt*0.6;this.ov*=Math.pow(0.94,dt/16);if(Math.abs(this.ov)<2e-5)this.ov=0;}
     else if(spin){this.yaw+=dt*0.00018;if(this.state.mode==='system')this.orbit+=dt*0.00005;}
     this.fade=Math.min(1,this.fade+dt/650);const e=1-Math.pow(1-this.fade,3);
-    const dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;
+    const dpr=Math.min(window.devicePixelRatio||1,[2,1.5,1.25,1][this.q||0]),W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;
     if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);}
     const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
     const R=Math.min(W,H),cx=W/2,cy=H/2,tall=H>W*1.1,rx=tall?W*0.31:Math.min(W*0.40,R*0.80),ry=tall?Math.min(H*0.36,rx*1.25):Math.min(rx*0.42,H*0.36),s=this.state,N=SLIDES.length;
-    const slots=SLIDES.map((S,k)=>{if(!k)return{x:cx,y:cy,r:R*0.14,d:0};const th=this.orbit+(k-1)*2*Math.PI/(N-1),d=Math.sin(th);
-      return{x:cx+rx*Math.cos(th),y:cy+ry*d,r:Math.min(R*0.095,rx*0.24)*(0.72+0.4*(d+1)/2),d};});
+    const slots=SLIDES.map((S,k)=>{if(!k)return{x:cx,y:cy,r:R*0.14,rmax:R*0.14,d:0};const th=this.orbit+(k-1)*2*Math.PI/(N-1),d=Math.sin(th);
+      const rb=Math.min(R*0.095,rx*0.24);return{x:cx+rx*Math.cos(th),y:cy+ry*d,r:rb*(0.72+0.4*(d+1)/2),rmax:rb*1.12,d};});
     this.slots=slots;this.rxy=rx/Math.max(1,ry);
     const sysA=s.mode==='system'?e:1-e;
     /* the orbit itself, faint */
@@ -364,7 +375,9 @@ class Solar extends Component {
     else this.backFrom=null;
     const order=slots.map((p,k)=>k).filter(k=>k!==hero).sort((a,b)=>slots[a].d-slots[b].d);
     const focusDim=s.mode==='focus'?Math.max(0,sysA):sysA;
-    for(const k of order){const p=slots[k],hov=s.hov&&this.nucOf&&this.nucOf===k;this.cloud(g,this.clouds[k],this.subs[k],p.x,p.y,p.r,focusDim*(0.55+0.45*(p.d+1)/2+(hov?.2:0)),false,R);}
+    if(this.cache&&focusDim>0.01){const C=this.cache,st=order.filter(k=>C[k]).sort((a,b)=>Math.abs(C[b].yaw-this.yaw)+Math.abs(C[b].pitch-this.pitch)-Math.abs(C[a].yaw-this.yaw)-Math.abs(C[a].pitch-this.pitch));
+      const budget=(this.q||0)>=2?1:2;for(let j=0;j<Math.min(budget,st.length);j++)if(Math.abs(C[st[j]].yaw-this.yaw)+Math.abs(C[st[j]].pitch-this.pitch)>0.01)C[st[j]].want=true;}
+    for(const k of order){const p=slots[k],hov=s.hov&&this.nucOf&&this.nucOf===k;this.blit(g,k,p,focusDim*(0.55+0.45*(p.d+1)/2+(hov?.2:0)),R,dpr);}
     let proj=null;
     if(hero>=0){const full=hp.r>R*0.2,heroA=s.mode==='focus'&&!this.from?e:1;proj=this.cloud(g,this.clouds[hero],this.subs[hero],hp.x,hp.y,hp.r,heroA,full,R);}
     /* nucleus buttons follow their clouds */
