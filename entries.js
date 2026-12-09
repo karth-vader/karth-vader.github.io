@@ -61,7 +61,7 @@ var E = [
  {c:"leadership",s:"Sep 2025",d:"Sept 2025 – Dec 2025",t:"WERC and L&I Radio Script Internship",pf:"eow-radio-script",o:"UW School of Public Health. Seattle, WA",b:[
   "Led 0→1 development of a musculoskeletal-health radio script for grocery workers, conducting user interviews with 20+ frontline employees and synthesizing ergonomic best practices into a 3-segment educational program",
   "Translated public-health and occupational-medicine evidence into concise, behavior-change-oriented audio content aligned with WERC's broader product strategy"]},
- {c:"leadership",s:"2025",d:"2025 – Present",t:"Student Advisory Board Member, ARCH Committee",o:"UW School of Public Health. Seattle, WA",b:[
+ {c:"leadership",s:"2025",d:"2025 – 2026",t:"Student Advisory Board Member, ARCH Committee",o:"UW School of Public Health. Seattle, WA",b:[
   "Contributed to equity and anti-racism workgroup development, including academic support programming, community coalition-building with campus RSOs and CBOs, and anti-AI critical thinking initiatives"]},
  {c:"leadership",s:"Jul 2024",d:"July 2024 – Dec 2025",t:"Social Media Manager and Editor, NeuroNotebook",o:"Remote",b:[
   "Managed product strategy for a 25,000+ follower science education platform; increased engagement 25% through data-driven iteration on content format and storytelling",
