@@ -69,7 +69,7 @@ html{scrollbar-color:var(--ul) transparent;caret-color:var(--accent)}
 .rx li.deep .r{font-family:inherit;font-size:.88rem}
 .rx li.deep .dot{width:6px;height:6px;margin-top:7px}
 
-/* the game, folded away until asked for */
+/* the game, open unless the visitor minimizes it */
 .play{display:flex;align-items:center;gap:16px;padding:12px 14px 12px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
 .pl-x{flex:1;display:flex;flex-direction:column;font-size:.88rem;color:var(--muted);line-height:1.45}
 .pl-x b{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:1.02rem;color:var(--ink)}
@@ -239,9 +239,9 @@ footer p{margin:0 0 4px}
   <main class="main" id="main">
    <div class="play">
     <div class="pl-x"><b>Make them yourself</b><span>Combine the CV with an element to make a part. <span id="count"></span>.</span></div>
-    <button type="button" class="pl-b" id="playBtn" aria-controls="ws" aria-expanded="false"><span class="pl-t">Play it instead</span></button>
+    <button type="button" class="pl-b" id="playBtn" aria-controls="ws" aria-expanded="true"><span class="pl-t">Minimize</span></button>
    </div>
-   <div class="ws" id="ws" hidden>
+   <div class="ws" id="ws">
     <div class="tray" id="tray" role="group" aria-label="Elements"></div>
     <div class="stage" id="stage" role="group" aria-label="Workspace"></div>
     <div class="foot"><p class="msg" id="msg" aria-live="polite"></p><button type="button" class="readb" id="readBtn" hidden></button><button type="button" class="reset" id="resetBtn">Start over</button></div>
@@ -255,7 +255,7 @@ footer p{margin:0 0 4px}
 <script src="showcase.js?v=11"></script>
 <script src="eows.js?v=1"></script>
 <script src="alchemy-data.js?v=2"></script>
-<script src="alchemy.js?v=3"></script>
+<script src="alchemy.js?v=4"></script>
 <script src="rails.js?v=2"></script>
 </body>
 </html>

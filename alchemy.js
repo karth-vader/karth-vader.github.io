@@ -277,12 +277,13 @@ say(found.size ? "Your finds from last time are still here." : "Drop any element
 /* ---------- the optional game panel ---------- */
 const play = $("#playBtn"), ws = $("#ws"), PK = "cvAlchemy.play";
 function setPlay(on, store){
- ws.hidden = !on; play.setAttribute("aria-expanded", on); play.querySelector(".pl-t").textContent = on ? "Hide the game" : "Play it instead";
+ ws.hidden = !on; play.setAttribute("aria-expanded", on); play.querySelector(".pl-t").textContent = on ? "Minimize" : "Show the game";
  if (on) layout();
  if (store) try { localStorage.setItem(PK, on ? "1" : ""); } catch(e){}
 }
 play.addEventListener("click", () => { const on = ws.hidden; setPlay(on, true); if (on) ws.scrollIntoView({behavior: scrollHow(), block: "start"}); });
-let po = false; try { po = !!localStorage.getItem(PK); } catch(e){}
+/* open unless this visitor minimized it ("" is what minimizing stores) */
+let po = true; try { po = localStorage.getItem(PK) !== ""; } catch(e){}
 setPlay(po, false);
 
 /* ---------- links from elsewhere on the site: #act-..., #eow-..., #g-... ---------- */
@@ -304,6 +305,8 @@ function fromHash(scroll){
 }
 addEventListener("hashchange", () => fromHash(true));
 const toc = $("#toc"); if (toc) toc.open = !small();
+/* a link to one part still lands on its write-up, below the open game */
 if (!fromHash(false)) show(PARTS[0].id, false, false);
+else res.scrollIntoView({block: "start"});
 renderList(); layout();
 }
