@@ -56,7 +56,7 @@ var ALCHEMY = {
    show:["act-research-assistant-njuguna-lab-sep-2025","act-research-assistant-lawley-lab-sep-2025","act-research-assistant-lampe-lab-aug-2025","act-research-assistant-firearm-injury-and-policy-research-program-jul-2025","act-research-assistant-pemp-lab-mar-2025"],
    link:["Health research on my site","#/research"]},
   clinical: {sym:"Cl", name:"Clinical work", icon:"pulse", tint:"r",
-   blurb:"Over 2,000 hours in a neurology clinic, assisting 15+ neurologists, plus volunteer time in surgery, research, and family medicine.",
+   blurb:"Over 1,500 hours in a neurology clinic, assisting 15+ neurologists, plus volunteer time in surgery, research, and family medicine.",
    show:["act-per-diem-medical-assistant-feb-2024","act-clinical-volunteer-colorectal-surgery-unit-sep-2024","act-clinical-volunteer-2023"],
    link:["Clinical work on my site","#/clinical"]},
   pubs: {sym:"Pb", name:"Publications and talks", icon:"book", tint:"s",
