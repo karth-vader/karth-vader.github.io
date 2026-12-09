@@ -4,380 +4,502 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Karthikeya Kusuma</title>
-<meta name="description" content="Karthikeya Kusuma is a University of Washington student working on machine-learned models for molecular dynamics, health research, and clinical neurology.">
+<meta name="description" content="Karthikeya Kusuma, a University of Washington student: computation, health research, clinical work, papers and talks, teaching, leadership and projects, shown as hybridized nuclei orbiting a centre.">
 <link rel="canonical" href="https://karth-vader.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Karthikeya Kusuma">
-<meta property="og:description" content="University of Washington student in Biochemistry and Public-Global Health. Machine-learned models for molecular dynamics, health research, and clinical work.">
+<meta property="og:description" content="Everything I have worked on, as eight hybridized nuclei orbiting me. Click one to step inside.">
 <meta property="og:url" content="https://karth-vader.github.io/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Karthikeya Kusuma","url":"https://karth-vader.github.io/","email":"mailto:karth@uw.edu","affiliation":{"@type":"CollegeOrUniversity","name":"University of Washington"},"sameAs":["https://github.com/karth-vader","https://linkedin.com/in/karthikeya-kusuma","https://orcid.org/0009-0002-6812-4299"]}</script>
+<meta name="theme-color" content="#121016">
+<meta name="claude:search" content="A portfolio page laid out like a solar system of hybridized atomic nuclei orbiting a central ME. Each field of work is a rotating 3D electron density cloud, sp to sp3d2, with jobs, projects, papers and talks placed inside the lobes. A list on the left finds any item, and each one opens a full page with its write-up and images.">
 <style>
+/* VOICE calm, lab notebook
+   IDEA a solar system of hybridized nuclei orbiting ME, one field of work each
+   PICTURE a live 3D electron density cloud you can turn
+   COLOUR paper rail, ink lab, purple to amber density
+   TYPE Georgia headings, Helvetica body */
 
-html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:#1c1c1c;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.55}
-a{color:#4b2e83;text-decoration:none}
-a:hover{text-decoration:underline}
-a:focus-visible,summary:focus-visible{outline:2px solid #4b2e83;outline-offset:2px}
-.wrap{max-width:860px;margin:0 auto;padding:0 24px}
-header{padding:56px 0 20px}
-h1{font-size:2.4rem;font-weight:700;margin:0 0 8px;letter-spacing:-.015em;line-height:1.1}
-.tag{font-size:1.15rem;margin:0 0 18px;color:#333}
-p{margin:0 0 14px;max-width:68ch}
-.contact{margin:0}
-.contact a{margin-right:18px}
-nav{position:sticky;top:0;background:rgba(255,255,255,.97);border-bottom:1px solid #e2e2e2;padding:10px 0;margin-top:20px;z-index:5}
-nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:0;padding:0;list-style:none;font-size:.9rem}
-section{scroll-margin-top:50px;padding-top:56px}
-h2{font-size:1.45rem;font-weight:700;margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid #1c1c1c;letter-spacing:-.01em}
-.item{display:grid;grid-template-columns:150px 1fr;gap:0 24px;padding:22px 0;border-bottom:1px solid #ececec}
-.item:last-child{border-bottom:0}
-.when{color:#666;font-size:.88rem;padding-top:2px}
-.when .mk{color:#1c1c1c}
-.t{font-weight:700;line-height:1.35}
-.n{background:#f3f0e4;padding:0 2px;border-radius:2px}
-.o{color:#666;font-size:.93rem;margin:2px 0 10px}
-.what p{margin:0 0 11px;line-height:1.6;max-width:none;font-size:.97rem}
-details{margin:2px 0 0}
-summary{cursor:pointer;color:#4b2e83;font-size:.88rem;display:inline-block;list-style:none}
-summary::-webkit-details-marker{display:none}
-summary:hover{text-decoration:underline}
-details ul{margin:6px 0 0;padding-left:18px;font-size:.95rem}
-details li{margin:0 0 4px}
-.sub{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#666;margin:26px 0 2px}
-.list{margin:0;padding:0;list-style:none}
-.list li{padding:12px 0;border-bottom:1px solid #ececec;font-weight:700;line-height:1.35}
-.list li:last-child{border-bottom:0}
-.pb{margin:2px 0 0;padding-left:18px;font-size:.95rem}
-.pb li{margin:0 0 3px}
-.key{color:#444;font-size:.93rem;margin:0 0 4px}
-.tl{color:inherit;border-bottom:1px dotted #888}
-.tl:hover{text-decoration:none;border-bottom-color:#1c1c1c}
-.item:target{background:#f6f4ea}
-.item[id]{scroll-margin-top:60px}
-.legend{margin:18px 0 0}
-.t .mk{font-weight:400;margin-left:4px}
-.mk{font-size:.95rem;margin-right:2px}
-.list li.pub,.list li.prep{position:relative;padding-left:26px}
-.list li.pub::before{content:"\25CF";position:absolute;left:4px;top:12px;font-weight:400}
-.list li.prep::before{content:"\25CB";position:absolute;left:4px;top:12px;font-weight:400}
-.list span{display:block;font-weight:400;color:#666;font-size:.93rem;margin-top:2px}
-dl{margin:0}
-dt{font-weight:700;margin-top:12px}
-dd{margin:2px 0 0;color:#444;font-size:.97rem}
-footer{margin-top:56px;border-top:1px solid #e2e2e2;padding:18px 0 48px;color:#777;font-size:.9rem}
+body{margin:0;background:#faf8f3;color:#1f1d1a;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5}
+*{box-sizing:border-box}
+a{color:#1f1d1a;text-underline-offset:3px;text-decoration-color:#cbc3b0}a:hover{color:#9c4a2f}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid #9c4a2f;outline-offset:3px;border-radius:6px}
+::selection{background:#ecd9cf}
+.site{display:flex;align-items:center;gap:8px 28px;padding:0 40px;min-height:56px;border-bottom:1px solid #e4dfd3;background:#faf8f3}
+.site nav{margin-left:auto;display:flex;gap:22px}
+.site nav a{white-space:nowrap}
+@media(max-width:760px){.site{flex-wrap:wrap;padding:8px 16px 4px;gap:0}.site nav{width:100%;margin:0;overflow-x:auto;scrollbar-width:none;gap:18px}}
 
-body{-webkit-text-size-adjust:100%;overflow-wrap:break-word}
-.bar{position:sticky;top:0;background:rgba(255,255,255,.97);border-bottom:1px solid #e2e2e2;z-index:5}
-.bar .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:8px 28px;flex-wrap:wrap;padding-top:12px;padding-bottom:0}
-.me{font-weight:700;color:#1c1c1c;font-size:1.05rem;white-space:nowrap;padding-bottom:10px}
-.me:hover{text-decoration:none}
-nav ul{display:flex;gap:0 18px;margin:0;padding:0;list-style:none;font-size:.92rem}
-nav{position:static;border:0;padding:0;margin:0}
-nav a{display:block;color:#444;padding:0 0 10px;border-bottom:2px solid transparent;white-space:nowrap}
-nav a:hover{text-decoration:none;color:#1c1c1c}
-nav a.on{color:#1c1c1c;border-bottom-color:#1c1c1c;font-weight:700}
-.page{display:none;padding-top:36px;padding-bottom:20px}
-.page.on{display:block}
-.page h1{font-size:2.4rem;margin:0 0 8px}
-.page h2.pt{font-size:1.6rem;border:0;padding:0;margin:0 0 6px}
-.lead{color:#555;margin:0 0 16px}
-.sub2{font-size:1.1rem;font-weight:700;margin:34px 0 0;padding-bottom:6px;border-bottom:1px solid #1c1c1c}
-.hl{margin:26px 0 0;padding:0;list-style:none;border-top:1px solid #1c1c1c}
-.hl li{border-bottom:1px solid #e2e2e2}
-.hl a{display:grid;grid-template-columns:150px 1fr;gap:0 24px;padding:16px 0;color:#1c1c1c}
-.hl a:hover{text-decoration:none;background:#faf8f0}
-.hl .k{font-weight:700}
-.hl .d{color:#333}
-.hl .go{display:block;color:#4b2e83;font-size:.88rem;margin-top:3px}
-.hit{background:#f6f4ea}
-.btn{display:inline-block;border:1px solid #1c1c1c;padding:6px 14px;color:#1c1c1c;font-weight:700;margin:2px 14px 6px 0}
-.btn:hover{background:#1c1c1c;color:#fff;text-decoration:none}
-.item[id]{scroll-margin-top:96px}
-@media (max-width:900px){.item{grid-template-columns:120px 1fr;gap:0 18px}}
-@media (max-width:640px){
-.wrap{padding:0 18px}
-.bar .wrap{padding-top:10px}
-.me{padding-bottom:0;width:100%}
-nav{width:calc(100% + 36px);margin:0 -18px}
-nav ul{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;gap:0 6px;padding:0 12px;scrollbar-width:none}
-nav ul::-webkit-scrollbar{display:none}
-nav li{flex:0 0 auto}
-nav a{padding:12px 8px 8px}
-.page{padding-top:26px}
-.page h1{font-size:1.85rem}
-.hl a{grid-template-columns:1fr;gap:2px 0;padding:14px 0}
-.item{grid-template-columns:1fr;padding:18px 0}
-.when{padding:0 0 4px}
-.what p,.pb,details ul{font-size:.95rem}
-.contact a{display:inline-block;margin:0 14px 6px 0;padding:4px 0}
-.sep{display:none}
-.btn{padding:8px 14px}
-footer{margin-top:36px}
-}
-
-/* refined palette: warm neutrals, accent on hover only */
-:root{--bg:#faf8f3;--ink:#1f1d1a;--muted:#6b665d;--line:#e4dfd3;--accent:#9c4a2f;--tint:#f0e9da}
-body{background:var(--bg);color:var(--ink)}
-a{color:var(--ink);text-decoration:underline;text-decoration-color:#cbc3b0;text-underline-offset:3px;text-decoration-thickness:1px}
-a:hover{color:var(--accent);text-decoration-color:var(--accent)}
-a:focus-visible,summary:focus-visible{outline:2px solid var(--accent)}
-h1,h2,.sub2,.me{font-family:Georgia,"Times New Roman",serif}
-.bar{background:rgba(250,248,243,.97);border-bottom:1px solid var(--line)}
-.bar .wrap{display:block;padding-top:8px;padding-bottom:0}
-.top{display:flex;align-items:center;gap:14px;padding:2px 0 4px}
+.rail{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#cbc3b0 transparent}
+.row{display:flex;align-items:center;gap:9px;width:100%;border:0;border-radius:6px;background:none;text-align:left;padding:0 8px;transition:background-color .15s}
+.row:hover{background:#f0e9da}
+.row .how{margin-left:auto;font-size:13px;color:#5f5a51;white-space:nowrap}
+.phone{display:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* the site's header, as on every page */
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.bar{position:relative;z-index:10;background:#faf8f3;border-bottom:1px solid #e4dfd3;flex:none}
+.top{display:flex;align-items:center;gap:14px;padding:10px 0}
 .soc{display:flex;align-items:center;gap:2px;margin-left:-8px}
-.soc a{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;color:var(--muted);text-decoration:none}
-.soc a:hover{color:var(--accent);background:var(--tint)}
+.soc a{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;color:#6b665d;text-decoration:none}
+.soc a:hover{color:#9c4a2f;background:#f0e9da}
 .soc svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.vr{width:1px;height:22px;background:var(--line)}
-.me{padding:0;width:auto;font-size:1.15rem;text-decoration:none}
-.me:hover{color:var(--accent)}
-nav{background:transparent}
-nav a{text-decoration:none;color:var(--muted);border-bottom:2px solid transparent}
-nav a:hover{color:var(--ink);border-bottom-color:var(--accent)}
-nav a.on{color:var(--ink);border-bottom-color:var(--ink);font-weight:700}
-nav a.ext{display:flex;align-items:center;gap:6px}
-nav ul{gap:0 16px}
-nav ul li.split{margin-left:auto;padding-left:20px;border-left:1px solid var(--line)}
-@media(max-width:900px){nav ul{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav ul::-webkit-scrollbar{display:none}nav li{flex:0 0 auto}}
-nav a.ext svg,.pl svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
-.page h1{font-weight:400}
-.page h2.pt{font-weight:400;border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:14px}
-.sub2{font-weight:400;border-bottom:1px solid var(--ink)}
-.when{color:var(--muted)}
-.item{border-bottom:1px solid var(--line);position:relative}
-.item::before{content:"";position:absolute;left:-14px;top:22px;bottom:22px;width:2px;background:transparent;transition:background .15s}
-.item:hover::before{background:var(--accent)}
-.item:target,.hit{background:var(--tint)}
-.n{background:var(--tint)}
-.tl{border-bottom-color:#b9b09b}
-.tl:hover{border-bottom-color:var(--accent)}
-.hl{border-top:1px solid var(--ink);margin-top:26px}
-.hl li{border-bottom:1px solid var(--line);margin:0}
-.hl a{grid-template-columns:190px 1fr;border:0;border-radius:0;padding:16px 0;text-decoration:none;color:var(--ink);transition:padding .15s,box-shadow .15s}
-.hl a:hover{background:transparent;padding-left:12px;box-shadow:inset 2px 0 0 var(--accent)}
-.hl .k{font-family:Georgia,serif;font-size:1.05rem;color:var(--ink)}
-.hl a:hover .k{color:var(--accent)}
-.hl .go{color:var(--muted)}
-.hl a:hover .go{color:var(--accent)}
-.btn{background:transparent;border:1px solid var(--ink);color:var(--ink);text-decoration:none}
-.btn:hover{background:var(--ink);color:var(--bg)}
-.pl{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:.86rem;text-decoration:none;margin:2px 0 0}
-.pl:hover{color:var(--accent)}
-.pl:hover span{text-decoration:underline;text-underline-offset:3px}
-footer{border-top-color:var(--line)}
-@media (max-width:640px){.hl a{grid-template-columns:1fr}.hl a:hover{padding-left:8px}.item::before{left:-10px}.soc{margin-left:-6px}}
+.vr{width:1px;height:22px;background:#e4dfd3}
+.bar .me{font-family:Georgia,"Times New Roman",serif;font-size:1.15rem;color:#1f1d1a;text-decoration:none;white-space:nowrap}
+.bar .me:hover{color:#9c4a2f}
+nav.site{margin-left:auto;display:flex;flex-wrap:wrap;gap:0 18px;font-size:.92rem}
+nav.site a{flex:none;color:#6b665d;text-decoration:none}
+nav.site a:hover{color:#9c4a2f;text-decoration:underline;text-underline-offset:3px}
+nav.site a.on{color:#1f1d1a;text-decoration:underline;text-decoration-color:#1f1d1a;text-underline-offset:6px}
+.skip{position:absolute;left:-9999px;top:0;background:#1f1d1a;color:#faf8f3;padding:8px 14px;z-index:99}.skip:focus{left:12px;top:8px}
+@media(max-width:760px){.top{flex-wrap:wrap;gap:6px 10px}.vr{display:none}nav.site{width:100%;margin:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0 16px}nav.site a{display:inline-flex;align-items:center;min-height:36px}.wrap{padding:0 16px}}
+.capp{height:100vh;height:100dvh}
+.railx{display:none}
+@media(max-width:760px){.crail.up .railx{display:inline-flex}.ltop .phone{display:inline-flex}.crail.up{z-index:30;isolation:isolate}body.listup #nbs{visibility:hidden}}
 
-.c-b{--cb:#e3eef8;--ci:#3f6f99}.c-g{--cb:#e4efdc;--ci:#5a7b3f}.c-r{--cb:#f7e3e3;--ci:#a5525a}.c-s{--cb:#f5ebd0;--ci:#8c6c20}.c-p{--cb:#f9e5d6;--ci:#a85a2e}.c-l{--cb:#ebe5f6;--ci:#6b5b9e}.c-t{--cb:#dcefeb;--ci:#2f7b72}
-.ic{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:var(--cb);color:var(--ci);vertical-align:middle;margin-right:10px;flex:0 0 auto}
-.ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.hl .k{display:flex;align-items:center}
-.hl a:hover{box-shadow:inset 3px 0 0 var(--ci)}
-.hl a:hover .k,.hl a:hover .go{color:var(--ci)}
-.hl a{grid-template-columns:260px 1fr}
-.page h2.pt.c-b,.page h2.pt.c-g,.page h2.pt.c-r,.page h2.pt.c-s,.page h2.pt.c-p,.page h2.pt.c-l,.page h2.pt.c-t{display:flex;align-items:center;border-bottom:2px solid var(--cb)}
-.page h2.pt .ic{width:38px;height:38px;border-radius:11px}.page h2.pt .ic svg{width:22px;height:22px}
-nav a.ext{display:inline-flex;align-items:center;gap:7px;color:var(--ink)}
-nav a.ext svg{width:24px;height:24px;color:#c9822f;stroke-width:1.6}
-nav a.ext:hover svg{color:var(--accent)}
-.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px;margin-right:7px;color:#c9822f}
-.btn:hover svg{color:var(--bg)}
-@media (max-width:640px){.hl a{grid-template-columns:1fr}}
-
-nav.site{margin-left:auto;display:flex;flex-wrap:wrap;gap:0 18px;font-size:.92rem;position:static}
-nav.site a{display:inline;padding:0;border:0;color:var(--muted);text-decoration:none}
-nav.site a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
-@media (max-width:760px){.top{flex-wrap:wrap}nav.site{margin-left:0;width:100%;gap:0 14px;padding:2px 0 4px}}
-.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--bg);padding:8px 14px;z-index:99}
-.skip:focus{left:12px;top:8px}
-.pron{font-size:1.05rem;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--muted);font-weight:400;letter-spacing:0;margin-left:6px;white-space:nowrap}
-.hero{display:flex;gap:28px;align-items:flex-start}
-.hero .txt{flex:1;min-width:0}
-.portrait{flex:0 0 170px;margin:6px 0 0}
-.portrait img{display:block;width:170px;height:200px;object-fit:cover;border:1px solid var(--line);border-radius:4px}
-.dated{color:var(--muted);font-size:.86rem;margin:-2px 0 8px}
-.pfig{float:right;width:250px;margin:4px 0 16px 28px}
-.pfig.wide{width:300px}
-.pfig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px}
-.pfig figcaption{color:var(--muted);font-size:.84rem;margin-top:6px;line-height:1.4}
-.page::after{content:"";display:block;clear:both}
-footer p{margin:0 0 4px}
-@media (max-width:640px){.hero{flex-direction:column-reverse;gap:6px}.portrait{flex:none}.portrait img{width:120px;height:140px}.pfig,.pfig.wide{float:none;width:100%;max-width:320px;margin:4px 0 16px}.sel{grid-template-columns:repeat(3,1fr);gap:8px}.sel span{font-size:.78rem}}
-
-/* restrained pass: no colored tiles, accent only on hover */
-.ic{display:none!important}
-.page h2.pt.c-b,.page h2.pt.c-g,.page h2.pt.c-r,.page h2.pt.c-s,.page h2.pt.c-p,.page h2.pt.c-l,.page h2.pt.c-t{display:block;border-bottom:1px solid var(--ink)}
-.hl a,.hl a:hover{grid-template-columns:220px 1fr}
-.hl a:hover{box-shadow:inset 2px 0 0 var(--accent)}
-.hl a:hover .k,.hl a:hover .go{color:var(--accent)}
-.hl .k{font-size:1rem}
-.links{margin:4px 0 0;font-size:.95rem}
-.links .dot{color:var(--muted);margin:0 10px}
-.muted{color:var(--muted);font-size:.88rem}
-.kw{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:1.15rem;margin:14px 0 10px}
-.pfig,.pfig.wide{float:none;margin:6px 0 22px;width:300px}
-.pfig.wide{width:360px}
-.pfig img{border-radius:0}
-.pfig img[src$=".svg"]{border:0}
-@media (max-width:640px){.hl a,.hl a:hover{grid-template-columns:1fr}}
-.cite{margin:6px 0 4px;color:var(--muted);font-size:.86rem;line-height:1.5;max-width:72ch}
-.cite b{color:var(--ink);font-weight:600}
+.veil{position:fixed;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:0;background:rgba(31,29,26,.46);z-index:40;cursor:zoom-out;animation:fade .2s}
+.pop{position:fixed;z-index:41;left:50%;top:40px;max-height:calc(100% - 80px);width:min(940px,calc(100% - 64px));transform:translateX(-50%);display:flex;flex-direction:column;background:#fffdf9;border-radius:14px;box-shadow:0 30px 80px rgba(40,28,10,.34);overflow:hidden;animation:rise .32s cubic-bezier(.16,1,.3,1);user-select:text;-webkit-user-select:text}
+.pop.full{left:0;top:0;bottom:0;max-height:none;width:100%;transform:none;border-radius:0;box-shadow:none;animation:none}
+.pop:focus{outline:none}
+.ptop{flex:none;display:flex;align-items:center;gap:4px;padding:8px 12px;min-height:60px}
+.tb{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:0 10px;border:0;border-radius:8px;background:none;font-size:15px;color:#4d483f;white-space:nowrap}
+.tb:hover{background:#f0e9da;color:#1f1d1a}
+.pscroll{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#cbc3b0 transparent;overscroll-behavior:contain}
+.pin{max-width:748px;margin:0 auto;padding:16px 32px 64px}
+.facts{display:grid;grid-template-columns:92px minmax(0,1fr);gap:7px 16px;margin:20px 0 0;font-size:15px;line-height:1.45}
+.facts dt{color:#5f5a51}.facts dd{margin:0}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -32px;padding:4px 32px 14px;scrollbar-width:thin;scrollbar-color:#cbc3b0 transparent}
+.shot{flex:none;height:292px;padding:0;border:1px solid #ddd6c7;border-radius:4px;background:#fff;overflow:hidden;scroll-snap-align:center;cursor:zoom-in;transition:box-shadow .2s,transform .2s cubic-bezier(.16,1,.3,1)}
+.shot:hover{transform:translateY(-3px);box-shadow:0 10px 20px rgba(60,45,20,.16)}
+.shot img,.mini img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.card{display:flex;align-items:flex-start;gap:16px;width:100%;padding:16px 18px;border:1px solid #ddd6c7;border-radius:10px;background:#fff;text-align:left;text-decoration:none;color:#1f1d1a;transition:border-color .15s,background-color .15s}
+.card:hover{border-color:#8f8778;color:#1f1d1a;background:#fffdf9}
+.mini{flex:none;width:92px;height:112px;border:1px solid #e4dfd3;border-radius:3px;overflow:hidden;background:#f0e9da}
+.viewer{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;background:#26231f;color:#faf8f3}
+.viewer .tb{color:#faf8f3}.viewer .tb:hover{background:#3b3731;color:#fff}
+@keyframes fade{from{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateX(-50%) translateY(18px) scale(.985)}}
+.viewer :focus-visible{outline-color:#e9b49d}
+html:has(.pop){overflow:hidden}
+.only-s{display:none}
+@media(max-width:760px){
+.pop:not(.full){left:0;right:0;width:100%;top:48px;bottom:0;max-height:none;transform:none;border-radius:16px 16px 0 0;animation:up .34s cubic-bezier(.16,1,.3,1)}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.pin{padding:8px 20px 48px}.strip{margin:0 -20px;padding:4px 20px 12px}.shot{height:232px}
+.facts{grid-template-columns:64px minmax(0,1fr)}
+.only-s{display:inline-flex}.only-l{display:none}.mini{width:68px;height:84px}}
+.capp{height:100vh;min-height:700px;display:flex;flex-direction:column;overflow:hidden}
+.cbody{flex:1;min-height:0;display:flex;position:relative}
+.crail{flex:none;width:300px;display:flex;flex-direction:column;min-height:0;border-right:1px solid #e4dfd3}
+.clist{flex:1;min-height:0;overflow-y:auto;padding:2px 12px 28px 16px;scrollbar-width:thin;scrollbar-color:#cbc3b0 transparent}
+.lab{flex:1;min-width:0;display:flex;flex-direction:column;background:#121016;color:#f3efe6;position:relative}
+.lab ::selection{background:#57399a}
+.lab :focus-visible{outline-color:#efb062}
+.ltop{display:flex;align-items:flex-start;gap:12px 24px;flex-wrap:wrap;padding:22px 32px 0}
+.stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;outline:none;padding:8px 0 22px}
+.orb{position:relative;width:min(calc(100% - 340px),calc(100vh - 390px));aspect-ratio:1;touch-action:none;cursor:grab}
+.orb.drag{cursor:grabbing}
+.orb canvas{display:block;width:100%;height:100%}
+.side{position:absolute;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;width:150px;padding:10px 6px;border:0;border-radius:12px;background:none;color:#b9b2c6;opacity:.55;transition:opacity .2s,background-color .2s}
+.side:hover{opacity:1;background:rgba(255,255,255,.04)}
+.side img{width:128px;height:128px;border-radius:50%;object-fit:cover}
+.e3{position:absolute;left:0;top:0;display:flex;align-items:center;padding:7px;border:0;background:none;color:#f3efe6;will-change:transform;z-index:3}
+.e3 .ball{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#f6efe0;color:#1f1d1a;font-size:11.5px;font-weight:700;letter-spacing:-.02em;box-shadow:0 0 0 2px rgba(18,16,22,.9),0 0 14px rgba(246,239,224,.35);transition:box-shadow .2s}
+.e3 .lab3{margin-left:8px;padding:3px 8px;border-radius:5px;background:rgba(18,16,22,.72);font-size:12.5px;line-height:1.2;white-space:nowrap}
+.e3:hover .ball,.e3.hov .ball{box-shadow:0 0 0 2px #121016,0 0 0 4px #efb062}
+.e3.pin .ball{background:#efb062;box-shadow:0 0 0 2px #121016,0 0 0 4px #efb062,0 0 22px rgba(239,176,98,.7)}
+.strip{flex:none;display:flex;gap:6px;overflow-x:auto;padding:12px 24px 18px;scrollbar-width:thin;scrollbar-color:#3b3545 transparent;justify-content:flex-start}
+.chip{flex:none;display:flex;align-items:center;gap:10px;min-height:52px;padding:5px 14px 5px 5px;border:1px solid #2c2734;border-radius:30px;background:none;color:#b9b2c6;text-align:left;transition:border-color .2s,color .2s,background-color .2s}
+.chip:hover{border-color:#5a5266;color:#f3efe6}
+.chip.on{border-color:#efb062;color:#f3efe6;background:rgba(239,176,98,.08)}
+.chip img{width:40px;height:40px;border-radius:50%}
+.card3{position:absolute;right:24px;bottom:16px;width:300px;padding:14px 14px 10px 16px;background:#fffdf9;color:#1f1d1a;border-radius:10px;box-shadow:0 16px 40px rgba(0,0,0,.5);animation:cin .3s both;z-index:6}
+.arrow{display:none}
+@keyframes cin{from{opacity:0;transform:translateY(8px)}}
+@media(max-width:760px){
+.crail{display:none}.crail.up{display:flex;position:absolute;inset:0;width:auto;z-index:8;background:#faf8f3;border:0}
+.ltop{padding:14px 16px 0}.orb{width:min(100%,calc(100vh - 400px))}.side{display:none}
+.arrow{display:grid;position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:44px;height:44px;place-items:center;border:1px solid #2c2734;border-radius:50%;background:rgba(18,16,22,.8);color:#f3efe6}
+.card3{left:12px;right:12px;bottom:8px;width:auto}.strip{padding:10px 12px 14px;justify-content:flex-start}
+.row{min-height:44px!important}.e3 .lab3{font-size:11px}}
+html,body{overflow-x:clip}
+.e3layer{position:absolute;inset:0;pointer-events:none}.e3layer .e3{pointer-events:auto}
+.orb{position:absolute!important;inset:0 0 30px 0;width:auto!important;aspect-ratio:auto!important}
+.stage{padding:0!important}
+.nb{position:absolute;left:0;top:0;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;will-change:transform}
+.nb span{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:2px;padding:2px 8px;border-radius:6px;background:rgba(18,16,22,.7);color:#f3efe6;font-size:13px;line-height:1.25;white-space:nowrap;text-align:center}
+.nb span b{color:#efb062;font-weight:600}
+.nb.core span{top:50%;transform:translate(-50%,-50%);margin:0;background:none;font-family:Georgia,serif;font-size:20px;letter-spacing:.06em;text-shadow:0 0 12px #121016}
+.nb:hover span,.nb:focus-visible span{background:#efb062;color:#121016}.nb:hover span b{color:#121016}
+.backb{display:none;align-items:center;gap:6px;min-height:44px;margin:-8px 0 4px -6px;padding:0 10px 0 6px;border:0;border-radius:8px;background:none;color:#d9d3e3;font-size:15px}
+.backb:hover{background:rgba(255,255,255,.06);color:#fff}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:7;width:48px;height:48px;place-items:center;border:1px solid #3a3346;border-radius:50%;background:rgba(18,16,22,.8);color:#f3efe6}
+.arrow:hover{border-color:#efb062}
+.sys .arrow{display:none!important}.focus .backb{display:inline-flex}.focus .arrow{display:grid}
+@media(max-width:760px){.nb span{font-size:11px;padding:1px 5px}.nb.core span{font-size:15px}}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:#8f879c;font-size:14px;pointer-events:none}
 </style>
 </head>
 <body>
-<a class="skip" href="#content">Skip to content</a>
+<div class="capp">
+<a class="skip" href="#main">Skip to content</a>
 <div class="bar"><div class="wrap">
-  <div class="top"><div class="soc"><a href="https://github.com/karth-vader" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a><a href="https://linkedin.com/in/karthikeya-kusuma" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a><a href="https://orcid.org/0009-0002-6812-4299" aria-label="ORCID" title="ORCID"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8.5 10.5v6M12 10.5h2.2a3 3 0 0 1 0 6H12z"/><circle cx="8.5" cy="7.8" r=".6"/></svg></a><a href="mailto:karth@uw.edu" aria-label="Email" title="karth@uw.edu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M22 6l-10 7L2 6"/></svg></a></div><span class="vr"></span><a class="me" href="#/">Karthikeya Kusuma</a><nav class="site" aria-label="Site"><a href="showcase.html">Work Showcase</a><a href="portfolio.html">Portfolio</a><a href="Karthikeya_Kusuma_CV.pdf" target="_blank" rel="noopener" title="CV, updated December 2026 (PDF)">CV</a><a href="acknowledgements.html">Acknowledgements</a></nav></div>
-  <nav aria-label="Experience"><ul>
-    <li><a href="#/" data-p="home">Home</a></li>
-    <li><a href="#/computation" data-p="computation">Computation</a></li>
-    <li><a href="#/research" data-p="research">Health research</a></li>
-    <li><a href="#/clinical" data-p="clinical">Clinical</a></li>
-    <li><a href="#/publications" data-p="publications">Publications</a></li>
-    <li><a href="#/teaching" data-p="teaching">Teaching</a></li>
-    <li><a href="#/leading" data-p="leading">Leadership</a></li>
-    <li><a href="#/projects" data-p="projects">Projects</a></li>
-  </ul></nav>
+  <div class="top"><div class="soc"><a href="https://github.com/karth-vader" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a><a href="https://linkedin.com/in/karthikeya-kusuma" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a><a href="https://orcid.org/0009-0002-6812-4299" aria-label="ORCID" title="ORCID"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8.5 10.5v6M12 10.5h2.2a3 3 0 0 1 0 6H12z"/><circle cx="8.5" cy="7.8" r=".6"/></svg></a><a href="mailto:karth@uw.edu" aria-label="Email" title="karth@uw.edu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M22 6l-10 7L2 6"/></svg></a></div><span class="vr"></span><a class="me" href="index.html">Karthikeya Kusuma</a><nav class="site" aria-label="Site"><a class="on" aria-current="page" href="index.html">Home</a><a href="simple.html">Simple view</a><a href="showcase.html">Work Showcase</a><a href="Karthikeya_Kusuma_CV.pdf" target="_blank" rel="noopener" title="CV, updated December 2026 (PDF)">CV</a><a href="acknowledgements.html">Acknowledgements</a></nav></div>
 </div></div>
-<div class="wrap" id="content">
-
-<main id="p-home" class="page" data-title="Karthikeya Kusuma">
-  <div class="hero"><div class="txt">
-  <h1>Karthikeya Kusuma <span class="pron">(he/him)</span></h1>
-  <p class="o">B.S. in Public-Global Health and B.S. in Biochemistry, University of Washington, Class of 2028. Minors in Statistics and Applied Mathematics.</p>
-  </div><figure class="portrait" hidden><img src="img/headshot.jpg" alt="Portrait of Karthikeya Kusuma" onload="this.parentNode.hidden=false" onerror="this.parentNode.remove()"></figure></div>
-
-  <p class="links"><a href="showcase.html">Work Showcase</a><span class="dot">&middot;</span><a href="portfolio.html">Portfolio</a><span class="dot">&middot;</span><a href="Karthikeya_Kusuma_CV.pdf" target="_blank" rel="noopener">CV</a> <span class="muted">(PDF, updated December 2026)</span></p>
-
-  <div class="sub2" id="philosophy">Philosophy</div>
-  <p class="kw">Learn it deeply. Explain it simply. Ask who is missing.</p>
-  <p>Science only improves health when people can use it. I try to understand things well enough to teach them, to listen before I explain, and to ask who a study, a program, or a pamphlet leaves out. Whether I am tuning a simulation or handing someone a resource guide on the street, I want my work to be careful, clear, and built for the person on the other end.</p>
-
-  <div class="sub2">Experience</div>
-  <ul class="hl" style="margin-top:0;border-top:0">
-    <li><a href="#/computation" class="c-b"><span class="k"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></i>Computation and ML</span><span class="d">A multi-agent AI workflow for free-energy calculations at PNNL, a first-author line notation at MIT, and deep learning surrogate models at UW and the Institute for Protein Design<span class="go">See computation and ML</span></span></a></li>
-    <li><a href="#/research" class="c-g"><span class="k"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M8 14h8"/></svg></i>Health research</span><span class="d">Lipidomics from a randomized trial (1,444 lipids, 107+ participants) at Fred Hutch, plus maternal viral load and gun violence data pipelines in R<span class="go">See health research</span></span></a></li>
-    <li><a href="#/clinical" class="c-r"><span class="k"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></i>Clinical</span><span class="d">2,000+ hours in a neurology clinic, assisting 15+ neurologists across 1,000+ patients and 200+ neurological exams<span class="go">See clinical work</span></span></a></li>
-    <li><a href="#/publications" class="c-s"><span class="k"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></i>Publications</span><span class="d">Papers in PLOS ONE (published) and The American Journal of Clinical Nutrition (accepted), plus four more in preparation or in progress<span class="go">See publications and talks</span></span></a></li>
-    <li><a href="#/teaching" class="c-p"><span class="k"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></i>Teaching and Mentoring</span><span class="d">Co-Director of Education for U-District Street Medicine, college and career readiness at Decatur High School, and math tutoring for sixth graders<span class="go">See teaching and mentoring</span></span></a></li>
-    <li><a href="#/leading" class="c-l"><span class="k"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg></i>Communication and Leadership</span><span class="d">Site tours for teachers at Ignited Education, a radio script built from grocery worker interviews, and student advisory boards at UW<span class="go">See communication and leadership</span></span></a></li>
-    <li><a href="#/projects" class="c-t"><span class="k"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></i>Projects</span><span class="d">Interatomic potential benchmarks, a hydrogel design model, protein nanocages, and a fluid simulation<span class="go">See projects</span></span></a></li>
-  </ul>
-  <div class="sub2">Education</div>
-
-  <div class="item"><div class="when">2025 to 2028</div><div class="what"><div class="t">University of Washington, Seattle</div><div class="o">B.S. in Public-Global Health and B.S. in Biochemistry; Minors in Statistics and Applied Mathematics</div><p>Coursework: Biochemistry, Physical Chemistry, Advanced Bio-Organic Chemistry, Organic Chemistry, General Chemistry, General Biology, Calculus-Based Physics, Biostatistics, Graduate Global Health, Graduate Chemistry and Materials Science</p></div></div>
-
-</main>
-
-<main id="p-computation" class="page" data-title="Computation and ML">
-  <h2 class="pt c-b"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></i>Computation and ML</h2>
-  <p class="key"><span class="mk">&#9679;</span> Resulted in a published or accepted paper &nbsp;&nbsp; <span class="mk">&#9675;</span> Paper in preparation &nbsp;&nbsp; No symbol: no paper yet. Click an underlined title to see its paper in <a href="#/publications">Publications</a>.</p>
-  <div id="s-computation"></div>
-</main>
-
-<main id="p-research" class="page" data-title="Health research">
-  <h2 class="pt c-g"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M8 14h8"/></svg></i>Health research</h2>
-  <p class="key"><span class="mk">&#9679;</span> Resulted in a published or accepted paper &nbsp;&nbsp; <span class="mk">&#9675;</span> Paper in preparation &nbsp;&nbsp; No symbol: no paper yet. Click an underlined title to see its paper in <a href="#/publications">Publications</a>.</p>
-  <div id="s-research"></div>
-</main>
-
-<main id="p-clinical" class="page" data-title="Clinical">
-  <h2 class="pt c-r"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></i>Clinical work</h2>
-  <p class="lead">Ordered by hours.</p>
-  <div id="s-clinical"></div>
-</main>
-
-<main id="p-publications" class="page" data-title="Publications">
-  <h2 class="pt c-s"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></i>Publications</h2>
-  <p>Full list on <a href="https://orcid.org/0009-0002-6812-4299">ORCID</a>.</p>
-
-  <div class="item" id="pub-hpv"><div class="when"><span class="mk">&#9679;</span> Published</div><div class="what"><div class="t"><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0360427">HPV Awareness, Vaccination, and Screening Disparities Among Bisexual-Identifying Populations: A Systematic Review</a></div><div class="o">PLOS ONE, 2026. Lawley Lab, UW School of Public Health. doi:10.1371/journal.pone.0360427</div><ul class="pb"><li>Systematic review of HPV awareness, vaccination, and screening disparities among bisexual-identifying populations</li><li>Database searches and eligibility screening across PubMed, CINAHL, and PsycINFO (PROSPERO CRD420251252015)</li></ul></div></div>
-  <div class="item" id="pub-lipidome"><div class="when"><span class="mk">&#9679;</span> Published</div><div class="what"><div class="t"><a href="https://www.sciencedirect.com/science/article/pii/S0002916526004740">Combined Fish Oil and Fermentable Fiber Supplementation Substantially Remodel the Circulating Lipidome in a Randomized Trial in Older Healthy Adults</a></div><div class="o"><i>The American Journal of Clinical Nutrition</i>, 2026, article 101665. Lampe Lab, Fred Hutchinson Cancer Center</div><p class="cite">Navarro SL, Levy L, Woods P, Ivanov IV, Moosavi D, Djkovic D, Partida-Aguilar M, Mullens DA, Fan YY, <b>Kusuma K</b>, Zhang Z, Randolph TW, Hullar MA, Raftery D, Chapkin RS, Lampe JW. Combined fish oil and fermentable fiber supplementation substantially remodel the circulating lipidome in a randomized trial in older healthy adults. <i>Am J Clin Nutr</i>. 2026:101665. doi:<a href="https://doi.org/10.1016/j.ajcnut.2026.101665">10.1016/j.ajcnut.2026.101665</a>. PMID: 43148836.</p><ul class="pb"><li>Randomized crossover trial of fish oil and fermentable fiber in older healthy adults, 107+ participants</li><li>Analysis of 1,444 lipids and 372 aqueous metabolites using linear mixed models, PCA, and LDA</li></ul></div></div>
-  <div class="item" id="pub-mortality"><div class="when"><span class="mk">&#9675;</span> In preparation</div><div class="what"><div class="t">Similar Post-Neonatal 3-Year Mortality Among Children With and Without Perinatal HIV Exposure</div><div class="o">Njuguna Lab, WACh. In prep, 2026</div><ul class="pb"><li>Compares 3-year post-neonatal mortality between children with and without perinatal HIV exposure</li><li>Data restructuring, cleaning, and validation in R for the cohort analysis</li></ul></div></div>
-  <div class="item" id="pub-biobigsmiles"><div class="when"><span class="mk">&#9675;</span> In progress</div><div class="what"><div class="t">BioBIGSMILES: A Line Notation for Polymers</div><div class="o">Karthikeya Kusuma (first author). Olsen Lab, MIT Chemical Engineering. In progress, 2026</div><ul class="pb"><li>Line notation extending BigSMILES to represent stochastic protein bioconjugate structures in a machine-readable form</li></ul></div></div>
-  <div class="item" id="pub-al"><div class="when"><span class="mk">&#9675;</span> In progress</div><div class="what"><div class="t">Al<sup>3+</sup> and Cl<sup>&minus;</sup> Ion Pairing in Water from Machine-Learned Interatomic Potentials (working title)</div><div class="o">Dinpajooh Group, Pacific Northwest National Laboratory. In progress, 2026</div><ul class="pb"><li>Potential of mean force for Al<sup>3+</sup> and Cl<sup>&minus;</sup> ion pairing in water using umbrella sampling and WHAM</li><li>MACE-Polar machine-learned interatomic potentials, benchmarked against a custom-trained model</li></ul></div></div>
-  <div class="item" id="pub-employment"><div class="when"><span class="mk">&#9675;</span> In progress</div><div class="what"><div class="t"><a href="employment-anxiety-study.pdf">Employment Status and General Anxiety Among Undergraduate Students: A Cross-Sectional Study</a></div><div class="o">UW School of Public Health. In progress, 2026</div><ul class="pb"><li>Cross-sectional survey of paid work hours and generalized anxiety (GAD-7) among UW undergraduates, n = 81</li><li>Crude and Mantel-Haenszel adjusted prevalence ratios stratified by socioeconomic status</li></ul></div></div>
-
-  <div class="sub2">Talks</div>
-
-  <ul class="list">
-    <li><b>BioBIGSMILES: Extending Notation for Biomolecule-Polymer Systems</b><span>MIT Chemical Engineering, 2026</span></li>
-    <li><b>Microfluidic Single-Cell Isolation of Circulating Tumor Cells</b><span>UW Materials Science and Engineering, 2026</span></li>
-    <li><b>Ceramides and Gut Health</b><span>Fred Hutchinson Cancer Center and Texas A&amp;M, 2026</span></li>
-    <li><b>Science-Backed Learning: Bringing Research Sites into Educator Programming at a Nonprofit</b><span>CELEbration, UW CELE, 2026</span></li>
-  </ul>
-
-</main>
-
-<main id="p-teaching" class="page" data-title="Teaching and Mentoring">
-  <h2 class="pt c-p"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></i>Teaching and Mentoring</h2>
-  <div id="s-outreach"></div>
-</main>
-
-<main id="p-leading" class="page" data-title="Communication and Leadership">
-  <h2 class="pt c-l"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg></i>Communication and Leadership</h2>
-  <div id="s-leadership"></div>
-</main>
-
-<main id="p-projects" class="page" data-title="Projects">
-  <h2 class="pt c-t"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></i>Projects</h2>
-  <p class="lead">Things I have built, analyzed, written, and run. Each one links to a longer write-up in my <a href="portfolio.html#g-projects">portfolio</a>.</p>
-  <div class="sub2">Computation and ML</div>
-  <div id="s-projects"></div>
-</main>
-
-<footer><p>&copy; 2026 Karthikeya Kusuma. All rights reserved. <a href="acknowledgements.html">Acknowledgements and copyright</a></p><p>Seattle, WA. Site last updated December 2026. <a href="Karthikeya_Kusuma_CV.pdf" target="_blank" rel="noopener">CV</a> updated December 2026.</p></footer>
+<div class="cbody">
+<aside class="crail" id="rail" aria-label="Everything I have done">
+<div style="padding: 18px 16px 10px 24px">
+<button type="button" class="railx" id="railX" style="float: right; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid #1f1d1a; border-radius: 8px; background: #fffdf9; font-size: 15px">Close the list</button>
+<h1 style="margin: 0; font-family: Georgia, 'Times New Roman', serif; font-weight: 400; font-size: 30px; line-height: 1.15">Portfolio</h1>
+<p style="margin: 4px 0 0; font-size: 14px; line-height: 1.45; color: #5f5a51">Each field of my work is a nucleus orbiting me. Pick anything here, or click a nucleus. Prefer a plain page? See the <a href="simple.html" style="color: inherit">simple view</a>.</p>
+<label style="display: block; margin-top: 12px"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">Find</span><input id="find" type="search" placeholder="Find a job, project or paper" style="width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid #cbc3b0; border-radius: 8px; background: #fffdf9; font: inherit; font-size: 16px; color: #1f1d1a"></label>
 </div>
-
-<script src="entries.js?v=3"></script>
+<div class="clist" id="list"></div>
+</aside>
+<main class="lab" id="main" aria-label="My work, as nuclei orbiting me">
+<div class="ltop">
+<div style="flex: 1 1 360px"><button type="button" id="backBtn" class="backb"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11.500 3.500L6 9l5.500 5.500" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>Back to the system</button><div id="top"></div></div>
+<button type="button" class="phone" id="railBtn" style="align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid #f3efe6; border-radius: 8px; background: none; color: #f3efe6; font-size: 15px">See the list</button>
+</div>
+<div class="stage" id="stage" tabindex="0" aria-label="Nucleus. Use the left and right arrow keys for the next one.">
+<button type="button" class="arrow" id="prevA" style="left: 16px" aria-label="Previous nucleus"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11.500 3.500L6 9l5.500 5.500" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+<button type="button" class="arrow" id="nextA" style="right: 16px" aria-label="Next nucleus"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M6.500 3.500L12 9l-5.500 5.500" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+<div class="orb" id="orb" data-viewer="1">
+<canvas data-den="1" role="img" id="cv"></canvas>
+<div class="loading" id="loading">Loading the electron density…</div>
+<div class="e3layer" id="nbs"></div>
+<div class="e3layer" id="items"></div>
+</div>
+<p style="position: absolute; left: 0; right: 0; bottom: 6px; margin: 0; text-align: center; font-size: 13px; color: #8f879c; pointer-events: none"><span id="hint"></span></p>
+<div id="card"></div>
+</div>
+</main>
+</div>
+</div>
+<noscript><p style="position: fixed; inset: auto 16px 16px; margin: 0; padding: 14px 16px; background: #fffdf9; color: #1f1d1a; border-radius: 10px">This page needs JavaScript to show my work. You can still read <a href="Karthikeya_Kusuma_CV.pdf">my CV</a> or go back to the <a href="index.html">home page</a>.</p></noscript>
+<div id="popwrap"></div>
 <script>
-var FOLDER='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
-function pl(o){return '<div><a class="pl" href="portfolio.html#'+o.id+'">'+FOLDER+'<span>See portfolio</span></a></div>';}
-function hl(x){
-  return x.replace(/(?<![\w.>\-])(?<![A-Za-z]\()~?\d[\d,]*(?:\.\d+)?(?:\+|\u00d7|%)?(?![A-Za-z\d])/g,function(m){
-    if(/^(19|20)\d\d$/.test(m)) return m;
-    return '<b class="n">'+m+'</b>';
-  }).replace(/^Project (<b class="n">)?(\d)(<\/b>)?:/,"<b>Project $2:</b>");
+{
+/* A tiny stand-in for the design tool's component base: setState redraws the page. */
+let render=()=>{};
+class DCLogic{constructor(p){this.props=p||{};}setState(x){const n=typeof x==='function'?x(this.state):x;if(!n)return;let ch=false;for(const k in n)if(this.state[k]!==n[k])ch=true;if(!ch)return;Object.assign(this.state,n);render();}}
+const SLIDES=[{"f":"me","n":"ME","hyb":"s","geo":"spherical, a placeholder","count":0,"pts":"","thumb":"assets/t-me.jpg","items":[],"col":"#f3efe6"},{"f":"computation","n":"Computation","hyb":"sp","geo":"linear, 180°","count":3,"pts":"","thumb":"assets/t-computation.jpg","items":[{"id":"act-research-assistant-yang-baker-lab-mar-2026","s":"Tc","n":"Tumor cells","y":"2026","p":[1.81,-0.93,-1.26]},{"id":"act-undergraduate-researcher-dinpajooh-group-nov-2026","s":"Io","n":"Ion pairing","y":"2026","p":[5.16,-2.37,0.11]},{"id":"act-research-assistant-olsen-lab-jun-2026","s":"Bg","n":"BigSMILES","y":"2026","p":[-2.95,1.4,0.49]}],"col":"#d9e8f5"},{"f":"projects","n":"Projects","hyb":"sp²","geo":"trigonal planar, 120°","count":4,"pts":"","thumb":"assets/t-projects.jpg","items":[{"id":"act-machine-learned-interatomic-potentials-for-molecular-dynamics","s":"Ff","n":"Force fields","y":"2026","p":[2.26,0.24,-0.76]},{"id":"act-lattice-boltzmann-fluid-simulation-cylinder-wake","s":"Vx","n":"Vortex wake","y":"2026","p":[5.46,0.61,1.43]},{"id":"act-hydrogel-polymer-inverse-design-via-conditional-vae","s":"Hy","n":"Hydrogels","y":"2026","p":[-1.92,2.64,-0.49]},{"id":"act-proteincage-symmetric-self-assembling-nanocages","s":"Nc","n":"Nanocages","y":"2026","p":[-1.35,-3,0.2]}],"col":"#d3ebe6"},{"f":"research","n":"Health research","hyb":"sp³","geo":"tetrahedral, 109.5°","count":5,"pts":"","thumb":"assets/t-research.jpg","items":[{"id":"act-research-assistant-pemp-lab-mar-2025","s":"Da","n":"Dopamine","y":"2025","p":[1.94,1.27,0.6]},{"id":"act-research-assistant-lawley-lab-sep-2025","s":"Hp","n":"HPV review","y":"2025","p":[2.56,3.23,3.91]},{"id":"act-research-assistant-firearm-injury-and-policy-research-program-jul-2025","s":"Fi","n":"Firearm injury","y":"2025","p":[1.91,-1.9,-1.91]},{"id":"act-research-assistant-lampe-lab-aug-2025","s":"Li","n":"Lipidomics","y":"2025","p":[-1.91,1.91,-1.91]},{"id":"act-research-assistant-njuguna-lab-sep-2025","s":"Vl","n":"Viral load","y":"2025","p":[-1.91,-1.91,1.91]}],"col":"#dfecd5"},{"f":"pubs","n":"Papers and talks","hyb":"sp³d","geo":"trigonal bipyramidal, 90° and 120°","count":10,"pts":"","thumb":"assets/t-pubs.jpg","items":[{"id":"talk-biobigsmiles","s":"Mi","n":"MIT talk","y":"2026","p":[-1.05,0.06,2.15]},{"id":"pub-lipidome","s":"Aj","n":"Lipidome paper","y":"2026","p":[-4.86,0.14,2.93]},{"id":"talk-microfluidics","s":"Mf","n":"Microfluidics","y":"2026","p":[1.05,-0.06,-2.15]},{"id":"pub-mortality","s":"Cm","n":"Child mortality","y":"In progress","p":[4.86,-0.14,-2.93]},{"id":"talk-ceramides","s":"Ce","n":"Ceramides","y":"2026","p":[-1.98,-1.09,-0.8]},{"id":"pub-biobigsmiles","s":"Bn","n":"Line notation","y":"In progress","p":[-2.51,-2.79,-4.27]},{"id":"talk-cele","s":"Cb","n":"CELEbration","y":"2026","p":[1.95,-1.1,0.85]},{"id":"pub-al","s":"Al","n":"Aluminum ions","y":"In progress","p":[2.38,-2.81,4.33]},{"id":"pub-hpv","s":"Pl","n":"HPV paper","y":"2026","p":[0.05,2.21,0.92]},{"id":"pub-employment","s":"Ea","n":"Work and anxiety","y":"In progress","p":[0.12,5.58,-1.03]}],"col":"#f5e8c4"},{"f":"clinical","n":"Clinical work","hyb":"sp³d²","geo":"octahedral, 90°","count":3,"pts":"","thumb":"assets/t-clinical.jpg","items":[{"id":"act-clinical-volunteer-2023","s":"Eg","n":"Evergreen Health","y":"2023","p":[-2.6,0.65,-1.93]},{"id":"act-per-diem-medical-assistant-feb-2024","s":"Nr","n":"Neurology clinic","y":"2024","p":[2.6,-0.65,1.93]},{"id":"act-clinical-volunteer-colorectal-surgery-unit-sep-2024","s":"Sx","n":"Surgery unit","y":"2024","p":[-0.74,2.61,1.88]}],"col":"#f6dcdc"},{"f":"teaching","n":"Teaching","hyb":"sp","geo":"linear, 180°","count":4,"pts":"","thumb":"assets/t-teaching.jpg","items":[{"id":"act-co-director-of-education-u-district-street-medicine-sep-2025","s":"Sm","n":"Street medicine","y":"2025","p":[2.31,-0.16,-0.61]},{"id":"act-member-active-minds-sep-2025","s":"Am","n":"Active Minds","y":"2025","p":[5.38,-0.4,1.77]},{"id":"act-volunteer-math-tutor-sep-2025","s":"Mt","n":"Math tutoring","y":"2025","p":[-2.31,0.16,0.61]},{"id":"act-college-and-career-readiness-assistant-intern-dream-project-sep-2026","s":"Dp","n":"Dream Project","y":"2026","p":[-5.38,0.4,-1.77]}],"col":"#f9dfcd"},{"f":"leading","n":"Leadership","hyb":"sp²","geo":"trigonal planar, 120°","count":7,"pts":"","thumb":"assets/t-leading.jpg","items":[{"id":"act-social-media-manager-and-editor-neuronotebook-jul-2024","s":"Nn","n":"NeuroNotebook","y":"2024","p":[-1.4,-1.78,0.77]},{"id":"act-program-logistics-and-communications-intern-jan-2026","s":"Ig","n":"Ignited","y":"2026","p":[-2.14,-3.16,-1.24]},{"id":"act-project-team-member-nextgen-undergraduate-policy-competition-nov-2026","s":"Pc","n":"Policy contest","y":"2026","p":[-4.01,-3.99,-0.53]},{"id":"act-werc-and-l-i-radio-script-internship-sep-2025","s":"Ra","n":"Radio script","y":"2025","p":[2.12,-0.19,-1.11]},{"id":"act-gtm-and-strategy-associate-jan-2026","s":"Vs","n":"Venture studio","y":"2026","p":[5.63,-0.49,0.55]},{"id":"act-student-advisory-board-member-arch-committee-2025","s":"Ar","n":"ARCH Committee","y":"2025","p":[-0.59,1.98,1.22]},{"id":"act-student-advisory-board-member-nextgen-nov-2026","s":"Ng","n":"NextGen board","y":"2026","p":[-2.64,5.03,-0.06]}],"col":"#e6dff5"},{"f":"school","n":"Education","hyb":"sp³","geo":"tetrahedral, 109.5°","count":1,"pts":"","thumb":"assets/t-school.jpg","items":[{"id":"edu-uw","s":"Uw","n":"UW Seattle","y":"2025","p":[1.91,1.91,1.9]}],"col":"#e9e3d6"}];
+const COL={"computation":["#3f6f99","#d9e8f5","#2c5478"],"research":["#567639","#dfecd5","#40592a"],"clinical":["#a5525a","#f6dcdc","#86393f"],"pubs":["#866619","#f5e8c4","#654c10"],"teaching":["#a85a2e","#f9dfcd","#85431f"],"leading":["#6b5b9e","#e6dff5","#524382"],"projects":["#2f7b72","#d3ebe6","#1f5c55"],"school":["#4a453d","#e9e3d6","#3b3731"]};
+const FN={"computation":"Computation","projects":"Projects","research":"Health research","pubs":"Papers and talks","clinical":"Clinical work","teaching":"Teaching","leading":"Leadership","school":"Education"};
+const BL={"computation":"Free energy calculations with machine-learned potentials at PNNL, a line notation for protein bioconjugates at MIT, and surrogate models for microfluidic design at UW and the Institute for Protein Design.","projects":"Things I built on my own: interatomic potential benchmarks, a hydrogel design model, protein nanocages, and a fluid simulation.","research":"Lipidomics from a randomized trial at Fred Hutch, data pipelines in R for maternal HIV and gun violence research, a systematic review, and bench work on dopamine signaling.","pubs":"Papers in PLOS ONE and The American Journal of Clinical Nutrition, four more in preparation or in progress, and four talks.","clinical":"Over 2,000 hours in a neurology clinic, assisting 15+ neurologists, plus volunteer time in surgery, research, and family medicine.","teaching":"Running education for a street medicine team, helping high school seniors get to college, tutoring sixth graders, and mental health work on campus.","leading":"Site tours for teachers, a radio script built from grocery worker interviews, go-to-market work for social ventures, a science platform with 25,000+ followers, and student advisory boards.","school":"Public health and biochemistry at UW, with minors in statistics and applied math.","me":"Learn it deeply, explain it simply, ask who is missing."};
+const ORDER=["computation","projects","research","pubs","clinical","teaching","leading","school"];
+const PAL=['#3b2c6b','#57399a','#8b45a6','#c0527f','#e07a55','#efb062','#f5e1a6'];
+/* PAGES: the full page for each piece of work (t title, h and p the write-up, strip its images, arts its links, rel the same project elsewhere). */
+const PAGES={"act-undergraduate-researcher-dinpajooh-group-nov-2026":{"t":"Computing How Ions Pair Up in Water, With AI Agents","role":"Undergraduate Researcher, Dinpajooh Group","org":"Pacific Northwest National Laboratory (PNNL), Physical Chemistry Group. Seattle, WA","kit":"","d":"Nov 2026 – Present","h":"","p":[],"li":["Developing a multi-agent AI workflow with the group that automates the full potential of mean force (PMF) pipeline for ion pairing in water, from setting up umbrella sampling runs on the supercomputer to WHAM analysis","Generating and validating umbrella sampling PMFs for Ca²⁺, Mg²⁺, and Ba²⁺ paired with nitrate (NO₃⁻) on a supercomputer, checking window overlap and WHAM convergence and cross-checking against independent calculations","Working on a manuscript on aqueous aluminum chemistry, including planned PMFs across pH conditions"],"strip":null,"arts":[],"rel":["pub-al"]},"act-research-assistant-olsen-lab-jun-2026":{"t":"A Written Language for Messy Molecules","role":"Research Assistant, Olsen Lab","org":"MIT Department of Chemical Engineering. Cambridge, MA","kit":"","d":"June 2026 – Present","h":"Writing a Machine-Readable Language for Protein Bioconjugates","p":[[{"x":"Proteins linked to polymers, called bioconjugates, are used in medicine and materials, but they are hard to describe on a computer. Each batch is a mixture of slightly different molecules, and standard text notations like SMILES assume one exact structure. Since June 2026 I have been a research assistant in the Olsen Lab in MIT’s Department of Chemical Engineering, working on a line notation that extends BigSMILES, the lab’s notation for polymers, so these stochastic structures can be written as text and read by software.","u":""}],[{"x":"The work has three parts. The first is the notation itself. The second is an interface that lets people build and edit these structures, designed for biochemists who do not code, because a notation only helps if the people who make these molecules can actually use it. The third extends BioBIGSMILES to peptoids as part of the DOE Genesis Mission’s multi-agent AI workflow, with collaborators at NVIDIA, PNNL, and MIT. I am first author on the in-preparation paper for the notation.","u":""}],[{"x":"The biggest lesson has been that a representation is a design decision, not just a format. Choices about grammar decide what a model can and cannot learn later. I also learned to build for a user who is not me. Both ideas connect my computing work to the people it is meant to serve, and to why I want to teach chemistry in ways that start from what the learner already knows. ","u":""},{"x":"See it under Publications","u":"https://karth-vader.github.io/index.html#/publications/pub-biobigsmiles"},{"x":".","u":""}]],"li":[],"strip":null,"arts":[],"rel":["pub-biobigsmiles","talk-biobigsmiles"]},"act-research-assistant-yang-baker-lab-mar-2026":{"t":"Catching Single Cancer Cells in Tiny Channels","role":"Research Assistant, Yang / Baker Lab","org":"UW Department of Materials Science and Engineering and the Institute for Protein Design. Seattle, WA","kit":"","d":"March 2026 – Present","h":"Designing Microfluidic Devices to Capture Single Cancer Cells","p":[[{"x":"I am a research assistant in the Yang Lab in the University of Washington’s Department of Materials Science and Engineering. I first joined in Spring 2026. Our project focuses on circulating tumor cells, which are cancer cells that break away from a tumor and travel through the blood. They are rare, and studying them one at a time could reveal how cancer spreads. My goal is to design microfluidic devices, chips with channels thinner than a hair, that catch individual cells as fluid flows through them.","u":""}],[{"x":"I adjust the shape and size of the channels to improve how reliably a single cell is trapped, and I use simulation software to model how pressure drives fluid through each design. These simulations let us test ideas before fabrication, which saves materials and weeks of lab time. I learned to treat each design as a hypothesis, to question what the model assumes, and to explain technical results to people outside engineering.","u":""}],[{"x":"Testing every design by simulation is slow, so I am now developing a follow-up project, approved by my principal investigator, that trains a faster computer model on simulation results to suggest trap shapes automatically. This connects my wet lab and computational interests, and it is the direction I want my graduate research to take.","u":""}],[{"x":"The work matters to public health because tools that make cancer biology measurable can eventually change how disease is understood and detected. It also taught me that careful, early testing is a form of stewardship over limited resources, a lesson I carry into my data and program work.","u":""}]],"li":[],"strip":null,"arts":[],"rel":["talk-microfluidics"]},"act-research-assistant-njuguna-lab-sep-2025":{"t":"Making a Maternal Viral Load Dataset Trustworthy","role":"Research Assistant, Njuguna Lab","org":"Global Center for Integrated Health of Women, Adolescents and Children (WACh). Seattle, WA","kit":"","d":"Sept 2025 – Sept 2026","h":"Cleaning a Maternal Viral Load Dataset So Researchers Can Trust It","p":[[{"x":"The Njuguna Lab at the Global Center for Integrated Health of Women, Adolescents and Children (WACh) studies HIV in pregnancy. From September 2025 to September 2026 I worked on a dataset of viral load measurements from more than 2,000 mothers, used to study mother-to-child transmission. Raw clinical data like this arrives in a shape built for data entry, not analysis, and mistakes in it can quietly change a result.","u":""}],[{"x":"I restructured the data from wide to long format in R, applied time-window restrictions around pregnancy, and set clinical filtering rules. I created indicators for viral suppression at 50 and 200 copies per milliliter so the team could pick out mothers with detectable virus during pregnancy. I also wrote an automated cleaning and validation pipeline that flags records that disagree with each other across visits, so a person can check them rather than trust or discard them blindly.","u":""}],[{"x":"I learned that careful data work is a form of care for the people behind the numbers. Every row was a mother and a clinic visit. Writing checks that catch inconsistencies taught me to ask what a clean dataset is allowed to claim. A manuscript from this work is in preparation. ","u":""},{"x":"See it under Publications","u":"https://karth-vader.github.io/index.html#/publications/pub-mortality"},{"x":".","u":""}]],"li":[],"strip":null,"arts":[],"rel":["pub-mortality"]},"act-research-assistant-lawley-lab-sep-2025":{"t":"Who HPV Prevention Is Missing","role":"Research Assistant, Lawley Lab","org":"UW School of Public Health. Seattle, WA","kit":"","d":"Sept 2025 – Sept 2026","h":"Mapping What Is Known About HPV Prevention Among Bisexual Adults","p":[[{"x":"People who identify as bisexual face gaps in HPV awareness, vaccination, and cervical and anal cancer screening, and these gaps are often hidden when studies group everyone into broader categories. From September 2025 to September 2026 I worked with a PhD candidate in the Lawley Lab at the UW School of Public Health on a systematic review of this literature, registered in PROSPERO (CRD420251252015).","u":""}],[{"x":"My part was the groundwork that makes a review reproducible. I ran searches across PubMed, CINAHL, and PsycINFO and screened studies against our eligibility criteria. Screening is slow and repetitive, but each inclusion decision shapes what the final review can say, so I learned to write down the reason for every call and to check my judgments against a collaborator’s.","u":""}],[{"x":"The review is now published in PLOS ONE (doi:10.1371/journal.pone.0360427). It was my first experience seeing a project through from protocol to publication, and it showed me how evidence synthesis can point public health programs toward the groups they are missing. ","u":""},{"x":"See it under Publications","u":"https://karth-vader.github.io/index.html#/publications/pub-hpv"},{"x":".","u":""}]],"li":[],"strip":null,"arts":[],"rel":["pub-hpv"]},"act-research-assistant-lampe-lab-aug-2025":{"t":"What Fish Oil and Fiber Do to the Fats in Our Blood","role":"Research Assistant, Lampe Lab","org":"Fred Hutchinson Cancer Center, Public Health Sciences Division. Seattle, WA","kit":"","d":"Aug 2025 – Feb 2026","h":"Finding Diet-Related Lipid Signatures in a Colorectal Cancer Prevention Trial","p":[[{"x":"From August 2025 to February 2026, I was a research assistant in the Lampe Lab at the Fred Hutchinson Cancer Center, analyzing data from a randomized controlled crossover trial. In a crossover trial, every participant receives each intervention in turn, so people serve as their own comparison. More than 100 older, healthy adults took fish oil and fermentable fiber supplements, and I helped test how those supplements changed the lipids (fats) and aqueous metabolites (small water-soluble molecules made during metabolism) in their blood. These are biomarkers of colorectal cancer risk. Colorectal cancer is common, and diet is one of the few risk factors people can change. If we can show which dietary changes shift blood biomarkers, prevention advice can rest on measured evidence instead of guesses.","u":""}],[{"x":"I worked with measurements of 1,444 lipids and 372 aqueous metabolites. With that many measurements, some will look significant by chance alone, so I used linear mixed models, which handle repeated measurements from the same person, and adjusted for covariates. I applied Benjamini-Hochberg false discovery rate correction, a method that limits how many false findings slip through. I then used principal component analysis and linear discriminant analysis, two methods for summarizing patterns, to see whether lipid patterns could tell the dietary interventions apart. I learned to ask what a result would look like if nothing were really happening before getting excited about it. I also learned that a result only helps if collaborators can follow it, so I presented our findings as the talk “Ceramides and Gut Health” to audiences at Fred Hutch and Texas A&M.","u":""}],[{"x":"The analysis is now part of a paper accepted at The American Journal of Clinical Nutrition in December 2026. ","u":""},{"x":"See it under Publications","u":"https://karth-vader.github.io/index.html#/publications/pub-lipidome"},{"x":".","u":""}]],"li":[],"strip":null,"arts":[],"rel":["pub-lipidome","talk-ceramides"]},"act-research-assistant-firearm-injury-and-policy-research-program-jul-2025":{"t":"Connecting Shooting Reports to Hospital Records","role":"Research Assistant, Firearm Injury and Policy Research Program","org":"UW School of Public Health. Seattle, WA","kit":"","d":"July 2025 – Oct 2025","h":"Linking Gun Violence Incident Data to Hospital Patient Records","p":[[{"x":"From July to October 2025 I was a research assistant with the Firearm Injury and Policy Research Program at the University of Washington School of Public Health. My work was on the data side: connecting two kinds of records so researchers could ask questions about firearm injury that neither source could answer alone.","u":""}],[{"x":"I linked gun violence incident data to more than 5,000 patient cases at Harborview Medical Center. Records collected for different purposes rarely line up cleanly, so most of the work happened in R. I merged the datasets, cleaned them, and checked that the links made sense before any analysis began. We then used the combined data to look at community-level risk factors and health disparities.","u":""}],[{"x":"What I took from this is that a finding is only as trustworthy as the steps before the model. Careful linkage and clear cleaning decisions are what let other people rely on a result about something as serious as firearm injury. I use the same habit in my other data work, including the maternal viral load pipeline in the Njuguna Lab.","u":""}]],"li":[],"strip":null,"arts":[],"rel":[]},"act-research-assistant-pemp-lab-mar-2025":{"t":"Watching Dopamine Respond to Reward","role":"Research Assistant, PEMP Lab","org":"UW Department of Psychiatry and Behavioral Sciences. Seattle, WA","kit":"","d":"March 2025 – Oct 2025","h":"Studying How Dopamine Signals Reward in the Rat Brain","p":[[{"x":"The PEMP Lab in the UW Department of Psychiatry and Behavioral Sciences studies how phasic dopamine signaling in the nucleus accumbens shapes the way the brain processes reward. From March to October 2025 I worked there as a research assistant.","u":""}],[{"x":"I took part in more than ten perfusions, stereotaxic viral injections, and cranial implant surgeries on rats, and I preprocessed neurochemical time-series data so it was ready for analysis. Surgical work leaves no room for sloppiness, and I learned to follow protocol exactly and to treat animal research as a responsibility.","u":""}],[{"x":"It showed me how a chemical signal becomes data, and how much cleaning that data needs before it means anything. I carry that habit of asking where a measurement came from into my computational work.","u":""}]],"li":[],"strip":null,"arts":[],"rel":[]},"act-college-and-career-readiness-assistant-intern-dream-project-sep-2026":{"t":"Walking Seniors Through the Application Maze","role":"College and Career Readiness Assistant Intern, Dream Project","org":"UW Community Engagement and Leadership Education (CELE). Seattle, WA","kit":"","d":"Sept 2026 – Present","h":"Helping High School Students Navigate College and Financial Aid Applications","p":[[{"x":"Since September 2026, I have served as a College and Career Readiness Assistant with the Dream Project, a University of Washington program that supports high school students on their path to college. I am placed at Decatur High School in the Federal Way School District. My goal is to help students and their families get through the application process with fewer barriers. I lead workshops on the Free Application for Federal Student Aid (FAFSA) and the Washington Application for State Financial Aid (WASFA), the state form for students who cannot file the FAFSA, and I help seniors complete their college applications.","u":""}],[{"x":"Education is one of the strongest social determinants of health, meaning a condition in people’s lives that shapes health outcomes long before they reach a clinic. Cost and confusing paperwork keep many capable students from applying at all, so helping a student finish a financial aid form is a concrete way to widen access to opportunities linked to longer, healthier lives.","u":""}],[{"x":"I learned to turn dense instructions into clear steps, to check understanding without making a student feel judged, and to plan workshops so families with different levels of familiarity with the system can all follow along. Information only helps when the reader can use it, a lesson I also apply when I write for teachers in my internship and for non-scientists when I describe my research.","u":""}],[{"x":"The most direct impact is on individual students: a completed application is a door that stays open. Next, I am proposing a speaker and mentorship project at Decatur, with my site supervisor as mentor, that would connect students with people working in health and science careers.","u":""}]],"li":[],"strip":{"s":"posters","cap":"The Decatur Career Center poster set. Each poster has a QR code that opens a page with its links. Click a poster to enlarge."},"arts":[{"k":"Artifact","u":"https://app.notion.com/p/Decatur-Career-Center-Poster-Links-40edfd62e3398197ab78c2464b7938db","t":"Decatur Career Center: Poster Links","p":"Each poster at the Career Center has a QR code that opens a plain-language page on one topic, such as senior deadlines, guaranteed admission, FAFSA or WASFA, community college, and scholarships."}],"rel":[]},"act-co-director-of-education-u-district-street-medicine-sep-2025":{"t":"Teaching Health Where People Actually Are","role":"Co-Director of Education, U-District Street Medicine","org":"Seattle, WA","kit":"","d":"Sept 2025 – March 2026","h":"Bringing Health Resources to People Experiencing Homelessness Through Street Medicine","p":[[{"x":"From September 2025 to March 2026, I served as Co-Director of Education for U-District Street Medicine, a group that supports people experiencing homelessness in Seattle’s University District. I led a team of 40 and focused on health education, which means deciding what people need to know and how to get it to them in a form they will use. Housing is a major social determinant of health, meaning a condition in daily life that shapes health long before anyone sees a clinician. People without housing often do not know which services exist or how to reach them, and information that is hard to read or hard to find does little good.","u":""}],[{"x":"Two projects shaped my role. First, we built a community resource podcast from scratch, and I worked with the team to define the audience, set a content roadmap, and plan how episodes would be distributed. Second, we made a street medicine resource pamphlet. It was a group effort across the education team, and I designed it. A printed pamphlet works without a phone or data plan, and a podcast reaches people who engage with audio, so the two formats cover different needs. Coordinating 40 people taught me to break a large goal into pieces that individual team members can own and finish. The pamphlet taught me that a first draft is a hypothesis: asking readers what confused them improved it more than polishing on my own. I plan to carry that habit of testing materials with their intended audience into my public health work.","u":""}],[{"x":"The pamphlet has been handed out to more than 200 people experiencing homelessness, and we revised it based on feedback from the people who received it.","u":""}]],"li":[],"strip":{"s":"pamphlet","cap":"The full University District Resource Guide, a group effort by the U-District Street Medicine education team. Click a page to enlarge."},"arts":[{"k":"Artifact","u":"https://canva.link/pqz8w8qhgkbsnpk","t":"Street Medicine Resource Guide","p":"A group effort by the U-District Street Medicine education team, handed out to more than 200 people. Open it in Canva to see the full design."}],"rel":[]},"act-member-active-minds-sep-2025":{"t":"Therapy Dogs and Easier Conversations About Mental Health","role":"Member, Active Minds","org":"UW Seattle","kit":"","d":"Sept 2025 – March 2026","h":"Making Mental Health Conversations Easier on Campus","p":[[{"x":"Active Minds is a student organization at UW focused on mental health awareness. I have been a member since September 2025 and have co-led awareness initiatives and planned community events, including a therapy dog de-stress event for students.","u":""}],[{"x":"Planning an event meant thinking about what makes it easy for someone to show up. A therapy dog event works because it asks nothing of the student. They do not have to explain why they came or admit they are struggling. We worked on the logistics of space, timing, and outreach so students would find it during a busy quarter.","u":""}],[{"x":"I learned that small, low-pressure moments are often how people start to feel supported, and that good programming begins with how a student actually experiences their week. That lesson carries into my tutoring and mentoring work.","u":""}]],"li":[],"strip":null,"arts":[],"rel":[]},"act-volunteer-math-tutor-sep-2025":{"t":"Fractions and Confidence With Sixth Graders","role":"Volunteer Math Tutor","org":"Washington Middle School. Seattle, WA","kit":"","d":"Sept 2025 – Dec 2025","h":"Tutoring Sixth Graders in Math at Washington Middle School","p":[[{"x":"From September to December 2025 I volunteered as a math tutor at Washington Middle School in Seattle, working with 6th-grade students for 50 hours over the quarter. Sixth grade is when fractions, ratios, and early algebra start to build on each other, and a missed idea tends to show up again later.","u":""}],[{"x":"I adapted my explanations to each student’s level. Some needed a different picture of the same idea, and some needed to see that a mistake was a normal part of the process. I learned to ask students to explain their thinking before I explained mine, because their answer usually showed me where the confusion started.","u":""}],[{"x":"Tutoring is where my interest in education became concrete. It taught me that confidence and understanding grow together, and that patient explanation is a skill worth practicing. I want mentorship to stay part of my career alongside research.","u":""}]],"li":[],"strip":null,"arts":[],"rel":[]},"act-clinical-volunteer-colorectal-surgery-unit-sep-2024":{"t":"Watching a Surgical Team Work","role":"Clinical Volunteer, Colorectal Surgery Unit","org":"Virginia Mason. Seattle, WA","kit":"","d":"Sept 2024 – March 2025","h":"Learning How a Surgical Care Team Works Together","p":[[{"x":"From September 2024 to March 2025 I completed 100 volunteer hours in the Colorectal Surgery Unit at Virginia Mason in Seattle, shadowing clinicians in a surgical care setting.","u":""}],[{"x":"I watched how a unit runs: who coordinates with whom, how information moves between nurses, surgeons, and support staff, and how the team keeps patients informed through a hard stretch of their care. I paid attention to the routines that keep a unit safe and steady, because they are rarely visible from outside.","u":""}],[{"x":"This experience shaped how I think about science that is meant to help patients. Good ideas reach people only when they fit into the daily workflow of a care team. That perspective is part of why I want my research to stay connected to real clinical needs.","u":""}]],"li":[],"strip":null,"arts":[],"rel":[]},"act-per-diem-medical-assistant-feb-2024":{"t":"Helping Patients Through Neurology Exams","role":"Per Diem Medical Assistant","org":"Evergreen Neuroscience Institute. Kirkland, WA","kit":"","d":"Feb 2024 – Present","h":"Supporting Patients and Neurologists at a Neuroscience Clinic","p":[[{"x":"Since February 2024 I have worked as a per diem medical assistant at Evergreen Neuroscience Institute in Kirkland, Washington. I have contributed more than 2,000 clinical hours supporting more than 1,000 patients, many of whom come with conditions that affect memory, movement, or daily independence.","u":""}],[{"x":"I have assisted more than 15 neurologists with over 200 neurological examinations, including skin biopsies, MoCA cognitive assessments, Botox, Xeomin, and trigger point injections. Much of the job is keeping a sterile field and a smooth workflow so the physician can focus on the patient, and helping patients feel at ease before a procedure.","u":""}],[{"x":"Working with patients every week taught me how it feels to receive care, and how small acts of explanation matter. It also showed me problems that better materials and better tools could help solve, which is part of why I am drawn to research that helps people.","u":""}]],"li":[],"strip":null,"arts":[],"rel":[]},"act-clinical-volunteer-2023":{"t":"Paperwork, Consent, and How Clinical Research Really Runs","role":"Clinical Volunteer","org":"Evergreen Health, Research, Neuroscience, and Family Medicine Departments. Kirkland, WA","kit":"","d":"2023 – 2024","h":"Seeing Clinical Care and Research Side by Side at Evergreen Health","p":[[{"x":"In 2023 and 2024 I completed 100 volunteer hours at Evergreen Health in Kirkland across the research, neuroscience, and family medicine departments. It gave me a look at both patient care and clinical research in the same health system.","u":""}],[{"x":"I supported staff with medical paperwork and organization, and I learned how IRB compliance works in practice. Clinical research depends on accurate documentation, informed consent, and records that match what actually happened, and I learned why those details are taken so seriously.","u":""}],[{"x":"It showed me that research and care are connected, and that the people doing paperwork carefully are part of how new knowledge reaches patients.","u":""}]],"li":[],"strip":null,"arts":[],"rel":[]},"act-project-team-member-nextgen-undergraduate-policy-competition-nov-2026":{"t":"Finding Judges for a 100-Student Policy Contest","role":"Project Team Member, NextGen Undergraduate Policy Competition","org":"UW CELE. Seattle, WA","kit":"","d":"Nov 2026 – Present","h":"Organizing a Campus Policy Competition for 100+ Undergraduates","p":[[{"x":"The NextGen Undergraduate Policy Competition is a campus-wide case competition run through UW Community Engagement and Leadership Education (CELE), with the Civic Health Initiative as sponsor. Since November 2026 I have been on the student project team helping organize it. We expect more than 100 undergraduates to take part.","u":""}],[{"x":"A large part of my role is recruiting judges. I reach out to faculty and staff across academic departments and campus units, explain what the competition is, and ask them to give their time. That means writing clear requests, following up politely, and matching the ask to what each person can offer. I am also interested in curriculum development and in learning how to manage a small team.","u":""}],[{"x":"The project is practice in organizing people, which matters for any kind of teaching or program building. It also lets me bring students from many majors into a conversation about public problems, which is a kind of mentorship in itself.","u":""}]],"li":[],"strip":null,"arts":[],"rel":[]},"act-student-advisory-board-member-nextgen-nov-2026":{"t":"A Student Voice in Campus Civic Programs","role":"Student Advisory Board Member, NextGen","org":"UW CELE. Seattle, WA","kit":"","d":"Nov 2026 – May 2027","h":"Advising on Civic Engagement Programming for UW Students","p":[[{"x":"I joined the 2026-27 NextGen Student Advisory Board at UW CELE in November 2026. The term runs through May 2027. The board advises staff on civic engagement programming for undergraduates.","u":""}],[{"x":"My job is to bring a student’s view to decisions about what gets offered and how it is described. Students often skip programs because they cannot tell what the program asks of them, so I try to point out where wording, timing, or format could keep someone from joining.","u":""}],[{"x":"Advisory work has taught me to give feedback that staff can act on and to listen to students whose experience differs from mine. It connects to my interest in education, where good programs begin with the learner.","u":""}]],"li":[],"strip":null,"arts":[],"rel":[]},"act-program-logistics-and-communications-intern-jan-2026":{"t":"Getting Teachers Through the Doors of Science Workplaces","role":"Program Logistics and Communications Intern","org":"Ignited Education. Seattle, WA","kit":"","d":"Jan 2026 – June 2026","h":"Connecting Teachers to Local Science Workplaces Through Site Tours","p":[[{"x":"As a logistics and communications intern with Ignited Education, I coordinate site tours that bring teachers into science and technology workplaces so they can see the careers their students might one day pursue. The tours are part of programs such as Bioeconomy Week, Science in the City, and Semiconductor Week. I contact host organizations, including the University of Washington’s Institute for Protein Design and Heirloom Carbon, to settle dates and tour plans, then write the emails and internal updates that keep my managers and hosts working from the same information.","u":""}],[{"x":"Most students never see the inside of a laboratory or a biotechnology company, and their teachers often have not either. When a teacher walks through a real workplace and meets the people in it, that picture travels back to a classroom and shapes who students believe belongs in science and health fields. Because I handle the details, scientists can spend their time on the tour itself instead of on scheduling.","u":""}],[{"x":"I learned to write messages that a busy reader can act on in one pass: the date and time first, then the location, then what the person needs to do. I also learned to anticipate questions before they are asked, such as parking, building access, and group size, since each unanswered question costs a host or teacher another round of email. I now use the same habit when I draft workshop reminders for students and families, and when I explain my research to people outside engineering.","u":""}],[{"x":"With a fellow intern, I produced a poster summarizing the program’s reach. I also co-wrote a LinkedIn post to share what teachers took away from the visits. My own takeaway is that clear logistics are a form of respect for other people’s time, and that respect is what makes partners say yes again.","u":""}]],"li":[],"strip":{"s":"ignited","cap":"Schedules for four of the 2025 teacher site tour weeks: Semiconductor Secrets, Science in the City, East Bay Sustainability, and South Bay Sustainability. Click a page to enlarge."},"arts":[{"k":"Artifact","u":"https://www.linkedin.com/feed/update/urn:li:ugcPost:7472720812140199937/","t":"LinkedIn post about the program","p":"A LinkedIn post about my work with Ignited Education."}],"rel":["talk-cele"]},"act-gtm-and-strategy-associate-jan-2026":{"t":"Helping Social Ventures Find Their First Customers","role":"GTM and Strategy Associate","org":"360 Social Impact Venture Studio. Seattle, WA","kit":"","d":"Jan 2026 – April 2026","h":"Helping Early-Stage Social Impact Ventures Find Their First Customers","p":[[{"x":"From January to April 2026 I was a go-to-market and strategy associate at 360 Social Impact Venture Studio in Seattle, working directly with founders of early-stage ventures built around social problems. Early ventures have good ideas but few customers and little time, and the first question is usually who needs this most.","u":""}],[{"x":"I led go-to-market work by building university-level partnerships as a way to reach customers and distribute products. I ran customer discovery, market feasibility research, and competitive analysis to sharpen each venture’s ideal customer, positioning, and early growth hypotheses, and I supported pilot programs that tested whether demand was real.","u":""}],[{"x":"I learned to separate what founders hope is true from what customers actually say. I also saw how an organization can help people only if it reaches them in a form they can use. That applies to products, and to the way I want to share science.","u":""}]],"li":[],"strip":null,"arts":[],"rel":[]},"act-werc-and-l-i-radio-script-internship-sep-2025":{"t":"Interviewing Grocery Workers to Write Them a Radio Show","role":"WERC and L&I Radio Script Internship","org":"UW School of Public Health. Seattle, WA","kit":"","d":"Sept 2025 – Dec 2025","h":"Turning Grocery Workers’ Voices Into a Back Health Radio Program","p":[[{"x":"In fall 2025, I led the early development of a radio script on musculoskeletal health for grocery workers, through an internship connected to the Work Equity Research Center (WERC), part of the Washington State Department of Labor and Industries (L&I), and the UW School of Public Health. Musculoskeletal disorders are injuries to muscles, joints, and the spine, and they are common in jobs with repetitive lifting and long hours on your feet. Occupational health guidance is usually written for researchers and managers, not the people doing the lifting. Audio can reach workers on a break or on the drive home, but only if it sounds like it was written for them.","u":""}],[{"x":"I was asked to build a three-segment educational program from nothing, so I started by listening. I interviewed more than 20 frontline grocery employees about their daily tasks, what hurts by the end of a shift, and what safety advice they had already heard. I then rewrote ergonomic best practices from occupational medicine evidence as short, spoken advice. Writing for the ear meant one idea per sentence, no jargon, and a closing action in every segment. The interviews decided which tips stayed, because advice that ignores how a store really runs tends to be ignored. I also practiced turning evidence into behavior change messaging, the core of health communication. I now hold all my writing, from scripts to workshop slides to program emails, to one standard: a message is not finished until the person it is meant for can act on it.","u":""}],[{"x":"The finished script gave WERC a draft that fit its broader product strategy.","u":""}]],"li":[],"strip":{"s":"radio","cap":"The radio script outline, 'Lift, Rest, Refresh: Put Your Foot Up for a Break!' Click a page to enlarge."},"arts":[{"k":"Artifact","u":"https://docs.google.com/document/d/1Rzsadw0QAMvs7K59_YKMjUqlWPzrn669iuF6NuwDEFQ/edit?usp=sharing","t":"Radio Script for Grocery Store Workers","p":"The script shows the plain-language, one-action-per-segment writing I developed from worker interviews."}],"rel":[]},"act-student-advisory-board-member-arch-committee-2025":{"t":"Pushing for Equity in a Public Health School","role":"Student Advisory Board Member, ARCH Committee","org":"UW School of Public Health. Seattle, WA","kit":"","d":"2025 – Present","h":"Contributing to Equity and Anti-Racism Work in the School of Public Health","p":[[{"x":"Since 2025 I have served as a student advisory board member on the ARCH Committee at the UW School of Public Health. The committee works on equity and anti-racism in the school and its programs.","u":""}],[{"x":"I have contributed to the equity and anti-racism workgroup’s development, including academic support programming, building coalitions with campus student organizations and community-based organizations, and initiatives on critical thinking about the use of AI.","u":""}],[{"x":"I learned that equity work moves slowly and depends on relationships. It also made me think about who gets access to science and mentorship, a question I want to keep asking as I move toward graduate research.","u":""}]],"li":[],"strip":null,"arts":[],"rel":[]},"act-social-media-manager-and-editor-neuronotebook-jul-2024":{"t":"Editing Student Science for 25,000 Followers","role":"Social Media Manager and Editor, NeuroNotebook","org":"Remote","kit":"","d":"July 2024 – Dec 2025","h":"Running a Science Education Platform With 25,000+ Followers","p":[[{"x":"NeuroNotebook is a science education platform that publishes student research and explainers. From July 2024 to December 2025 I was its social media manager and an editor, working remotely with other students.","u":""}],[{"x":"On the social side, I managed product strategy and tested content formats and storytelling styles, using engagement data to decide what to keep. Engagement rose 25% on a platform with more than 25,000 followers. On the editorial side, I edited more than 50 student research articles and set up new editorial processes that made our publication pipeline more efficient.","u":""}],[{"x":"Editing student writers taught me how to give feedback that makes a piece clearer without taking over the author’s voice. Explaining science to a general audience is a skill I want to keep building, since teaching and mentoring depend on it.","u":""}]],"li":[],"strip":null,"arts":[{"k":"Instagram","u":"https://www.instagram.com/neuro.notebook/","t":"@neuro.notebook","p":"NeuroNotebook’s Instagram account, where the platform shares student research and explainers."}],"rel":[]},"act-machine-learned-interatomic-potentials-for-molecular-dynamics":{"t":"Racing Three Kinds of Force Fields","role":"Machine-Learned Interatomic Potentials for Molecular Dynamics","org":"","kit":"Python, JAX, PyTorch, NequIP","d":"2026","h":"Comparing Three Ways to Compute the Forces Between Atoms","p":[[{"x":"Molecular dynamics simulates how atoms move, and it needs a force on every atom at every step. Quantum chemistry gives accurate forces but is far too slow for long simulations, so people use cheaper models. I built a project to compare three of them on DFT-quality data from the rMD17 benchmark: a classical force field, a Behler-Parrinello neural network, and NequIP, an E(3)-equivariant graph neural network.","u":""}],[{"x":"I started with a NumPy simulation engine and rewrote it in JAX with JIT-compiled force evaluation, which made it roughly 100 times faster. The equivariant model reduced force error about 11 times, from 11.89 to 0.73 kcal/mol/&Aring;, compared with the baseline. I checked all three force fields by running 20,000-step trajectories at 300 K and comparing bond-length distributions to DFT, because a low error number does not guarantee physically sensible dynamics.","u":""}],[{"x":"I did this project to learn how machine-learned potentials work from the inside before using them in research. It is the foundation for my current work at PNNL, and for my goal of studying energy storage materials like battery electrolytes with simulation. ","u":""},{"x":"Code on GitHub","u":"https://github.com/karth-vader/MLPotentials"},{"x":".","u":""}]],"li":[],"strip":null,"arts":[{"k":"Code","u":"https://github.com/karth-vader/MLPotentials","t":"Code on GitHub","p":"github.com/karth-vader/MLPotentials"}],"rel":[]},"act-hydrogel-polymer-inverse-design-via-conditional-vae":{"t":"Asking a Model for the Hydrogel We Want","role":"Hydrogel Polymer Inverse Design via Conditional VAE","org":"","kit":"Python, PyTorch","d":"2026","h":"Designing Hydrogel Polymers by Starting From the Properties We Want","p":[[{"x":"Hydrogels are soft, water-rich polymers used in medical devices and neural interfaces. Finding one with the right stiffness, swelling, and breakdown rate usually means trial and error. This project turns the question around: given the properties we want, what molecule could produce them? That is called inverse design.","u":""}],[{"x":"I built a conditional variational autoencoder that maps target properties to molecular structures. Molecules are written as Group SELFIES, and Fourier Neural Operator layers handle the decoding. To balance the three property targets (swelling ratio, modulus, and degradation rate), I used Kendall uncertainty weighting, and I explored the latent space by interpolating between structures to generate new ones.","u":""}],[{"x":"I learned that a generative model needs a representation the model can respect, which is the same problem I work on in the Olsen Lab. The project also made me think about what makes a generated molecule useful, since a plausible structure is not the same as one a chemist could make. I want to apply this kind of design to biocompatible and energy materials.","u":""}]],"li":[],"strip":null,"arts":[],"rel":[]},"act-proteincage-symmetric-self-assembling-nanocages":{"t":"Teaching Proteins to Build Hollow Cages","role":"ProteinCage: Symmetric Self-Assembling Nanocages","org":"","kit":"Python, ProteinMPNN, ESMFold","d":"2026","h":"Designing Protein Cages That Assemble Themselves","p":[[{"x":"Protein nanocages are hollow structures built from repeated protein subunits, and they are studied for uses such as carrying drugs or displaying vaccine components. Because the subunits repeat in a symmetric pattern, a design only needs to specify one piece, but the pieces must fit together in just the right way.","u":""}],[{"x":"I built a pipeline that generates cage scaffolds from procedural geometry, designs amino acid sequences for them with ProteinMPNN, and checks the predicted structures with ESMFold. Each step filters the last: geometry gives a shape, sequence design asks whether a protein could form it, and structure prediction asks whether that protein would actually fold into it.","u":""}],[{"x":"The project gave me hands-on experience with the tools of computational protein design. It also taught me to be honest about what a predicted structure can and cannot show without experiments. ","u":""},{"x":"Code on GitHub","u":"https://github.com/karth-vader/ProteinCage"},{"x":".","u":""}]],"li":[],"strip":null,"arts":[{"k":"Code","u":"https://github.com/karth-vader/ProteinCage","t":"Code on GitHub","p":"github.com/karth-vader/ProteinCage"}],"rel":[]},"act-lattice-boltzmann-fluid-simulation-cylinder-wake":{"t":"Rebuilding the Swirl Behind a Cylinder","role":"Lattice Boltzmann Fluid Simulation: Cylinder Wake","org":"","kit":"Python, NumPy, Pillow","d":"2026","h":"Simulating the Swirling Wake Behind a Cylinder","p":[[{"x":"When fluid flows past a cylinder at the right speed, it sheds alternating swirls downstream, a pattern called a von Kármán vortex street. I built a simulation of this from scratch to understand how fluids can be modeled without solving the usual equations directly.","u":""}],[{"x":"The solver uses the lattice Boltzmann method on a 400 by 100 grid, with D2Q9 velocity discretization and a BGK collision operator. I applied reflective boundary conditions around the obstacle, computed how vorticity changes over time, and exported an 80-frame GIF in which the vortex street forms.","u":""}],[{"x":"The same ideas about flow connect to the microfluidics modeling I do in the Yang Lab. It also taught me to test a simulation against what I expect to see physically before trusting it.","u":""}]],"li":[],"strip":null,"arts":[],"rel":[]},"edu-uw":{"t":"University of Washington, Seattle","role":"","org":"B.S. in Public-Global Health and B.S. Biochemistry; Minors in Statistics and Applied Mathematics","kit":"","d":"2025 – 2028","h":"","p":[[{"x":"Coursework: Biochemistry, Physical Chemistry, Advanced Bio-Organic Chemistry, Organic Chemistry, General Chemistry, General Biology, Calculus-Based Physics, Biostatistics, Graduate Global Health, Graduate Chemistry and Materials Science","u":""}]],"li":[],"strip":null,"arts":[],"rel":[]},"pub-hpv":{"t":"HPV Awareness, Vaccination, and Screening Disparities Among Bisexual-Identifying Populations: A Systematic Review","role":"","org":"PLOS ONE, 2026. Lawley Lab, UW School of Public Health","kit":"","d":"Published","h":"","p":[],"li":[],"strip":null,"arts":[{"k":"Published","u":"https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0360427","t":"Read the paper","p":"journals.plos.org/plosone/article?id=10.1371/journal.pone.0360427"}],"rel":["act-research-assistant-lawley-lab-sep-2025"]},"pub-lipidome":{"t":"Combined Fish Oil and Fermentable Fiber Supplementation Substantially Remodel the Circulating Lipidome in a Randomized Trial in Older Healthy Adults","role":"","org":"The American Journal of Clinical Nutrition, 2026, article 101665. Lampe Lab, Fred Hutchinson Cancer Center","kit":"","d":"Published","h":"","p":[],"li":[],"strip":null,"arts":[{"k":"Published","u":"https://www.sciencedirect.com/science/article/pii/S0002916526004740","t":"Read the paper","p":"Navarro SL, Levy L, Woods P, Ivanov IV, Moosavi D, Djkovic D, Partida-Aguilar M, Mullens DA, Fan YY, Kusuma K, Zhang Z, Randolph TW, Hullar MA, Raftery D, Chapkin RS, Lampe JW. Combined fish oil and fermentable fiber supplementation substantially remodel the circulating lipidome in a randomized trial in older healthy adults. Am J Clin Nutr. 2026:101665. doi:10.1016/j.ajcnut.2026.101665. PMID: 43148836."}],"rel":["act-research-assistant-lampe-lab-aug-2025"]},"pub-mortality":{"t":"Similar Post-Neonatal 3-Year Mortality Among Children With and Without Perinatal HIV Exposure","role":"","org":"Njuguna Lab, WACh","kit":"","d":"In preparation","h":"","p":[],"li":[],"strip":null,"arts":[],"rel":["act-research-assistant-njuguna-lab-sep-2025"]},"pub-biobigsmiles":{"t":"BioBIGSMILES: A Line Notation for Polymers","role":"","org":"First author. Olsen Lab, MIT Chemical Engineering","kit":"","d":"In progress","h":"","p":[],"li":[],"strip":null,"arts":[],"rel":["act-research-assistant-olsen-lab-jun-2026"]},"pub-al":{"t":"Al³⁺ and Cl⁻ Ion Pairing in Water from Machine-Learned Interatomic Potentials (working title)","role":"","org":"Dinpajooh Group, Pacific Northwest National Laboratory","kit":"","d":"In progress","h":"","p":[],"li":[],"strip":null,"arts":[],"rel":["act-undergraduate-researcher-dinpajooh-group-nov-2026"]},"pub-employment":{"t":"Employment Status and General Anxiety Among Undergraduate Students: A Cross-Sectional Study","role":"","org":"UW School of Public Health. Survey of 81 undergraduates, GAD-7, Mantel-Haenszel prevalence ratios","kit":"","d":"In progress","h":"Asking Whether Paid Work Is Tied to Anxiety in College","p":[[{"x":"Many UW undergraduates work while they study, and I wanted to see whether the hours they put in are linked to how anxious they feel. I ran a cross-sectional survey of 81 students that asked about paid work hours and measured generalized anxiety with the GAD-7.","u":""}],[{"x":"Because money shapes both who has to work and how stressed they are, I stratified by socioeconomic status and compared crude prevalence ratios with Mantel-Haenszel adjusted ones. The paper is still in progress, and the full draft is below.","u":""}],[{"x":"The project taught me how much a study depends on its comparison groups, and how much student wellbeing depends on circumstances that never show up in a single survey question. That is part of why I want to keep teaching and mentoring.","u":""}]],"li":[],"strip":{"s":"employment","cap":"The draft paper, page by page. Click a page to enlarge."},"arts":[{"k":"In progress","u":"https://karth-vader.github.io/employment-anxiety-study.pdf","t":"Read the draft (PDF)","p":"karth-vader.github.io/employment-anxiety-study.pdf"}],"rel":[]},"talk-biobigsmiles":{"t":"BioBIGSMILES: Extending Notation for Biomolecule-Polymer Systems","role":"","org":"MIT Chemical Engineering","kit":"","d":"Talk, 2026","h":"","p":[],"li":[],"strip":null,"arts":[],"rel":["act-research-assistant-olsen-lab-jun-2026"]},"talk-microfluidics":{"t":"Microfluidic Single-Cell Isolation of Circulating Tumor Cells","role":"","org":"UW Materials Science and Engineering","kit":"","d":"Talk, 2026","h":"","p":[],"li":[],"strip":null,"arts":[],"rel":["act-research-assistant-yang-baker-lab-mar-2026"]},"talk-ceramides":{"t":"Ceramides and Gut Health","role":"","org":"Fred Hutchinson Cancer Center and Texas A&M","kit":"","d":"Talk, 2026","h":"","p":[],"li":[],"strip":null,"arts":[],"rel":["act-research-assistant-lampe-lab-aug-2025"]},"talk-cele":{"t":"Science-Backed Learning: Bringing Research Sites into Educator Programming at a Nonprofit","role":"","org":"CELEbration, UW CELE","kit":"","d":"Talk, 2026","h":"","p":[],"li":[],"strip":null,"arts":[],"rel":["act-program-logistics-and-communications-intern-jan-2026"]}};
+const IMG={"radio":{"alt":"Radio script, page ","ar":"1000 / 1294","src":["portfolio/radio-script/page-01.jpg","portfolio/radio-script/page-02.jpg","portfolio/radio-script/page-03.jpg","portfolio/radio-script/page-04.jpg"]},"ignited":{"alt":"Teacher site tour schedule ","ar":"1000 / 1294","src":["portfolio/ignited/page-01.jpg","portfolio/ignited/page-02.jpg","portfolio/ignited/page-03.jpg","portfolio/ignited/page-04.jpg"]},"employment":{"alt":"Study draft, page ","ar":"1000 / 1294","src":["portfolio/employment/page-1.jpg","portfolio/employment/page-2.jpg","portfolio/employment/page-3.jpg","portfolio/employment/page-4.jpg","portfolio/employment/page-5.jpg","portfolio/employment/page-6.jpg","portfolio/employment/page-7.jpg"]},"posters":{"alt":"Decatur Career Center poster ","ar":"1000 / 1294","src":["portfolio/posters/poster-01.jpg","portfolio/posters/poster-02.jpg","portfolio/posters/poster-03.jpg","portfolio/posters/poster-04.jpg","portfolio/posters/poster-05.jpg","portfolio/posters/poster-06.jpg","portfolio/posters/poster-07.jpg","portfolio/posters/poster-08.jpg","portfolio/posters/poster-09.jpg","portfolio/posters/poster-10.jpg","portfolio/posters/poster-11.jpg","portfolio/posters/poster-12.jpg","portfolio/posters/poster-13.jpg"]},"pamphlet":{"alt":"University District Resource Guide, page ","ar":"1 / 1","src":["portfolio/street-medicine/page-01.jpg","portfolio/street-medicine/page-02.jpg","portfolio/street-medicine/page-03.jpg","portfolio/street-medicine/page-04.jpg","portfolio/street-medicine/page-05.jpg","portfolio/street-medicine/page-06.jpg","portfolio/street-medicine/page-07.jpg","portfolio/street-medicine/page-08.jpg","portfolio/street-medicine/page-09.jpg","portfolio/street-medicine/page-10.jpg","portfolio/street-medicine/page-11.jpg","portfolio/street-medicine/page-12.jpg","portfolio/street-medicine/page-13.jpg","portfolio/street-medicine/page-14.jpg","portfolio/street-medicine/page-15.jpg","portfolio/street-medicine/page-16.jpg","portfolio/street-medicine/page-17.jpg","portfolio/street-medicine/page-18.jpg","portfolio/street-medicine/page-19.jpg","portfolio/street-medicine/page-20.jpg","portfolio/street-medicine/page-21.jpg","portfolio/street-medicine/page-22.jpg","portfolio/street-medicine/page-23.jpg","portfolio/street-medicine/page-24.jpg","portfolio/street-medicine/page-25.jpg","portfolio/street-medicine/page-26.jpg","portfolio/street-medicine/page-27.jpg","portfolio/street-medicine/page-28.jpg","portfolio/street-medicine/page-29.jpg"]}};
+/* The pop-up. state.pop is null (closed) or {g: the group it was opened from, w: one piece of work, full, img}. group(id) gives {n, b, ids}. */
+const only=(g,ids)=>({g,w:ids.length===1?ids[0]:null,full:false,img:null});
+function popVals(self,group,fieldName){
+  const s=self.state.pop;if(!s)return{on:false,facts:[],shots:[],arts:[],paras:[],li:[],rows:[],view:{}};
+  const foc=()=>{const e=document.querySelector('[data-pop]');if(e)e.focus({preventScroll:true});};const G=group(s.g),set=x=>self.setState({pop:{...self.state.pop,...x}}),top=()=>setTimeout(()=>{const e=document.querySelector('[data-popscroll]');if(e)e.scrollTop=0;foc();},0);
+  const go=id=>()=>{set({w:id,img:null});top();};
+  const row=id=>{const p=PAGES[id],m=p.strip&&IMG[p.strip.s];return{id,t:p.t,sub:p.role||p.org||p.kit,d:p.d,pic:m?m.src[0]:'',tap:go(id)};};
+  const close=()=>{self.setState({pop:null});const f=self.popFrom;setTimeout(()=>{if(f&&f.isConnected)f.focus({preventScroll:true});},0);};
+  const i=G.ids.indexOf(s.w),n=G.ids.length,step=d=>()=>go(G.ids[(i+d+n)%n])();
+  const p=s.w&&PAGES[s.w],m=p&&p.strip&&IMG[p.strip.s],N=m?m.src.length:0,turn=d=>()=>set({img:(s.img+d+N)%N});
+  const base={on:true,cls:'pop'+(s.full?' full':''),small:!s.full,big:s.full,grow:()=>set({full:true}),close,
+    key:e=>{if(e.key==='Escape'){e.stopPropagation();if(s.img!==null){set({img:null});setTimeout(foc,0);}else close();}else if(s.img!==null&&e.key==='ArrowRight')turn(1)();else if(s.img!==null&&e.key==='ArrowLeft')turn(-1)();
+      else if(e.key==='Tab'){const box=e.currentTarget.querySelector('.viewer')||e.currentTarget,f=[...box.querySelectorAll('button,a[href]')].filter(x=>x.offsetParent);if(!f.length)return;const a=document.activeElement;if(e.shiftKey&&(a===f[0]||a===e.currentTarget)){e.preventDefault();f[f.length-1].focus();}else if(!e.shiftKey&&a===f[f.length-1]){e.preventDefault();f[0].focus();}}},
+    view:{},viewing:false,facts:[],shots:[],arts:[],paras:[],li:[]};
+  if(!p)return{...base,many:false,up:false,isWork:false,isGroup:true,t:G.n,b:G.b,rows:G.ids.map(row)};
+  return{...base,isWork:true,isGroup:false,t:p.t,many:n>1&&i>=0,place:(i+1)+' of '+n+' in '+G.s,prev:step(-1),next:step(1),up:n>1,upLabel:'See all '+n+' in '+G.s,goUp:()=>{set({w:null,img:null});top();},
+    facts:[['Role',p.role],['Where',p.org],['Built with',p.kit],['When',p.d],['Field',fieldName(s.w)]].filter(x=>x[1]).map(([k,v])=>({k,v})),
+    hasStrip:!!m,cap:p.strip?p.strip.cap:'',shots:m?m.src.map((src,k)=>({src,ar:m.ar,alt:m.alt+(k+1),open:'Enlarge '+m.alt+(k+1),tap:()=>{set({img:k});setTimeout(()=>{const e=document.querySelector('[data-viewback]');if(e)e.focus();},0);}})):[],
+    hasArts:p.arts.length>0,arts:p.arts,hasH:!!p.h,h:p.h,paras:p.p.map(r=>({r:r.map(x=>({...x,plain:!x.u}))})),hasLi:p.li.length>0,li:p.li.map(x=>({x})),hasRel:p.rel.length>0,rows:p.rel.map(row),
+    viewing:s.img!==null&&!!m,nth:m?(s.img+1)+' of '+N:'',view:m&&s.img!==null?{src:m.src[s.img],alt:m.alt+(s.img+1)}:{},shut:()=>{set({img:null});setTimeout(foc,0);},pv:turn(-1),nx:turn(1)};
 }
-function more(a){
-  if(a.length<2) return "";
-  return "<details><summary>"+(a.length-1)+" more</summary><ul>"+a.slice(1).map(function(x){return "<li>"+hl(x)+"</li>";}).join("")+"</ul></details>";
+function popOpen(self,pop){self.popFrom=document.activeElement;self.setState({pop});setTimeout(()=>{const e=document.querySelector('[data-pop]');if(e)e.focus({preventScroll:true});},40);}
+
+const BY={},AT={};SLIDES.forEach((S,i)=>S.items.forEach(e=>{BY[e.id]={...e,f:S.f};AT[e.id]=i;}));
+const RADIO='act-werc-and-l-i-radio-script-internship-sep-2025';
+class Component extends DCLogic {
+  constructor(p){super(p);const st=this.props.start??'computation';
+    this.state={i:st==='leading'||st==='popup'?7:st==='clinical'?5:1,sel:st==='leading'||st==='popup'?RADIO:null,hov:null,q:'',rail:false,
+      pop:st==='popup'?{g:'leading',w:RADIO,full:false,img:null}:null};
+    this.yaw=0.6;this.pitch=-0.32;this.fade=1;this.last=0;this.wheelAt=0;}
+  componentDidMount(){
+    this.clouds=SLIDES.map(S=>{const b=atob(S.pts),a=new Int8Array(b.length);for(let k=0;k<b.length;k++)a[k]=b.charCodeAt(k);return a;});
+    this.sprites=PAL.map(c=>{const s=document.createElement('canvas');s.width=s.height=24;const g=s.getContext('2d'),r=g.createRadialGradient(9,9,1,12,12,12);
+      r.addColorStop(0,'#fff8ec');r.addColorStop(.25,c);r.addColorStop(1,c);g.fillStyle=r;g.beginPath();g.arc(12,12,11.5,0,7);g.fill();return s;});
+    this.still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    /* Lighter running: draw only when something moves, spin at 30 frames a second, stop spinning after 20 s idle or while the page is open,
+       pause when the viewer is off screen or the tab is hidden, and draw half the points on phones and slower computers. */
+    this.tick=this.tick.bind(this);this.active=performance.now();this.vis=true;this.lastDraw=0;this.slow=0;
+    this.lite=window.innerWidth<760||(navigator.hardwareConcurrency||8)<=4;
+    const cv=document.querySelector('canvas[data-den]');
+    if(cv&&'IntersectionObserver' in window){this.io=new IntersectionObserver(es=>{this.vis=es[0].isIntersecting;if(this.vis)this.wake();});this.io.observe(cv);}
+    this.onVis=()=>{if(!document.hidden){this.last=0;this.wake();}};document.addEventListener('visibilitychange',this.onVis);
+    this.onRes=()=>this.wake();window.addEventListener('resize',this.onRes);
+    this.wake();}
+  componentDidUpdate(){this.active=performance.now();this.wake();}
+  componentWillUnmount(){cancelAnimationFrame(this.raf);this.raf=0;this.off&&this.off();this.io&&this.io.disconnect();document.removeEventListener('visibilitychange',this.onVis);window.removeEventListener('resize',this.onRes);}
+  wake(){this.dirty=true;if(!this.raf)this.raf=requestAnimationFrame(this.tick);}
+  spinning(t){return!this.still&&!this.paused&&!this.dragging&&!this.state.pop&&t-this.active<20000;}
+  tick(t){this.raf=0;if(!this.vis||document.hidden)return;
+    const spin=this.spinning(t),busy=this.dragging||this.fade<1||this.dirty;
+    if(!spin&&!busy){this.last=0;return;}
+    if(!busy&&t-this.lastDraw<33){this.raf=requestAnimationFrame(this.tick);return;}
+    const t0=performance.now();this.draw(t,spin);const took=performance.now()-t0;
+    if(!this.lite&&took>14&&++this.slow>3)this.lite=true;
+    this.lastDraw=t;this.dirty=false;this.raf=requestAnimationFrame(this.tick);}
+  go(i,sel){const n=SLIDES.length;i=(i+n)%n;if(i!==this.state.i){this.fade=0;this.yaw+=0.9;}this.setState({i,sel:sel||null,rail:false});}
+  draw(t,spin){const cv=document.querySelector('canvas[data-den]');if(!cv)return;const dt=Math.min(50,t-(this.last||t));this.last=t;
+    if(spin)this.yaw+=dt*0.00018;
+    this.fade=Math.min(1,this.fade+dt/420);
+    const dpr=window.devicePixelRatio||1,W=cv.clientWidth,Hh=cv.clientHeight;if(!W)return;
+    if(cv.width!==Math.round(W*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(Hh*dpr);}
+    const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,Hh);
+    const A=this.clouds[this.state.i],cy=Math.cos(this.yaw),sy=Math.sin(this.yaw),cp=Math.cos(this.pitch),sp=Math.sin(this.pitch);
+    const f=this.fade,ease=1-Math.pow(1-f,3),sc=(W/2*0.9)/127*(0.86+0.14*ease),mx=W/2,my=Hh/2;
+    const proj=(x,y,z)=>{const X=x*cy+z*sy,Z1=-x*sy+z*cy,Y=y*cp-Z1*sp,Z=y*sp+Z1*cp,k=1/(1-Z/700);return[mx+X*sc*k,my-Y*sc*k,Z];};
+    const n=A.length/4,bins=[],big=this.lite?1.25:1;for(let b=0;b<14;b++)bins.push([]);
+    const P=new Float32Array(n*3);
+    const st=this.lite?2:1;for(let k=0;k<n;k+=st){const q=proj(A[4*k],A[4*k+1],A[4*k+2]);P[3*k]=q[0];P[3*k+1]=q[1];P[3*k+2]=q[2];bins[Math.max(0,Math.min(13,((q[2]+130)/260*14)|0))].push(k);}
+    for(let b=0;b<14;b++){const L=bins[b],depth=b/13,r=(1.15+1.35*depth)*(W/640)*big;g.globalAlpha=(0.28+0.72*depth)*ease;
+      for(const k of L)g.drawImage(this.sprites[A[4*k+3]],P[3*k]-r,P[3*k+1]-r,2*r,2*r);}
+    g.globalAlpha=1;
+    const S=SLIDES[this.state.i],u=127/7.5;
+    document.querySelectorAll('[data-e3]').forEach(el=>{const e=S.items[+el.getAttribute('data-e3')];if(!e)return;
+      const q=proj(e.p[0]*u,e.p[1]*u,e.p[2]*u),front=(q[2]+110)/220;
+      el.style.transform='translate('+(q[0]-22)+'px,'+(q[1]-22)+'px)';el.style.zIndex=String(3+Math.round(front*10));
+      el.style.opacity=String(Math.max(.62,Math.min(1,0.55+front))*ease);});}
+  grab(e){if(e.button||e.target.closest('[data-e3]'))return;const sx=e.clientX,sy=e.clientY,y0=this.yaw,p0=this.pitch,v=e.currentTarget;this.dragging=true;this.wake();v.classList.add('drag');
+    const move=ev=>{this.yaw=y0+(ev.clientX-sx)*0.009;this.pitch=Math.max(-1.3,Math.min(1.3,p0+(ev.clientY-sy)*0.009));this.dirty=true;};
+    const end=()=>{this.dragging=false;this.active=performance.now();this.wake();v.classList.remove('drag');this.off();};
+    this.off=()=>{window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',end);window.removeEventListener('pointercancel',end);};
+    window.addEventListener('pointermove',move);window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end);}
+  renderVals(){const s=this.state,S=SLIDES[s.i],N=SLIDES.length,nb=d=>SLIDES[(s.i+d+N)%N];
+    const q=s.q.trim().toLowerCase(),hit=e=>!q||(e.n+' '+PAGES[e.id].t).toLowerCase().includes(q);
+    const sel=s.sel&&BY[s.sel];let call={};
+    if(sel){const P=PAGES[sel.id];call={t:P.t,s:sel.s,col:COL[sel.f][0],sub:[P.role||P.org,P.d].filter(Boolean).join(' · '),close:()=>this.setState({sel:null}),open:()=>popOpen(this,{g:sel.f,w:sel.id,full:false,img:null})};}
+    const groups=ORDER.map(g=>{const k=SLIDES.findIndex(x=>x.f===g),G=SLIDES[k],items=G.items.filter(hit);return{n:FN[g],col:COL[g][0],ink:COL[g][2],how:G.hyb+'  '+items.length,on:s.i===k,bg:s.i===k?COL[g][1]:'transparent',
+      tap:()=>this.go(k),items:items.map(e=>({id:e.id,s:e.s,n:e.n,y:e.y,on:s.sel===e.id,bg:s.sel===e.id?COL[g][1]:s.hov===e.id?'#f0e9da':'transparent',
+        tap:()=>this.go(k,e.id),enter:()=>this.setState({hov:e.id}),leave:()=>this.setState(st=>st.hov===e.id?{hov:null}:null)}))};}).filter(g=>g.items.length);
+    const pc=s.pop&&s.pop.w&&BY[s.pop.w];
+    return{groups,none:!groups.length,find:e=>this.setState({q:e.target.value}),railCls:'crail'+(s.rail?' up':''),railUp:()=>this.setState({rail:!s.rail}),
+      place:(s.i===0?'Centre':'Nucleus '+s.i+' of '+(N-1)),
+      cur:{n:S.n,hyb:S.hyb,sub:S.f==='me'?'The centre':S.hyb+' hybridized · '+S.geo+' · '+S.count+' things inside',b:BL[S.f],aria:S.n+', '+S.hyb+' electron density'},
+      prevS:nb(-1),nextS:nb(1),prev:()=>this.go(s.i-1),next:()=>this.go(s.i+1),
+      keys:e=>{if(e.key==='ArrowRight'){e.preventDefault();this.go(s.i+1);}else if(e.key==='ArrowLeft'){e.preventDefault();this.go(s.i-1);}else if(e.key==='Escape')this.setState({sel:null});},
+      wheel:e=>{const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;const now=Date.now();if(Math.abs(d)<14||now-this.wheelAt<700)return;this.wheelAt=now;this.go(s.i+(d>0?1:-1));},
+      grab:e=>this.grab(e),
+      items:S.items.map((e,k)=>({...e,k,aria:e.n+', '+e.y,cls:'e3'+(s.sel===e.id?' pin':'')+(s.hov===e.id?' hov':''),
+        tap:()=>{s.sel===e.id?popOpen(this,{g:S.f,w:e.id,full:false,img:null}):this.setState({sel:e.id});},enter:()=>{this.paused=true;this.setState({hov:e.id});},leave:()=>{this.paused=false;this.setState(st=>st.hov===e.id?{hov:null}:null);}})),
+      chips:SLIDES.map((c,k)=>({n:c.n,hyb:c.hyb,thumb:c.thumb,cls:'chip'+(k===s.i?' on':''),cur:k===s.i?'true':'false',tap:()=>this.go(k)})),
+      hasCall:!!sel&&AT[s.sel]===s.i,call,
+      pop:popVals(this,id=>({n:FN[id],s:FN[id],b:BL[id],ids:SLIDES.find(x=>x.f===id).items.map(e=>e.id)}),id=>FN[BY[id].f]),pm:pc?{col:COL[pc.f][0],s:pc.s}:{}};}
 }
-function title(e){
-  return e.ref?'<a class="tl" href="#/publications/'+e.ref+'" title="Go to the publication">'+e.t+'</a>':e.t;
-}
-function mark(e){
-  if(e.pub==="pub") return ' <span class="mk" title="Resulted in a published or accepted paper">&#9679;</span>';
-  if(e.pub==="prep") return ' <span class="mk" title="Paper in preparation">&#9675;</span>';
-  return "";
-}
-function body(e){
-  return e.b.map(function(x){return "<p>"+hl(x)+"</p>";}).join("");
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const AR="<svg width=\"18\" height=\"18\" viewBox=\"0 0 18 18\" aria-hidden=\"true\"><path d=\"X\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",arr=d=>AR.replace('X',d);
+const X='<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>';
+const BIG=arr('M10.500 3H15v4.500M15 3l-5 5M7.500 15H3v-4.500M3 15l5-5'),OUTA=arr('M7 4h7v7M14 4L4.500 13.500');
+const hash=location.hash.slice(1),startI=Math.max(0,SLIDES.findIndex(s=>s.f===hash));
+
+class Solar extends Component {
+  constructor(p){super(p);this.state.mode='system';this.state.sel=null;this.orbit=0.35;this.slots=[];this.fade=1;}
+  componentDidMount(){super.componentDidMount();
+    this.resub();
+    this.glows=PAL.map(c=>{const s=document.createElement('canvas');s.width=s.height=64;const g=s.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);
+      r.addColorStop(0,c);r.addColorStop(.35,c+'99');r.addColorStop(1,c+'00');g.fillStyle=r;g.fillRect(0,0,64,64);return s;});}
+  go(i,sel){const n=SLIDES.length;i=(i+n)%n;const s=this.state;
+    if(s.mode==='system'){this.from=this.slots[i]||null;this.fade=0;}
+    else if(i!==s.i){this.from=null;this.fade=0;this.yaw+=0.9;}
+    this.setState({i,mode:'focus',sel:sel||null,rail:false});
+    if(!sel)setTimeout(()=>{const a=document.activeElement;if(!a||a===document.body||a.closest('[data-nb]')){const b=document.getElementById('backBtn');b&&b.focus({preventScroll:true});}},60);}
+  back(){if(this.state.mode!=='focus')return;const k=this.state.i;this.backFrom=k;this.fade=0;this.setState({mode:'system',sel:null});
+    setTimeout(()=>{const b=document.querySelector('[data-nb="'+k+'"]');b&&b.focus({preventScroll:true});},60);}
+  cloud(g,A,idx,x,y,r,alpha,full,R){if(alpha<=0.01)return;
+    const cy=Math.cos(this.yaw),sy=Math.sin(this.yaw),cp=Math.cos(this.pitch),sp=Math.sin(this.pitch),sc=r/127;
+    const proj=(a,b,c)=>{const X=a*cy+c*sy,Z1=-a*sy+c*cy,Y=b*cp-Z1*sp,Z=b*sp+Z1*cp,k=1/(1-Z/700);return[x+X*sc*k,y-Y*sc*k,Z];};
+    const list=full?null:idx,n=full?A.length/4:idx.length,bins=[];for(let b=0;b<10;b++)bins.push([]);
+    const P=new Float32Array((A.length/4)*3);const step=full?Math.max(this.lite?2:1,[1,2,3,4][this.q||0]):1;
+    for(let j=0;j<n;j+=step){const k=list?list[j]:j,q=proj(A[4*k],A[4*k+1],A[4*k+2]);P[3*k]=q[0];P[3*k+1]=q[1];bins[Math.max(0,Math.min(9,((q[2]+130)/26)|0))].push(k);}
+    /* a soft haze first, so the points read as one density rather than separate stars */
+    if(this.glows){g.globalCompositeOperation='lighter';const gr=full?r*0.11:r*0.2,gs=(full?3:2)*((this.q||0)>=3&&full?3:(this.q||0)>=2?2:1);
+      for(let b=0;b<10;b++){g.globalAlpha=(full?0.05:0.07*(this.gboost||1)*(this.gk||1))*(A===this.clouds[0]?0.3:1)*alpha*(0.5+b/18);const L=bins[b];for(let j=0;j<L.length;j+=gs){const k=L[j];g.drawImage(this.glows[A[4*k+3]],P[3*k]-gr,P[3*k+1]-gr,2*gr,2*gr);}}
+      g.globalCompositeOperation='source-over';}
+    const base=full?(R/700)*(this.lite?1.25:1):Math.max(.4,r/240);
+    for(let b=0;b<10;b++){const d=b/9,rr=(full?(1.15+1.35*d):(0.8+0.9*d))*base;g.globalAlpha=(full?(0.28+0.72*d):(0.35+0.55*d))*alpha;
+      for(const k of bins[b])g.drawImage(this.sprites[A[4*k+3]],P[3*k]-rr,P[3*k+1]-rr,2*rr,2*rr);}
+    g.globalAlpha=1;return proj;}
+  /* in the system view a drag spins the whole ring around ME, and a flick keeps it coasting; inside a nucleus it turns the cloud */
+  spinning(t){return super.spinning(t)||(!this.dragging&&Math.abs(this.ov||0)>2e-5);}
+  grab(e){if(this.state.mode!=='system')return super.grab(e);if(e.button)return;
+    const v=e.currentTarget,b=v.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2,k=(this.rxy||2.4);
+    const ang=ev=>Math.atan2((ev.clientY-cy)*k,ev.clientX-cx);
+    const sx=e.clientX,sy=e.clientY,a0=ang(e),o0=this.orbit,y0=this.yaw;let last=a0,lt=performance.now(),acc=0;
+    this.dragging=true;this.moved=false;this.ov=0;this.wake();
+    const move=ev=>{if(!this.moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)<6)return;if(!this.moved){this.moved=true;v.classList.add('drag');}
+      const a=ang(ev);let d=a-last;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;acc+=d;last=a;
+      const now=performance.now(),dt=Math.max(1,now-lt);this.ov=0.7*this.ov+0.3*(d/dt);lt=now;
+      this.orbit=o0+acc;this.yaw=y0+acc*0.6;this.dirty=true;};
+    const end=()=>{this.dragging=false;if(performance.now()-lt>90)this.ov=0;this.ov=Math.max(-0.012,Math.min(0.012,this.ov||0));
+      this.active=performance.now();this.wake();v.classList.remove('drag');this.off();
+      if(this.moved){const stop=ev=>{ev.stopPropagation();ev.preventDefault();};window.addEventListener('click',stop,true);setTimeout(()=>window.removeEventListener('click',stop,true),0);}};
+    this.off=()=>{window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',end);window.removeEventListener('pointercancel',end);};
+    window.addEventListener('pointermove',move);window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end);}
+  /* adaptive quality: if frames take too long, step down (fewer points, less haze, fewer pixels) and stay there */
+  draw(t,spin){const t0=performance.now();this.built=0;this.born=this.born||t0;this.drawIn(t,spin);const took=performance.now()-t0;
+    this.q=this.q||0;document.documentElement.dataset.q=this.q;if(this.built>2||t0-this.born<1500||this.fade<1)return;this.avg=this.avg==null?took:this.avg*0.85+took*0.15;this.nq=(this.nq||0)+1;
+    if(!/[?&]hq/.test(location.search)&&this.nq>8&&this.avg>(this.state.mode==='focus'?16:11)&&this.q<3){this.q++;this.nq=0;this.avg=null;this.cache=null;this.subs=null;this.resub();}}
+  resub(){const per=[1700,1000,650,420][this.q||0]*(this.lite?0.6:1);this.gboost=Math.min(3,1700/per);
+    this.subs=this.clouds.map(A=>{const n=A.length/4,st=Math.max(1,Math.round(n/per)),o=[];for(let k=0;k<n;k+=st)o.push(k);return o;});}
+  /* the small orbiting clouds are drawn once into their own little canvas and reused; a couple are refreshed each frame as they turn */
+  blit(g,k,p,alpha,R,dpr){if(alpha<=0.01)return;const C=this.cache||(this.cache=[]),rm=Math.max(4,p.rmax),h=Math.ceil(rm*1.6),px=Math.ceil(h*2*dpr);
+    let c=C[k];if(!c||c.px!==px){const cv=document.createElement('canvas');cv.width=cv.height=px;c=C[k]={cv,px,h,yaw:1e9,pitch:0,want:true};}
+    if(c.want){const x=c.cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,2*h,2*h);this.gk=0.58;this.cloud(x,this.clouds[k],this.subs[k],h,h,rm,1,false,R);this.gk=1;c.yaw=this.yaw;c.pitch=this.pitch;c.want=false;this.built=(this.built||0)+1;}
+    const sc=p.r/rm,hw=h*sc;g.globalAlpha=Math.min(1,alpha);g.drawImage(c.cv,p.x-hw,p.y-hw,2*hw,2*hw);g.globalAlpha=1;}
+  drawIn(t,spin){const cv=document.querySelector('canvas[data-den]');if(!cv||!this.subs)return;const dt=Math.min(50,t-(this.last||t));this.last=t;
+    if(this.ov&&!this.dragging){this.orbit+=this.ov*dt;this.yaw+=this.ov*dt*0.6;this.ov*=Math.pow(0.94,dt/16);if(Math.abs(this.ov)<2e-5)this.ov=0;}
+    else if(spin){this.yaw+=dt*0.00018;if(this.state.mode==='system')this.orbit+=dt*0.00005;}
+    this.fade=Math.min(1,this.fade+dt/650);const e=1-Math.pow(1-this.fade,3);
+    const dpr=Math.min(window.devicePixelRatio||1,[2,1.5,1.25,1][this.q||0]),W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;
+    if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);}
+    const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+    const R=Math.min(W,H),cx=W/2,cy=H/2,tall=H>W*1.1,rx=tall?W*0.31:Math.min(W*0.40,R*0.80),ry=tall?Math.min(H*0.36,rx*1.25):Math.min(rx*0.42,H*0.36),s=this.state,N=SLIDES.length;
+    const slots=SLIDES.map((S,k)=>{if(!k)return{x:cx,y:cy,r:R*0.14,rmax:R*0.14,d:0};const th=this.orbit+(k-1)*2*Math.PI/(N-1),d=Math.sin(th);
+      const rb=Math.min(R*0.095,rx*0.24);return{x:cx+rx*Math.cos(th),y:cy+ry*d,r:rb*(0.72+0.4*(d+1)/2),rmax:rb*1.12,d};});
+    this.slots=slots;this.rxy=rx/Math.max(1,ry);
+    const sysA=s.mode==='system'?e:1-e;
+    /* the orbit itself, faint */
+    if(sysA>0.02){g.save();g.globalAlpha=0.55*sysA;g.strokeStyle='#3a3346';g.setLineDash([3,6]);g.lineWidth=1;g.beginPath();g.ellipse(cx,cy,rx,ry,0,0,2*Math.PI);g.stroke();g.restore();}
+    const big={x:cx,y:cy+R*0.02,r:R*0.37},lerp=(a,b,u)=>({x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u,r:a.r+(b.r-a.r)*u});
+    let hero=-1,hp=null;
+    if(s.mode==='focus'){hero=s.i;const f=this.from;hp=f?lerp(f,big,e):{x:cx,y:cy,r:big.r*(0.86+0.14*e)};}
+    else if(this.backFrom!=null&&e<1){hero=this.backFrom;hp=lerp(big,slots[hero],e);}
+    else this.backFrom=null;
+    const order=slots.map((p,k)=>k).filter(k=>k!==hero).sort((a,b)=>slots[a].d-slots[b].d);
+    const focusDim=s.mode==='focus'?Math.max(0,sysA):sysA;
+    if(this.cache&&focusDim>0.01){const C=this.cache,st=order.filter(k=>C[k]).sort((a,b)=>Math.abs(C[b].yaw-this.yaw)+Math.abs(C[b].pitch-this.pitch)-Math.abs(C[a].yaw-this.yaw)-Math.abs(C[a].pitch-this.pitch));
+      const budget=(this.q||0)>=2?1:2;for(let j=0;j<Math.min(budget,st.length);j++)if(Math.abs(C[st[j]].yaw-this.yaw)+Math.abs(C[st[j]].pitch-this.pitch)>0.01)C[st[j]].want=true;}
+    for(const k of order){const p=slots[k],hov=s.hov&&this.nucOf&&this.nucOf===k;this.blit(g,k,p,focusDim*(0.55+0.45*(p.d+1)/2+(hov?.2:0)),R,dpr);}
+    let proj=null;
+    if(hero>=0){const full=hp.r>R*0.2,heroA=s.mode==='focus'&&!this.from?e:1;proj=this.cloud(g,this.clouds[hero],this.subs[hero],hp.x,hp.y,hp.r,heroA,full,R);}
+    /* nucleus buttons follow their clouds */
+    document.querySelectorAll('[data-nb]').forEach(el=>{const k=+el.getAttribute('data-nb'),p=slots[k];
+      el.style.transform='translate('+(p.x-p.r)+'px,'+(p.y-p.r)+'px)';el.style.width=el.style.height=(2*p.r)+'px';
+      el.style.zIndex=String(4+Math.round((p.d+1)*5));el.style.opacity=String(sysA);el.style.pointerEvents=sysA>0.5?'auto':'none';});
+    /* items sit in the focused cloud */
+    const S=SLIDES[s.i],u=127/7.5;
+    document.querySelectorAll('[data-e3]').forEach(el=>{const it=S&&S.items[+el.getAttribute('data-e3')];if(!it||!proj||s.mode!=='focus'){el.style.opacity='0';return;}
+      const q=proj(it.p[0]*u,it.p[1]*u,it.p[2]*u),front=(q[2]+110)/220;
+      el.style.transform='translate('+(q[0]-22)+'px,'+(q[1]-22)+'px)';el.style.zIndex=String(3+Math.round(front*10));
+      el.style.opacity=String(Math.max(.62,Math.min(1,0.55+front))*e);});}
+  renderVals(){const v=super.renderVals(),s=this.state,sys=s.mode==='system';
+    v.mode=s.mode;v.back=()=>this.back();
+    v.nucs=SLIDES.map((S,k)=>({k,n:S.n,hyb:S.hyb,tap:()=>this.go(k),enter:()=>{this.paused=true;this.nucOf=k;this.dirty=true;this.wake();},leave:()=>{this.paused=false;this.nucOf=null;this.wake();}}));
+    v.isMe=!sys&&s.i===0;
+    if(v.isMe){v.place='The centre';v.cur={n:'Karthikeya Kusuma',hyb:'(he/him)',sub:'B.S. in Public-Global Health and B.S. in Biochemistry, University of Washington, Class of 2028. Minors in Statistics and Applied Mathematics.',b:'Learn it deeply, explain it simply, ask who is missing.',aria:'The centre: me'};}
+    if(sys){v.place='My work';v.cur={n:'Everything I have done',hyb:'',sub:'Eight fields orbit me, each one a nucleus hybridized a step further: sp, sp², sp³, sp³d, sp³d², then again.',b:'Click a nucleus to step inside it and see what I did there.',aria:'Eight hybridized nuclei orbiting ME'};
+      v.items=[];v.hasCall=false;v.groups.forEach(g=>g.on=false);}
+    v.keys=e=>{if(sys&&(e.key==='ArrowRight'||e.key==='ArrowLeft')&&!(e.target&&e.target.matches&&e.target.matches('input'))){e.preventDefault();this.ov=(e.key==='ArrowRight'?1:-1)*0.006;this.active=performance.now();this.wake();return;}if(e.key==='Escape'){if(s.sel)this.setState({sel:null});else this.back();}else if(!sys&&e.key==='ArrowRight'){e.preventDefault();this.go(s.i+1);}else if(!sys&&e.key==='ArrowLeft'){e.preventDefault();this.go(s.i-1);}};
+    v.wheel=()=>{};
+    /* one click opens an activity's full page, from the cloud or from the list */
+    const S=SLIDES[s.i],openIt=(k,id)=>popOpen(this,{g:SLIDES[k].f,w:id,full:false,img:null});
+    v.items=v.items.map(it=>({...it,tap:()=>{this.setState({sel:it.id});openIt(s.i,it.id);}}));
+    v.groups.forEach(g=>g.items.forEach(it=>{const k=AT[it.id];it.tap=()=>{this.go(k,it.id);openIt(k,it.id);};}));
+    v.hasCall=false;
+    return v;}
 }
 
-["computation","research","clinical","outreach","leadership"].forEach(function(c){
-  var out="";
-  E.filter(function(e){return e.c===c;}).sort(function(a,b){return c==="clinical"?(b.hrs||0)-(a.hrs||0):0;}).forEach(function(e){
-    out+='<div class="item"><div class="when">'+e.d+'</div><div class="what"><div class="t">'+title(e)+mark(e)+'</div><div class="o">'+e.o+'</div>'+body(e)+pl(e)+'</div></div>';
-  });
-  document.getElementById("s-"+c).innerHTML=out;
-});
-(function(){var out="";P.forEach(function(p){out+='<div class="item"><div class="when">2026</div><div class="what"><div class="t">'+(p.g?'<a href="'+p.g+'">'+p.t+'</a>':p.t)+'</div><div class="o">'+p.k+'</div><p>'+hl(p.b[0])+'</p>'+pl(p)+'</div></div>';});document.getElementById("s-projects").innerHTML=out;})();
-
-var pages=["home","computation","research","clinical","publications","teaching","leading","projects"];
-function route(){
-  var parts=location.hash.replace(/^#\/?/,"").split("/");
-  var p=parts[0]||"home";
-  if(pages.indexOf(p)<0)p="home";
-  pages.forEach(function(n){document.getElementById("p-"+n).classList.toggle("on",n===p);});
-  document.querySelectorAll("nav a[data-p]").forEach(function(a){var on=a.getAttribute("data-p")===p;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
-  document.title=(p==="home"?"":document.getElementById("p-"+p).getAttribute("data-title")+" | ")+"Karthikeya Kusuma";
-  document.querySelectorAll(".hit").forEach(function(x){x.classList.remove("hit");});
-  var el=parts[1]&&document.getElementById(parts[1]);
-  if(el){el.classList.add("hit");el.scrollIntoView();}else{window.scrollTo(0,0);}
+const C=new Solar({start:'computation'});C.state.i=0;
+let A=[],V={},$=id=>document.getElementById(id);
+const on=f=>{A.push(f);return A.length-1;};
+/* --- the pop-up page, the same layout as the designs --- */
+function popHTML(p,pm){if(!p.on)return'';
+  const facts=p.facts.map(f=>'<dt>'+esc(f.k)+'</dt><dd>'+esc(f.v)+'</dd>').join('');
+  const rows=p.rows.map(w=>'<button type="button" class="card" data-k="row:'+esc(w.id)+'" data-a="'+on(w.tap)+'">'+(w.pic?'<span class="mini"><img src="'+esc(w.pic)+'" alt="" loading="lazy"></span>':'')+'<span style="flex: 1; min-width: 0"><span style="display: block; font-family: Georgia, serif; font-size: 19px; line-height: 1.3">'+esc(w.t)+'</span><span style="display: block; margin-top: 5px; font-size: 14px; line-height: 1.45; color: #5f5a51">'+esc(w.sub)+'</span><span style="display: block; font-size: 14px; color: #5f5a51">'+esc(w.d)+'</span></span>'+arr('M6.500 3.500L12 9l-5.500 5.500')+'</button>').join('');
+  let body='';
+  if(p.isWork){
+    body+='<dl class="facts">'+facts+'</dl>';
+    if(p.hasStrip)body+='<div style="margin-top: 28px"><div class="strip2 strip" style="padding:4px 32px 14px;margin:0 -32px;justify-content:flex-start;gap:14px">'+p.shots.map(s=>'<button type="button" class="shot" aria-label="'+esc(s.open)+'" data-a="'+on(s.tap)+'" style="aspect-ratio: '+esc(s.ar)+'"><img src="'+esc(s.src)+'" alt="'+esc(s.alt)+'" loading="lazy"></button>').join('')+'</div><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.45; color: #5f5a51">'+esc(p.cap)+'</p></div>';
+    if(p.hasArts)body+='<div style="display: flex; flex-direction: column; gap: 10px; margin-top: 20px">'+p.arts.map(a=>'<a class="card" href="'+esc(a.u)+'" target="_blank" rel="noopener"><span style="flex: 1; min-width: 0"><span style="display: block; font-family: Georgia, serif; font-size: 18px; line-height: 1.3">'+esc(a.t)+'</span><span style="display: block; margin-top: 4px; font-size: 14px; line-height: 1.45; color: #5f5a51; overflow-wrap: anywhere">'+esc(a.p)+'</span></span>'+OUTA+'</a>').join('')+'</div>';
+    if(p.hasH)body+='<h3 style="margin: 34px 0 0; font-family: Georgia, serif; font-weight: 400; font-size: 23px; line-height: 1.28; text-wrap: balance">'+esc(p.h)+'</h3>';
+    body+='<div style="margin-top: 12px; font-size: 17px; line-height: 1.65">'+p.paras.map(q=>'<p style="margin: 0 0 16px">'+q.r.map(r=>r.u?'<a href="'+esc(r.u)+'" target="_blank" rel="noopener">'+esc(r.x)+'</a>':esc(r.x)).join('')+'</p>').join('')+'</div>';
+    if(p.hasLi)body+='<ul style="margin: 0; padding-left: 20px; font-size: 17px; line-height: 1.6">'+p.li.map(b=>'<li style="margin-bottom: 10px">'+esc(b.x)+'</li>').join('')+'</ul>';
+    if(p.hasRel)body+='<h3 style="margin: 30px 0 12px; font-family: Georgia, serif; font-weight: 400; font-size: 20px">From the same project</h3>';
+  }
+  if(p.isGroup)body+='<p style="margin: 18px 0 24px; font-size: 17px; line-height: 1.6">'+esc(p.b)+'</p>';
+  body+='<div style="display: flex; flex-direction: column; gap: 10px">'+rows+'</div>';
+  const back=arr('M11.500 3.500L6 9l5.500 5.500'),fwd=arr('M6.500 3.500L12 9l-5.500 5.500');
+  const top='<div class="ptop">'+(p.small?'<button type="button" class="tb only-l" data-k="pop:grow" data-a="'+on(p.grow)+'">'+BIG+'Open as full page</button><button type="button" class="tb only-s" data-a="'+on(p.close)+'">'+back+'Back to the nucleus</button>':'<button type="button" class="tb" data-k="pop:back" data-a="'+on(p.close)+'">'+back+'Back to the nucleus</button>')
+    +'<span style="flex: 1"></span>'+(p.many?'<span class="only-l" style="font-size: 14px; color: #5f5a51; padding-right: 4px">'+esc(p.place)+'</span><button type="button" class="tb" data-k="pop:prev" aria-label="Previous" data-a="'+on(p.prev)+'">'+back+'</button><button type="button" class="tb" data-k="pop:next" aria-label="Next" data-a="'+on(p.next)+'">'+fwd+'</button>':'')
+    +'<button type="button" class="tb" data-k="pop:close" data-popclose="1" aria-label="Close" data-a="'+on(p.close)+'">'+X+'</button></div>';
+  const viewer=p.viewing?'<div class="viewer"><div class="ptop"><button type="button" class="tb" data-viewback="1" data-k="pop:vback" data-a="'+on(p.shut)+'">'+back+'Back to the write-up</button><span style="flex: 1"></span><span style="font-size: 14px; padding-right: 4px">'+esc(p.nth)+'</span><button type="button" class="tb" aria-label="Previous page" data-k="pop:pv" data-a="'+on(p.pv)+'">'+back+'</button><button type="button" class="tb" aria-label="Next page" data-k="pop:nx" data-a="'+on(p.nx)+'">'+fwd+'</button></div><div style="flex: 1; min-height: 0; display: flex; justify-content: center; padding: 0 16px 20px"><img src="'+esc(p.view.src)+'" alt="'+esc(p.view.alt)+'" style="max-width: 100%; max-height: 100%; object-fit: contain"></div></div>':'';
+  return '<button type="button" class="veil" tabindex="-1" aria-label="Close and go back to the nucleus" data-a="'+on(p.close)+'"></button><div class="'+esc(p.cls)+'" role="dialog" aria-modal="true" aria-label="'+esc(p.t)+'" tabindex="-1" data-pop="1">'+top+'<div class="pscroll" data-popscroll="1"><div class="pin">'
+    +(p.up?'<button type="button" data-a="'+on(p.goUp)+'" style="display: inline-flex; align-items: center; min-height: 44px; margin: 0 0 6px; padding: 0; border: 0; background: none; font-size: 15px; color: #4d483f; text-decoration: underline; text-underline-offset: 3px">'+esc(p.upLabel)+'</button>':'')
+    +'<div style="display: flex; align-items: flex-start; gap: 18px"><span style="flex: none; width: 64px; height: 64px; display: grid; place-items: center; border-radius: 50%; background: '+esc(pm.col)+'; color: #fff; font-weight: 700; font-size: 25px">'+esc(pm.s)+'</span><h2 style="margin: 0; font-family: Georgia, serif; font-weight: 400; font-size: clamp(26px, 4vw, 36px); line-height: 1.14; text-wrap: balance">'+esc(p.t)+'</h2></div>'
+    +body+'</div></div>'+viewer+'</div>';
 }
-window.addEventListener("hashchange",route);
-route();
+/* --- draw the page from the component's values --- */
+render=function(){
+  const k=document.activeElement&&document.activeElement.getAttribute('data-k');
+  A=[];V=C.renderVals();if(!V.nucs)return;const v=V;
+  $('rail').className=v.railCls;$('railBtn').textContent=v.railCls.includes('up')?'Back to the nucleus':'See the list';
+  $('list').innerHTML=(v.none?'<p style="margin: 8px; font-size: 14px; color: #5f5a51">Nothing matches that.</p>':'')+v.groups.map(g=>'<div style="margin-bottom: 8px"><button type="button" class="row" data-k="g:'+esc(g.n)+'" aria-pressed="'+g.on+'" data-a="'+on(g.tap)+'" style="min-height: 34px; background: '+g.bg+'"><span style="flex: none; width: 12px; height: 12px; border-radius: 50%; background: '+g.col+'"></span><span style="font-size: 15px; font-weight: 600; color: '+g.ink+'">'+esc(g.n)+'</span><span class="how">'+esc(g.how)+'</span></button>'
+    +g.items.map(it=>'<button type="button" class="row" data-k="it:'+esc(it.id)+'" aria-pressed="'+it.on+'" data-a="'+on(it.tap)+'" data-en="'+on(it.enter)+'" data-lv="'+on(it.leave)+'" style="min-height: 28px; background: '+it.bg+'"><span style="flex: none; width: 24px; font-size: 12px; font-weight: 700; color: '+g.ink+'">'+esc(it.s)+'</span><span style="font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">'+esc(it.n)+'</span><span class="how">'+esc(it.y)+'</span></button>').join('')+'</div>').join('');
+  $('top').innerHTML='<div style="font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #b9b2c6">'+esc(v.place)+'</div><h2 aria-live="polite" style="margin: 4px 0 0; font-family: Georgia, serif; font-weight: 400; font-size: 36px; line-height: 1.1">'+esc(v.cur.n)+' <span style="font-size: 22px; color: #efb062">'+esc(v.cur.hyb)+'</span></h2><p style="margin: 6px 0 0; font-size: 15px; color: #b9b2c6">'+esc(v.cur.sub)+'</p><p style="margin: 8px 0 0; max-width: 64ch; font-size: 15px; line-height: 1.5; color: #d9d3e3">'+esc(v.cur.b)+'</p>';
+  if(v.isMe)$('top').insertAdjacentHTML('beforeend','<p style="margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px"><a href="Karthikeya_Kusuma_CV.pdf" target="_blank" rel="noopener" style="color: #efb062">My CV (PDF)</a><a href="index.html" style="color: #efb062">About me</a><a href="mailto:karth@uw.edu" style="color: #efb062">karth@uw.edu</a></p>');
+  const want=v.mode==='focus'?'#'+SLIDES[C.state.i].f:'';if(location.hash!==want){try{history.replaceState(null,'',want||location.pathname+location.search);}catch(e){}}
+  $('cv').setAttribute('aria-label',v.cur.aria);
+  const sys=v.mode==='system';$('stage').parentElement.classList.toggle('sys',sys);$('stage').parentElement.classList.toggle('focus',!sys);
+  $('hint').textContent=sys?'Click a nucleus to step inside. Drag to spin the ring around me.':'Drag to turn it. Click the dark space around it to go back to the system.';
+  const nb=$('nbs');if(nb.childElementCount===v.nucs.length){v.nucs.forEach(n=>{const el=nb.querySelector('[data-nb="'+n.k+'"]');el.dataset.a=on(n.tap);el.dataset.en=on(n.enter);el.dataset.lv=on(n.leave);});}
+  else{$('nbs').innerHTML=v.nucs.map(n=>'<button type="button" class="nb'+(n.k?'':' core')+'" data-nb="'+n.k+'" data-k="nb:'+n.k+'" aria-label="Open '+esc(n.n)+(n.k?', '+esc(n.hyb):'')+'" data-a="'+on(n.tap)+'" data-en="'+on(n.enter)+'" data-lv="'+on(n.leave)+'" style="opacity: 0"><span>'+(n.k?esc(n.n)+' <b>'+esc(n.hyb)+'</b>':'ME')+'</span></button>').join('');}
+  /* update the activity buttons in place when only hover or selection changed, so a click is never lost */
+  const sig=v.mode+'|'+v.items.map(e=>e.id).join(','),box=$('items');
+  if(box.dataset.sig===sig){v.items.forEach(e=>{const el=box.querySelector('[data-e3="'+e.k+'"]');if(!el)return;el.className=e.cls;el.dataset.a=on(e.tap);el.dataset.en=on(e.enter);el.dataset.lv=on(e.leave);});}
+  else{box.dataset.sig=sig;$('items').innerHTML=v.items.map(e=>'<button type="button" class="'+e.cls+'" data-k="e3:'+esc(e.id)+'" data-e3="'+e.k+'" aria-label="'+esc(e.aria)+'" data-a="'+on(e.tap)+'" data-en="'+on(e.enter)+'" data-lv="'+on(e.leave)+'" style="opacity: 0"><span class="ball">'+esc(e.s)+'</span><span class="lab3">'+esc(e.n)+'</span></button>').join('');}
+  const c=v.call;$('card').innerHTML=v.hasCall?'<div class="card3" role="group" aria-label="'+esc(c.t)+'"><div style="display: flex; align-items: flex-start; gap: 12px"><span style="flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: '+c.col+'; color: #fff; font-weight: 700; font-size: 15px">'+esc(c.s)+'</span><div style="flex: 1; min-width: 0"><div style="font-family: Georgia, serif; font-size: 17px; line-height: 1.3">'+esc(c.t)+'</div><div style="margin-top: 4px; font-size: 13.5px; line-height: 1.4; color: #5f5a51">'+esc(c.sub)+'</div></div><button type="button" aria-label="Close" data-k="card:close" data-a="'+on(c.close)+'" style="flex: none; width: 36px; height: 36px; margin: -6px -6px 0 0; border: 0; border-radius: 8px; background: none; display: grid; place-items: center; color: #4d483f">'+X+'</button></div><button type="button" data-open="1" data-k="card:open" data-a="'+on(c.open)+'" style="display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; padding: 0; border: 0; background: none; color: #1f1d1a; font-size: 15px; text-decoration: underline; text-underline-offset: 3px">Read the full page</button></div>':'';
+  const pw=$('popwrap'),wasOpen=!!pw.firstChild,sc=pw.querySelector('[data-popscroll]'),st=sc?sc.scrollTop:0;
+  pw.innerHTML=popHTML(v.pop,v.pm||{});
+  const sc2=pw.querySelector('[data-popscroll]');if(sc2&&wasOpen)sc2.scrollTop=st;
+
+  if(k){const el=document.querySelector('[data-k="'+CSS.escape(k)+'"]');if(el&&document.activeElement===document.body)el.focus({preventScroll:true});}
+  if(C.raf!==undefined)C.componentDidUpdate();
+};
+/* --- events --- */
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(el&&A[+el.dataset.a])A[+el.dataset.a](e);});
+document.addEventListener('mouseover',e=>{const el=e.target.closest('[data-en]');if(el&&!el.contains(e.relatedTarget))A[+el.dataset.en]&&A[+el.dataset.en](e);});
+document.addEventListener('mouseout',e=>{const el=e.target.closest('[data-lv]');if(el&&!el.contains(e.relatedTarget))A[+el.dataset.lv]&&A[+el.dataset.lv](e);});
+document.addEventListener('focusin',e=>{const el=e.target.closest('#list [data-en]');if(el)A[+el.dataset.en]&&A[+el.dataset.en](e);});
+document.addEventListener('keydown',e=>{const d=e.target.closest&&e.target.closest('[data-pop]');if(d&&V.pop&&V.pop.key)V.pop.key({key:e.key,shiftKey:e.shiftKey,preventDefault:()=>e.preventDefault(),stopPropagation:()=>e.stopPropagation(),currentTarget:d});});
+$('stage').addEventListener('keydown',e=>{if(e.target.closest('#card'))return;V.keys(e);});
+$('orb').addEventListener('pointerdown',e=>C.grab(Object.assign(e,{})));
+/* inside a nucleus, a click on the dark space around the cloud goes back to the system */
+{let d0=null;$('main').addEventListener('pointerdown',e=>{d0=[e.clientX,e.clientY];},true);
+ $('main').addEventListener('click',e=>{if(C.state.mode!=='focus'||C.state.pop||!d0)return;if(Math.hypot(e.clientX-d0[0],e.clientY-d0[1])>6)return;
+  if(e.target.closest('button,a,input,label,[data-e3],#top,#card,.ltop'))return;
+  /* on the canvas, look at what is actually drawn under the click: dark means empty space, glow means the cloud */
+  const cv=$('cv'),o=cv.getBoundingClientRect();if(o.width&&e.clientX>o.left&&e.clientX<o.right&&e.clientY>o.top&&e.clientY<o.bottom){
+    try{const k=cv.width/o.width,h=Math.max(2,Math.round(14*k)),x=Math.round((e.clientX-o.left)*k)-h,y=Math.round((e.clientY-o.top)*k)-h;
+      const d=cv.getContext('2d').getImageData(Math.max(0,x),Math.max(0,y),2*h,2*h).data;let sum=0,n=0;
+      for(let i=0;i<d.length;i+=4){sum+=(d[i]*0.3+d[i+1]*0.59+d[i+2]*0.11)*d[i+3]/255;n++;}
+      if(n&&sum/n>5)return;}catch(err){}}
+  C.back();});}
+$('find').addEventListener('input',e=>C.setState({q:e.target.value}));
+const sync=()=>document.body.classList.toggle('listup',$('rail').classList.contains('up'));$('railBtn').addEventListener('click',()=>{V.railUp();setTimeout(sync)});$('railX').addEventListener('click',()=>{V.railUp();setTimeout(sync)});new MutationObserver(sync).observe($('rail'),{attributes:true,attributeFilter:['class']});
+$('backBtn').addEventListener('click',()=>V.back());
+$('prevA').addEventListener('click',()=>V.prev());$('nextA').addEventListener('click',()=>V.next());
+render();
+const ALIAS={'g-projects':'projects','g-research':'research','g-clinical':'clinical','g-teaching':'teaching','g-leading':'leading','g-pubs':'pubs','g-school':'school','g-computation':'computation'};
+function route(h,delay){h=ALIAS[h]||h;if(!h)return false;let k=SLIDES.findIndex(s=>s.f===h);
+  if(k>=0){setTimeout(()=>C.go(k),delay);return true;}
+  k=SLIDES.findIndex(s=>s.items.some(it=>it.id===h));
+  if(k>=0){setTimeout(()=>{C.go(k);setTimeout(()=>popOpen(C,{g:SLIDES[k].f,w:h,full:false,img:null}),450);},delay);return true;}
+  return false;}
+if(hash)route(hash,900);
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1),k=SLIDES.findIndex(s=>s.f===h);if(k>=0){if(!(C.state.mode==='focus'&&C.state.i===k))C.go(k);}else if(!h)C.back();else route(h,0);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('[data-pop]')&&!e.target.closest('#stage')&&C.state.mode==='focus')C.back();});
+/* the density points load beside the page */
+fetch('data/pts.json').then(r=>r.json()).then(P=>{SLIDES.forEach(s=>s.pts=P[s.f]);$('loading').remove();C.raf=0;C.componentDidMount();})
+  .catch(()=>{$('loading').textContent='The electron density could not load.';});
+}
 </script>
 </body>
 </html>
