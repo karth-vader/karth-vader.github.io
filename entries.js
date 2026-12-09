@@ -2,8 +2,7 @@ var E = [
  /* computation */
  {c:"computation",s:"Nov 2026",d:"Nov 2026 – Present",t:"Undergraduate Researcher, Dinpajooh Group",ref:"pub-al",pub:"prep",o:"Pacific Northwest National Laboratory (PNNL), Physical Chemistry Group. Seattle, WA",b:[
   "Developing a multi-agent AI workflow with the group that automates the full potential of mean force (PMF) pipeline for ion pairing in water, from setting up umbrella sampling runs on the supercomputer to WHAM analysis",
-  "Calculating the PMF for Al<sup>3+</sup> and Cl<sup>−</sup> ion pairing in water using umbrella sampling and WHAM with machine-learned interatomic potentials (MACE-Polar), benchmarked against a custom-trained model",
-  "Generating and validating umbrella sampling PMFs for Ca<sup>2+</sup> and Mg<sup>2+</sup> ion pairs on a supercomputer, checking window overlap and WHAM convergence and cross-checking against independent calculations",
+  "Generating and validating umbrella sampling PMFs for Ca<sup>2+</sup>, Mg<sup>2+</sup>, and Ba<sup>2+</sup> paired with nitrate (NO<sub>3</sub><sup>−</sup>) on a supercomputer, checking window overlap and WHAM convergence and cross-checking against independent calculations",
   "Working on a manuscript on aqueous aluminum chemistry, including planned PMFs across pH conditions"]},
  {c:"computation",s:"Jun 2026",d:"June 2026 – Present",t:"Research Assistant, Olsen Lab",ref:"pub-biobigsmiles",pub:"prep",all:1,o:"MIT Department of Chemical Engineering. Cambridge, MA",b:[
   "Project 1: Developing a line notation, extending BigSMILES from the Olsen Lab, to translate stochastic protein bioconjugate structures into a machine-readable representation",
