@@ -152,7 +152,7 @@ var ALCHEMY = {
  finale: {after:["clinical","computation","research","pubs","teaching","leading","projects","school"], result:"whole"},
 
  items: {
-  "edu-uw": {t:"University of Washington, Seattle", o:"B.S. in Public-Global Health and B.S. Honors Biochemistry; Minors in Statistics and Applied Mathematics", d:"2025 – 2028",
+  "edu-uw": {t:"University of Washington, Seattle", o:"B.S. in Public-Global Health and B.S. Biochemistry; Minors in Statistics and Applied Mathematics", d:"2025 – 2028",
    b:["Coursework: Biochemistry, Physical Chemistry, Advanced Bio-Organic Chemistry, Organic Chemistry, General Chemistry, General Biology, Calculus-Based Physics, Biostatistics, Graduate Global Health, Graduate Chemistry and Materials Science"]},
 
   "pub-hpv": {t:"HPV Awareness, Vaccination, and Screening Disparities Among Bisexual-Identifying Populations: A Systematic Review", o:"PLOS ONE, 2026. Lawley Lab, UW School of Public Health", d:"Published",
