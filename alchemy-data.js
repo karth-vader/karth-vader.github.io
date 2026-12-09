@@ -93,7 +93,7 @@ var ALCHEMY = {
               show:["act-research-assistant-lawley-lab-sep-2025","pub-hpv"]},
   bench:     {sym:"Bn", name:"At the bench", icon:"syringe", tint:"g", blurb:"Surgeries, injections, and neurochemical data on how dopamine shapes reward.",
               show:["act-research-assistant-pemp-lab-mar-2025"]},
-  assistant: {sym:"Ma", name:"Medical assistant", icon:"clipboard", tint:"r", blurb:"Two years and 2,000+ hours supporting neurologists and their patients.",
+  assistant: {sym:"Ma", name:"Medical assistant", icon:"clipboard", tint:"r", blurb:"Two years and 1,500+ hours supporting neurologists and their patients.",
               show:["act-per-diem-medical-assistant-feb-2024"]},
   shadowing: {sym:"Vo", name:"Clinical volunteering", icon:"eye", tint:"r", blurb:"Volunteer time alongside care teams in colorectal surgery at Virginia Mason and across research, neuroscience, and family medicine at Evergreen Health.",
               show:["act-clinical-volunteer-colorectal-surgery-unit-sep-2024","act-clinical-volunteer-2023"]},

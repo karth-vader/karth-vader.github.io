@@ -36,12 +36,12 @@ var E = [
   "Co-led mental health awareness initiatives and planned community engagement events including a therapy dog de-stress event for students"]},
  {c:"outreach",s:"Sep 2025",d:"Sept 2025 – Dec 2025",t:"Volunteer Math Tutor",o:"Washington Middle School. Seattle, WA",b:[
   "Tutored 6th-grade students in math for 50 volunteer hours over the quarter, adapting explanations to each student's level to reinforce foundational skills and build confidence"]},
+ {c:"clinical",s:"Feb 2024",d:"Feb 2024 – Present",t:"Per Diem Medical Assistant",hrs:1500,all:1,o:"Evergreen Neuroscience Institute. Kirkland, WA",b:[
+  "Assisted 15+ neurologists with 200+ neurological examinations including skin biopsies, MoCA assessments, Botox, Xeomin, and trigger point injections",
+  "Contributed 1,500+ clinical hours supporting patient care, workflow efficiency, and strict sterile protocol adherence for 1,000+ patients"]},
  {c:"clinical",s:"Sep 2024",d:"Sept 2024 – March 2025",t:"Clinical Volunteer, Colorectal Surgery Unit",hrs:100,o:"Virginia Mason. Seattle, WA",b:[
   "Completed 100 volunteer hours in the Colorectal Surgery Unit, shadowing clinicians in a surgical care setting",
   "Gained working knowledge of clinical workflows and unit management by observing how the care team coordinates patient care"]},
- {c:"clinical",s:"Feb 2024",d:"Feb 2024 – Present",t:"Per Diem Medical Assistant",hrs:2000,all:1,o:"Evergreen Neuroscience Institute. Kirkland, WA",b:[
-  "Assisted 15+ neurologists with 200+ neurological examinations including skin biopsies, MoCA assessments, Botox, Xeomin, and trigger point injections",
-  "Contributed 2,000+ clinical hours supporting patient care, workflow efficiency, and strict sterile protocol adherence for 1,000+ patients"]},
  {c:"clinical",s:"2023",d:"2023 – 2024",t:"Clinical Volunteer",hrs:99,o:"Evergreen Health, Research, Neuroscience, and Family Medicine Departments. Kirkland, WA",b:[
   "Completed 100 volunteer hours across the research, neuroscience, and family medicine departments, supporting staff in both clinical and research settings",
   "Developed hands-on skills in IRB compliance, medical paperwork, and organization while keeping documentation accurate and workflows on track"]},
