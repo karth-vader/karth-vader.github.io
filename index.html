@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Karthikeya Kusuma</title>
-<meta name="description" content="Karthikeya Kusuma, a University of Washington student: computation, health research, clinical work, papers and talks, teaching, leadership and projects, shown as hybridized nuclei orbiting a centre.">
+<meta name="description" content="Karthikeya Kusuma, a University of Washington student: computation, health research, clinical work, papers and talks, teaching, leadership and projects, shown as hybridized nuclei orbiting a center.">
 <link rel="canonical" href="https://karth-vader.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Karthikeya Kusuma">
@@ -178,6 +178,7 @@ html,body{overflow-x:clip}
 </div>
 <noscript><p style="position: fixed; inset: auto 16px 16px; margin: 0; padding: 14px 16px; background: #fffdf9; color: #1f1d1a; border-radius: 10px">This page needs JavaScript to show my work. You can still read <a href="Karthikeya_Kusuma_CV.pdf">my CV</a> or go back to the <a href="index.html">home page</a>.</p></noscript>
 <div id="popwrap"></div>
+<script src="me.js"></script>
 <script>
 {
 /* A tiny stand-in for the design tool's component base: setState redraws the page. */
@@ -206,6 +207,8 @@ function popVals(self,group,fieldName){
     key:e=>{if(e.key==='Escape'){e.stopPropagation();if(s.img!==null){set({img:null});setTimeout(foc,0);}else close();}else if(s.img!==null&&e.key==='ArrowRight')turn(1)();else if(s.img!==null&&e.key==='ArrowLeft')turn(-1)();
       else if(e.key==='Tab'){const box=e.currentTarget.querySelector('.viewer')||e.currentTarget,f=[...box.querySelectorAll('button,a[href]')].filter(x=>x.offsetParent);if(!f.length)return;const a=document.activeElement;if(e.shiftKey&&(a===f[0]||a===e.currentTarget)){e.preventDefault();f[f.length-1].focus();}else if(!e.shiftKey&&a===f[f.length-1]){e.preventDefault();f[0].focus();}}},
     view:{},viewing:false,facts:[],shots:[],arts:[],paras:[],li:[]};
+  if(s.about){const A=window.ABOUT_ME||{},sec=(A.sections||[]).map(x=>({h:x.h||'',q:x.quote||'',p:(x.p||[]).filter(Boolean),li:(x.li||[]).filter(Boolean)})).filter(x=>x.q||x.p.length||x.li.length);
+    return{...base,isWork:true,isGroup:false,isAbout:true,t:A.title||'About me',many:false,up:false,facts:(A.facts||[]).filter(x=>x&&x[1]).map(([k,v])=>({k,v})),hasStrip:false,shots:[],hasArts:false,arts:[],hasH:false,paras:[],hasLi:false,li:[],hasRel:false,rows:[],secs:sec,viewing:false,view:{}};}
   if(!p)return{...base,many:false,up:false,isWork:false,isGroup:true,t:G.n,b:G.b,rows:G.ids.map(row)};
   return{...base,isWork:true,isGroup:false,t:p.t,many:n>1&&i>=0,place:(i+1)+' of '+n+' in '+G.s,prev:step(-1),next:step(1),up:n>1,upLabel:'See all '+n+' in '+G.s,goUp:()=>{set({w:null,img:null});top();},
     facts:[['Role',p.role],['Where',p.org],['Built with',p.kit],['When',p.d],['Field',fieldName(s.w)]].filter(x=>x[1]).map(([k,v])=>({k,v})),
@@ -277,13 +280,13 @@ class Component extends DCLogic {
     const q=s.q.trim().toLowerCase(),hit=e=>!q||(e.n+' '+PAGES[e.id].t).toLowerCase().includes(q);
     const sel=s.sel&&BY[s.sel];let call={};
     if(sel){const P=PAGES[sel.id];call={t:P.t,s:sel.s,col:COL[sel.f][0],sub:[P.role||P.org,P.d].filter(Boolean).join(' · '),close:()=>this.setState({sel:null}),open:()=>popOpen(this,{g:sel.f,w:sel.id,full:false,img:null})};}
-    const groups=ORDER.map(g=>{const k=SLIDES.findIndex(x=>x.f===g),G=SLIDES[k],items=G.items.filter(hit);return{n:FN[g],col:COL[g][0],ink:COL[g][2],how:G.hyb+'  '+items.length,on:s.i===k,bg:s.i===k?COL[g][1]:'transparent',
+    const groups=ORDER.map(g=>{const k=SLIDES.findIndex(x=>x.f===g),G=SLIDES[k],items=G.items.filter(hit);return{n:FN[g],col:COL[g][0],ink:COL[g][2],how:G.hyb,on:s.i===k,bg:s.i===k?COL[g][1]:'transparent',
       tap:()=>this.go(k),items:items.map(e=>({id:e.id,s:e.s,n:e.n,y:e.y,on:s.sel===e.id,bg:s.sel===e.id?COL[g][1]:s.hov===e.id?'#f0e9da':'transparent',
         tap:()=>this.go(k,e.id),enter:()=>this.setState({hov:e.id}),leave:()=>this.setState(st=>st.hov===e.id?{hov:null}:null)}))};}).filter(g=>g.items.length);
     const pc=s.pop&&s.pop.w&&BY[s.pop.w];
     return{groups,none:!groups.length,find:e=>this.setState({q:e.target.value}),railCls:'crail'+(s.rail?' up':''),railUp:()=>this.setState({rail:!s.rail}),
-      place:(s.i===0?'Centre':'Nucleus '+s.i+' of '+(N-1)),
-      cur:{n:S.n,hyb:S.hyb,sub:S.f==='me'?'The centre':S.hyb+' hybridized · '+S.geo+' · '+S.count+' things inside',b:BL[S.f],aria:S.n+', '+S.hyb+' electron density'},
+      place:(s.i===0?'Center':'Nucleus '+s.i+' of '+(N-1)),
+      cur:{n:S.n,hyb:S.hyb,sub:S.f==='me'?'The center':S.hyb+' hybridized · '+S.geo+' · '+S.count+' things inside',b:BL[S.f],aria:S.n+', '+S.hyb+' electron density'},
       prevS:nb(-1),nextS:nb(1),prev:()=>this.go(s.i-1),next:()=>this.go(s.i+1),
       keys:e=>{if(e.key==='ArrowRight'){e.preventDefault();this.go(s.i+1);}else if(e.key==='ArrowLeft'){e.preventDefault();this.go(s.i-1);}else if(e.key==='Escape')this.setState({sel:null});},
       wheel:e=>{const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;const now=Date.now();if(Math.abs(d)<14||now-this.wheelAt<700)return;this.wheelAt=now;this.go(s.i+(d>0?1:-1));},
@@ -292,7 +295,7 @@ class Component extends DCLogic {
         tap:()=>{s.sel===e.id?popOpen(this,{g:S.f,w:e.id,full:false,img:null}):this.setState({sel:e.id});},enter:()=>{this.paused=true;this.setState({hov:e.id});},leave:()=>{this.paused=false;this.setState(st=>st.hov===e.id?{hov:null}:null);}})),
       chips:SLIDES.map((c,k)=>({n:c.n,hyb:c.hyb,thumb:c.thumb,cls:'chip'+(k===s.i?' on':''),cur:k===s.i?'true':'false',tap:()=>this.go(k)})),
       hasCall:!!sel&&AT[s.sel]===s.i,call,
-      pop:popVals(this,id=>({n:FN[id],s:FN[id],b:BL[id],ids:SLIDES.find(x=>x.f===id).items.map(e=>e.id)}),id=>FN[BY[id].f]),pm:pc?{col:COL[pc.f][0],s:pc.s}:{}};}
+      pop:popVals(this,id=>({n:FN[id],s:FN[id],b:BL[id],ids:SLIDES.find(x=>x.f===id).items.map(e=>e.id)}),id=>FN[BY[id].f]),pm:pc?{col:COL[pc.f][0],s:pc.s}:(s.pop&&s.pop.about?{col:'#2b2236',s:'ME'}:{})};}
 }
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const AR="<svg width=\"18\" height=\"18\" viewBox=\"0 0 18 18\" aria-hidden=\"true\"><path d=\"X\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",arr=d=>AR.replace('X',d);
@@ -392,9 +395,9 @@ class Solar extends Component {
       el.style.opacity=String(Math.max(.62,Math.min(1,0.55+front))*e);});}
   renderVals(){const v=super.renderVals(),s=this.state,sys=s.mode==='system';
     v.mode=s.mode;v.back=()=>this.back();
-    v.nucs=SLIDES.map((S,k)=>({k,n:S.n,hyb:S.hyb,tap:()=>this.go(k),enter:()=>{this.paused=true;this.nucOf=k;this.dirty=true;this.wake();},leave:()=>{this.paused=false;this.nucOf=null;this.wake();}}));
+    v.nucs=SLIDES.map((S,k)=>({k,n:S.n,hyb:S.hyb,tap:()=>{this.go(k);if(!k)setTimeout(()=>popOpen(this,{g:'me',about:true,full:false,img:null}),90);},enter:()=>{this.paused=true;this.nucOf=k;this.dirty=true;this.wake();},leave:()=>{this.paused=false;this.nucOf=null;this.wake();}}));
     v.isMe=!sys&&s.i===0;
-    if(v.isMe){v.place='The centre';v.cur={n:'Karthikeya Kusuma',hyb:'(he/him)',sub:'B.S. in Public-Global Health and B.S. in Biochemistry, University of Washington, Class of 2028. Minors in Statistics and Applied Mathematics.',b:'Learn it deeply, explain it simply, ask who is missing.',aria:'The centre: me'};}
+    if(v.isMe){v.place='The center';v.cur={n:'Karthikeya Kusuma',hyb:'(he/him)',sub:'B.S. in Public-Global Health and B.S. in Biochemistry, University of Washington, Class of 2028. Minors in Statistics and Applied Mathematics.',b:'Learn it deeply, explain it simply, ask who is missing.',aria:'The center: me'};}
     if(sys){v.place='My work';v.cur={n:'Everything I have done',hyb:'',sub:'Eight fields orbit me, each one a nucleus hybridized a step further: sp, sp², sp³, sp³d, sp³d², then again.',b:'Click a nucleus to step inside it and see what I did there.',aria:'Eight hybridized nuclei orbiting ME'};
       v.items=[];v.hasCall=false;v.groups.forEach(g=>g.on=false);}
     v.keys=e=>{if(sys&&(e.key==='ArrowRight'||e.key==='ArrowLeft')&&!(e.target&&e.target.matches&&e.target.matches('input'))){e.preventDefault();this.ov=(e.key==='ArrowRight'?1:-1)*0.006;this.active=performance.now();this.wake();return;}if(e.key==='Escape'){if(s.sel)this.setState({sel:null});else this.back();}else if(!sys&&e.key==='ArrowRight'){e.preventDefault();this.go(s.i+1);}else if(!sys&&e.key==='ArrowLeft'){e.preventDefault();this.go(s.i-1);}};
@@ -422,6 +425,7 @@ function popHTML(p,pm){if(!p.on)return'';
     if(p.hasH)body+='<h3 style="margin: 34px 0 0; font-family: Georgia, serif; font-weight: 400; font-size: 23px; line-height: 1.28; text-wrap: balance">'+esc(p.h)+'</h3>';
     body+='<div style="margin-top: 12px; font-size: 17px; line-height: 1.65">'+p.paras.map(q=>'<p style="margin: 0 0 16px">'+q.r.map(r=>r.u?'<a href="'+esc(r.u)+'" target="_blank" rel="noopener">'+esc(r.x)+'</a>':esc(r.x)).join('')+'</p>').join('')+'</div>';
     if(p.hasLi)body+='<ul style="margin: 0; padding-left: 20px; font-size: 17px; line-height: 1.6">'+p.li.map(b=>'<li style="margin-bottom: 10px">'+esc(b.x)+'</li>').join('')+'</ul>';
+    if(p.secs)body+=p.secs.map(x=>(x.h?'<h3 style="margin: 30px 0 10px; font-family: Georgia, serif; font-weight: 400; font-size: 23px; line-height: 1.28">'+esc(x.h)+'</h3>':'')+(x.q?'<p style="margin: 0 0 14px; font-family: Georgia, serif; font-style: italic; font-size: 19px; line-height: 1.5">'+esc(x.q)+'</p>':'')+x.p.map(t=>'<p style="margin: 0 0 16px; font-size: 17px; line-height: 1.65">'+esc(t)+'</p>').join('')+(x.li.length?'<ul style="margin: 0; padding-left: 20px; font-size: 17px; line-height: 1.6">'+x.li.map(t=>'<li style="margin-bottom: 10px">'+esc(t)+'</li>').join('')+'</ul>':'')).join('');
     if(p.hasRel)body+='<h3 style="margin: 30px 0 12px; font-family: Georgia, serif; font-weight: 400; font-size: 20px">From the same project</h3>';
   }
   if(p.isGroup)body+='<p style="margin: 18px 0 24px; font-size: 17px; line-height: 1.6">'+esc(p.b)+'</p>';
@@ -444,7 +448,7 @@ render=function(){
   $('list').innerHTML=(v.none?'<p style="margin: 8px; font-size: 14px; color: #5f5a51">Nothing matches that.</p>':'')+v.groups.map(g=>'<div style="margin-bottom: 8px"><button type="button" class="row" data-k="g:'+esc(g.n)+'" aria-pressed="'+g.on+'" data-a="'+on(g.tap)+'" style="min-height: 34px; background: '+g.bg+'"><span style="flex: none; width: 12px; height: 12px; border-radius: 50%; background: '+g.col+'"></span><span style="font-size: 15px; font-weight: 600; color: '+g.ink+'">'+esc(g.n)+'</span><span class="how">'+esc(g.how)+'</span></button>'
     +g.items.map(it=>'<button type="button" class="row" data-k="it:'+esc(it.id)+'" aria-pressed="'+it.on+'" data-a="'+on(it.tap)+'" data-en="'+on(it.enter)+'" data-lv="'+on(it.leave)+'" style="min-height: 28px; background: '+it.bg+'"><span style="flex: none; width: 24px; font-size: 12px; font-weight: 700; color: '+g.ink+'">'+esc(it.s)+'</span><span style="font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">'+esc(it.n)+'</span><span class="how">'+esc(it.y)+'</span></button>').join('')+'</div>').join('');
   $('top').innerHTML='<div style="font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #b9b2c6">'+esc(v.place)+'</div><h2 aria-live="polite" style="margin: 4px 0 0; font-family: Georgia, serif; font-weight: 400; font-size: 36px; line-height: 1.1">'+esc(v.cur.n)+' <span style="font-size: 22px; color: #efb062">'+esc(v.cur.hyb)+'</span></h2><p style="margin: 6px 0 0; font-size: 15px; color: #b9b2c6">'+esc(v.cur.sub)+'</p><p style="margin: 8px 0 0; max-width: 64ch; font-size: 15px; line-height: 1.5; color: #d9d3e3">'+esc(v.cur.b)+'</p>';
-  if(v.isMe)$('top').insertAdjacentHTML('beforeend','<p style="margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px"><a href="Karthikeya_Kusuma_CV.pdf" target="_blank" rel="noopener" style="color: #efb062">My CV (PDF)</a><a href="index.html" style="color: #efb062">About me</a><a href="mailto:karth@uw.edu" style="color: #efb062">karth@uw.edu</a></p>');
+  if(v.isMe)$('top').insertAdjacentHTML('beforeend','<p style="margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px"><a href="Karthikeya_Kusuma_CV.pdf" target="_blank" rel="noopener" style="color: #efb062">My CV (PDF)</a><button type="button" data-a="'+on(()=>popOpen(C,{g:'me',about:true,full:false,img:null}))+'" style="padding: 0; border: 0; background: none; color: #efb062; font: inherit; text-decoration: underline; cursor: pointer">About me</button><a href="mailto:karth@uw.edu" style="color: #efb062">karth@uw.edu</a></p>');
   const want=v.mode==='focus'?'#'+SLIDES[C.state.i].f:'';if(location.hash!==want){try{history.replaceState(null,'',want||location.pathname+location.search);}catch(e){}}
   $('cv').setAttribute('aria-label',v.cur.aria);
   const sys=v.mode==='system';$('stage').parentElement.classList.toggle('sys',sys);$('stage').parentElement.classList.toggle('focus',!sys);
@@ -468,7 +472,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(e
 document.addEventListener('mouseover',e=>{const el=e.target.closest('[data-en]');if(el&&!el.contains(e.relatedTarget))A[+el.dataset.en]&&A[+el.dataset.en](e);});
 document.addEventListener('mouseout',e=>{const el=e.target.closest('[data-lv]');if(el&&!el.contains(e.relatedTarget))A[+el.dataset.lv]&&A[+el.dataset.lv](e);});
 document.addEventListener('focusin',e=>{const el=e.target.closest('#list [data-en]');if(el)A[+el.dataset.en]&&A[+el.dataset.en](e);});
-document.addEventListener('keydown',e=>{const d=e.target.closest&&e.target.closest('[data-pop]');if(d&&V.pop&&V.pop.key)V.pop.key({key:e.key,shiftKey:e.shiftKey,preventDefault:()=>e.preventDefault(),stopPropagation:()=>e.stopPropagation(),currentTarget:d});});
+document.addEventListener('keydown',e=>{const d=e.target.closest&&e.target.closest('[data-pop]');if(d)e.popSeen=1;if(d&&V.pop&&V.pop.key)V.pop.key({key:e.key,shiftKey:e.shiftKey,preventDefault:()=>e.preventDefault(),stopPropagation:()=>e.stopPropagation(),currentTarget:d});});
 $('stage').addEventListener('keydown',e=>{if(e.target.closest('#card'))return;V.keys(e);});
 $('orb').addEventListener('pointerdown',e=>C.grab(Object.assign(e,{})));
 /* inside a nucleus, a click on the dark space around the cloud goes back to the system */
@@ -495,7 +499,7 @@ function route(h,delay){h=ALIAS[h]||h;if(!h)return false;let k=SLIDES.findIndex(
   return false;}
 if(hash)route(hash,900);
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1),k=SLIDES.findIndex(s=>s.f===h);if(k>=0){if(!(C.state.mode==='focus'&&C.state.i===k))C.go(k);}else if(!h)C.back();else route(h,0);});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('[data-pop]')&&!e.target.closest('#stage')&&C.state.mode==='focus')C.back();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.popSeen&&!document.querySelector('[data-pop]')&&!e.target.closest('#stage')&&C.state.mode==='focus')C.back();});
 /* the density points load beside the page */
 fetch('data/pts.json').then(r=>r.json()).then(P=>{SLIDES.forEach(s=>s.pts=P[s.f]);$('loading').remove();C.raf=0;C.componentDidMount();})
   .catch(()=>{$('loading').textContent='The electron density could not load.';});
