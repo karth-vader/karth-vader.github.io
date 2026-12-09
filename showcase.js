@@ -47,7 +47,7 @@ var SC = {
 "This experience shaped how I think about science that is meant to help patients. Good ideas reach people only when they fit into the daily workflow of a care team. That perspective is part of why I want my research to stay connected to real clinical needs."]},
 
 "act-per-diem-medical-assistant-feb-2024":{cat:"Health advocacy and outreach",t:"Supporting Patients and Neurologists at a Neuroscience Clinic",p:[
-"Since February 2024 I have worked as a per diem medical assistant at Evergreen Neuroscience Institute in Kirkland, Washington. I have contributed more than 2,000 clinical hours supporting more than 1,000 patients, many of whom come with conditions that affect memory, movement, or daily independence.",
+"Since February 2024 I have worked as a per diem medical assistant at Evergreen Neuroscience Institute in Kirkland, Washington. I have contributed more than 1,500 clinical hours supporting more than 1,000 patients, many of whom come with conditions that affect memory, movement, or daily independence.",
 "I have assisted more than 15 neurologists with over 200 neurological examinations, including skin biopsies, MoCA cognitive assessments, Botox, Xeomin, and trigger point injections. Much of the job is keeping a sterile field and a smooth workflow so the physician can focus on the patient, and helping patients feel at ease before a procedure.",
 "Working with patients every week taught me how it feels to receive care, and how small acts of explanation matter. It also showed me problems that better materials and better tools could help solve, which is part of why I am drawn to research that helps people."]},
 
