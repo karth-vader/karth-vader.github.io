@@ -28,6 +28,7 @@ function url(p){ return /^https?:/.test(p) ? p : A.site + p; }
 function nm(id){ return EL[id].name; }
 function sym(id){ return EL[id].sym || nm(id).slice(0, 2); }
 const small = () => matchMedia("(max-width: 640px)").matches;
+const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function mkTile(id, cls){
  const b = document.createElement("button");
@@ -42,35 +43,57 @@ const NS = "http://www.w3.org/2000/svg", orbit = document.createElementNS(NS, "s
 orbit.setAttribute("class", "orbit"); orbit.setAttribute("aria-hidden", "true"); stage.prepend(orbit);
 const center = mkTile(C, "center"); stage.appendChild(center);
 const nodes = {};
-PARTS.forEach(p => { const s = document.createElement("div"); s.className = "slot"; stage.appendChild(s); nodes[p.id] = {slot: s, tile: null}; });
+PARTS.forEach(p => {
+ const s = document.createElement("button");
+ s.type = "button"; s.className = "slot t-" + (EL[p.id].tint || "n"); s.dataset.slot = p.id;
+ s.textContent = "+ " + sym(p.tool);
+ s.setAttribute("aria-label", nm(p.id) + ", not made yet. Combine " + nm(C) + " with " + nm(p.tool) + ".");
+ stage.appendChild(s); nodes[p.id] = {slot: s, tile: null, tool: p.tool};
+});
 
 function partTile(id, fresh){
- const n = nodes[id];
- if (!n.tile){ n.tile = mkTile(id, "part"); stage.appendChild(n.tile); if (fresh) n.tile.classList.add("pop"); }
+ const n = nodes[id], made = !n.tile;
+ if (made){ n.tile = mkTile(id, "part"); stage.appendChild(n.tile); }
  const subs = SUBS[id] || [], got = subs.filter(s => found.has(s.id)).length;
- n.tile.querySelector(".v").textContent = subs.length ? got + "/" + subs.length : "";
- n.tile.title = subs.length ? got + " of " + subs.length + " found inside" : "";
- n.slot.style.display = "none";
+ n.tile.querySelector(".v").innerHTML = subs.map((s, i) => '<i class="' + (i < got ? "f" : "") + '"></i>').join("");
+ const note = subs.length ? got + " of " + subs.length + " found inside" : "";
+ n.tile.title = note;
+ n.tile.setAttribute("aria-label", nm(id) + (note ? ", " + note : ""));
+ n.slot.hidden = true;
  layout();
+ /* a new part leaves the CV and settles into its place */
+ if (made && fresh && !calm() && n.tile.animate){
+  const dx = center.offsetLeft - n.tile.offsetLeft, dy = center.offsetTop - n.tile.offsetTop;
+  n.tile.animate([{translate: dx + "px " + dy + "px", scale: .4, opacity: 0}, {translate: "0 0", scale: 1, opacity: 1}], {duration: 520, easing: "cubic-bezier(.16,1,.3,1)"});
+ }
 }
 function layout(){
- const W = stage.clientWidth, H = stage.clientHeight, half = small() ? 32 : 38;
- const mh = msg.textContent ? msg.offsetHeight + 14 : 0;
- const cx = W / 2, cy = Math.max(half + 64, (H - mh) / 2);
- const rx = Math.max(80, Math.min(W / 2 - half - 4, 330));
- const ry = Math.max(80, Math.min(cy - half - 10, 230));
+ const W = stage.clientWidth, H = stage.clientHeight, half = small() ? 34 : 38;
+ if (!W) return;
+ const cx = W / 2, cy = H / 2;
+ const rx = Math.max(80, Math.min(W / 2 - half - 8, 300));
+ const ry = Math.max(80, Math.min(H / 2 - half - 12, 220));
  center.style.left = cx + "px"; center.style.top = cy + "px";
  orbit.setAttribute("viewBox", "0 0 " + W + " " + H);
- orbit.innerHTML = '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '"/>';
+ let bonds = "";
  PARTS.forEach((p, i) => {
   const a = -Math.PI / 2 + i * 2 * Math.PI / PARTS.length, n = nodes[p.id];
   const x = cx + rx * Math.cos(a), y = cy + ry * Math.sin(a);
   [n.slot, n.tile].forEach(el => { if (el){ el.style.left = x + "px"; el.style.top = y + "px"; } });
+  if (n.tile) bonds += '<line class="t-' + (EL[p.id].tint || "n") + '" x1="' + cx + '" y1="' + cy + '" x2="' + x + '" y2="' + y + '"/>';
  });
+ orbit.innerHTML = '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '"/>' + bonds;
+}
+/* light up the places where this element makes something new */
+function aim(tool){
+ stage.classList.toggle("aim", !!tool);
+ const fresh = id => { const r = tool && RECIPE[pair(tool, id)]; return !!r && !found.has(r); };
+ stage.querySelectorAll(".tile").forEach(t => t.classList.toggle("can", fresh(t.dataset.id)));
+ PARTS.forEach(p => nodes[p.id].slot.classList.toggle("can", p.tool === tool && !found.has(p.id)));
 }
 new ResizeObserver(layout).observe(stage);
 
-A.tools.forEach(id => tray.appendChild(mkTile(id)));
+A.tools.forEach(id => { const t = mkTile(id); t.setAttribute("aria-pressed", "false"); tray.appendChild(t); });
 
 /* ---------- every part, always open to read; the game only marks what you made ---------- */
 function row(a, b, r, deep){
@@ -147,9 +170,16 @@ res.addEventListener("click", e => {
 });
 
 /* ---------- combining ---------- */
-function say(t){ msg.textContent = t; layout(); }
+const readBtn = $("#readBtn");
+function say(t, read){
+ msg.textContent = t;
+ readBtn.hidden = !read;
+ if (read){ readBtn.textContent = "Read " + nm(read); readBtn.dataset.read = read; }
+}
+const scrollHow = () => calm() ? "auto" : "smooth";
+readBtn.addEventListener("click", () => show(readBtn.dataset.read, false, true));
 function shake(el){ if (!el) return; el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); }
-function clearSel(){ if (sel) sel.classList.remove("sel"); sel = null; }
+function clearSel(){ if (sel){ sel.classList.remove("sel"); sel.setAttribute("aria-pressed", "false"); } sel = null; aim(null); }
 document.addEventListener("keydown", e => { if (e.key === "Escape") clearSel(); });
 
 function combine(tool, target, el){
@@ -163,21 +193,31 @@ function combine(tool, target, el){
  if (isNew){ found.add(r); save(); }
  if (nodes[r]) partTile(r, isNew);
  if (PARENT[r]) partTile(PARENT[r]);
+ let read = r;
  let m = sym(target) + " + " + sym(tool) + " → " + sym(r) + ". " + (isNew ? "You found " + nm(r) + "." : "You already have " + nm(r) + ".");
  const fin = A.finale;
- if (isNew && !found.has(fin.result) && fin.after.every(x => found.has(x))){ found.add(fin.result); save(); m = "That is every part of my CV. Tap the CV for the whole picture."; }
- say(m); renderList(); show(r, isNew, true);
+ if (isNew && !found.has(fin.result) && fin.after.every(x => found.has(x))){ found.add(fin.result); save(); m = "That is every part of my CV."; read = C; }
+ say(m, read); renderList(); show(r, isNew, false);
 }
 
+/* an empty cell stands for "this element on the CV" */
+function place(tool, el){
+ const slot = el.dataset.slot;
+ if (!slot) return combine(tool, el.dataset.id, el);
+ if (nodes[slot].tool === tool) return combine(tool, C, el);
+ say("That cell needs " + nm(nodes[slot].tool) + ".");
+ shake(el);
+}
 function tap(el){
  const id = el.dataset.id;
  if (tray.contains(el)){
   if (sel === el){ clearSel(); return; }
-  clearSel(); sel = el; el.classList.add("sel");
-  say("Now tap the CV, or anything in orbit.");
+  clearSel(); sel = el; el.classList.add("sel"); el.setAttribute("aria-pressed", "true"); aim(id);
+  say(stage.querySelector(".can") ? nm(id) + " chosen. Tap a highlighted cell." : nm(id) + " has nothing new to make yet. Try another element.");
   return;
  }
- if (sel){ const t = sel.dataset.id; clearSel(); return combine(t, id, el); }
+ if (sel){ const t = sel.dataset.id; clearSel(); return place(t, el); }
+ if (el.dataset.slot) return say(nm(el.dataset.slot) + " is made from " + nm(C) + " and " + nm(nodes[el.dataset.slot].tool) + ".");
  show(id, false, true);
 }
 
@@ -189,14 +229,14 @@ tray.addEventListener("pointerdown", e => {
  drag = {el, id: el.dataset.id, x0: e.clientX, y0: e.clientY, dx: e.clientX - r.left, dy: e.clientY - r.top, on: false, ghost: null, over: null};
 });
 function targetAt(x, y){
- const h = document.elementFromPoint(x, y), t = h && h.closest(".tile");
+ const h = document.elementFromPoint(x, y), t = h && h.closest(".tile, .slot");
  return t && stage.contains(t) ? t : null;
 }
 document.addEventListener("pointermove", e => {
  if (!drag) return;
  if (!drag.on){
   if (Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 6) return;
-  drag.on = true; clearSel();
+  drag.on = true; clearSel(); aim(drag.id);
   drag.ghost = mkTile(drag.id, "ghost"); drag.ghost.style.width = drag.el.offsetWidth + "px"; drag.ghost.style.height = drag.el.offsetHeight + "px";
   document.body.appendChild(drag.ghost); drag.el.classList.add("lift");
  }
@@ -210,23 +250,24 @@ function endDrag(e, cancel){
  const d = drag; drag = null;
  if (!d.on) return;
  skipClick = true; setTimeout(() => skipClick = false, 0);
- d.ghost.remove(); d.el.classList.remove("lift"); if (d.over) d.over.classList.remove("over");
+ d.ghost.remove(); d.el.classList.remove("lift"); if (d.over) d.over.classList.remove("over"); aim(null);
  if (cancel) return;
  const t = targetAt(e.clientX, e.clientY);
- if (t) combine(d.id, t.dataset.id, t); else say("Drop it on the CV, or on anything in orbit.");
+ if (t) place(d.id, t); else say("Drop it on the CV, or on anything in orbit.");
 }
 document.addEventListener("pointerup", e => endDrag(e, false));
 document.addEventListener("pointercancel", e => endDrag(e, true));
 document.addEventListener("click", e => {
  if (skipClick) return;
- const el = e.target.closest(".tile");
+ const el = e.target.closest(".tile, .slot");
  if (el && (tray.contains(el) || stage.contains(el))) tap(el);
  else if (e.target === stage) clearSel();
 });
 
 $("#resetBtn").addEventListener("click", () => {
  found.clear(); save(); clearSel();
- PARTS.forEach(p => { const n = nodes[p.id]; if (n.tile){ n.tile.remove(); n.tile = null; } n.slot.style.display = ""; });
+ PARTS.forEach(p => { const n = nodes[p.id]; if (n.tile){ n.tile.remove(); n.tile = null; } n.slot.hidden = false; });
+ layout();
  renderList(); say("Drop any element onto the CV to start.");
 });
 
@@ -240,7 +281,7 @@ function setPlay(on, store){
  if (on) layout();
  if (store) try { localStorage.setItem(PK, on ? "1" : ""); } catch(e){}
 }
-play.addEventListener("click", () => { const on = ws.hidden; setPlay(on, true); if (on) ws.scrollIntoView({behavior: "smooth", block: "nearest"}); });
+play.addEventListener("click", () => { const on = ws.hidden; setPlay(on, true); if (on) ws.scrollIntoView({behavior: scrollHow(), block: "start"}); });
 let po = false; try { po = !!localStorage.getItem(PK); } catch(e){}
 setPlay(po, false);
 
