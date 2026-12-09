@@ -364,13 +364,21 @@ class Solar extends Component {
     const dpr=Math.min(window.devicePixelRatio||1,[2,1.5,1.25,1][this.q||0]),W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;
     if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);}
     const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
-    const R=Math.min(W,H),cx=W/2,cy=H/2,tall=H>W*1.1,rx=tall?W*0.31:Math.min(W*0.40,R*0.80),ry=tall?Math.min(H*0.36,rx*1.25):Math.min(rx*0.42,H*0.36),s=this.state,N=SLIDES.length;
-    const slots=SLIDES.map((S,k)=>{if(!k)return{x:cx,y:cy,r:R*0.14,rmax:R*0.14,d:0};const th=this.orbit+(k-1)*2*Math.PI/(N-1),d=Math.sin(th);
-      const rb=Math.min(R*0.095,rx*0.24);return{x:cx+rx*Math.cos(th),y:cy+ry*d,r:rb*(0.72+0.4*(d+1)/2),rmax:rb*1.12,d};});
-    this.slots=slots;this.rxy=rx/Math.max(1,ry);
+    /* four tilted orbits crossing at ME, like an atom diagram: horizontal, vertical and both diagonals, holding 2, 2, 2 and 1 nuclei */
+    const R=Math.min(W,H),cx=W/2,cy=H/2,tall=H>W*1.1,s=this.state,N=SLIDES.length;
+    const rA=tall?W*0.37:Math.min(H*0.43,W*0.32),fl=0.42,rx=rA,ry=rA*fl;
+    /* one speed for all and these starting angles keep every pair of nuclei at least 0.42 orbit radii apart, all the way round */
+    const ORB=[{a:0,sp:1,b:0},{a:Math.PI/2,sp:1,b:1.571},{a:Math.PI/4,sp:1,b:0.785},{a:-Math.PI/4,sp:1,b:2.356}];
+    const onOrb=k=>(k-1)%ORB.length,nth=k=>Math.floor((k-1)/ORB.length);
+    this.orbs=ORB.filter((o,j)=>SLIDES.some((S,k)=>k&&onOrb(k)===j));
+    const slots=SLIDES.map((S,k)=>{if(!k)return{x:cx,y:cy,r:R*0.13,rmax:R*0.13,d:0};
+      const o=ORB[onOrb(k)],th=this.orbit*o.sp+o.b+nth(k)*Math.PI,d=Math.sin(th),lx=rA*Math.cos(th),ly=ry*d;
+      const rb=Math.min(R*0.1,rA*0.2);
+      return{x:cx+lx*Math.cos(o.a)-ly*Math.sin(o.a),y:cy+lx*Math.sin(o.a)+ly*Math.cos(o.a),r:rb*(0.72+0.4*(d+1)/2),rmax:rb*1.12,d};});
+    this.slots=slots;this.rxy=1;
     const sysA=s.mode==='system'?e:(this.prevI!=null&&this.fade<1?0:1-e);
     /* the orbit itself, faint */
-    if(sysA>0.02){g.save();g.globalAlpha=0.55*sysA;g.strokeStyle='#3a3346';g.setLineDash([3,6]);g.lineWidth=1;g.beginPath();g.ellipse(cx,cy,rx,ry,0,0,2*Math.PI);g.stroke();g.restore();}
+    if(sysA>0.02){g.save();g.globalAlpha=0.8*sysA;g.strokeStyle='#4a4058';g.setLineDash([3,6]);g.lineWidth=1;for(const o of this.orbs){g.beginPath();g.ellipse(cx,cy,rx,ry,o.a,0,2*Math.PI);g.stroke();}g.restore();}
     const big={x:cx,y:cy+R*0.02,r:R*0.37},lerp=(a,b,u)=>({x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u,r:a.r+(b.r-a.r)*u});
     let hero=-1,hp=null;
     if(s.mode==='focus'){hero=s.i;const f=this.from;
@@ -468,7 +476,7 @@ render=function(){
   const want=v.mode==='focus'?'#'+SLIDES[C.state.i].f:'';if(location.hash!==want){try{history.replaceState(null,'',want||location.pathname+location.search);}catch(e){}}
   $('cv').setAttribute('aria-label',v.cur.aria);
   const sys=v.mode==='system';$('stage').parentElement.classList.toggle('sys',sys);$('stage').parentElement.classList.toggle('focus',!sys);
-  $('hint').textContent=sys?'Click a nucleus to step inside. Drag to spin the ring around me.':'Drag to turn it. Click the dark space around it to go back to the system.';
+  $('hint').textContent=sys?'Click a nucleus to step inside. Drag to spin the orbits around me.':'Drag to turn it. Click the dark space around it to go back to the system.';
   const nb=$('nbs');if(nb.childElementCount===v.nucs.length){v.nucs.forEach(n=>{const el=nb.querySelector('[data-nb="'+n.k+'"]');el.dataset.a=on(n.tap);el.dataset.en=on(n.enter);el.dataset.lv=on(n.leave);});}
   else{$('nbs').innerHTML=v.nucs.map(n=>'<button type="button" class="nb'+(n.k?'':' core')+'" data-nb="'+n.k+'" data-k="nb:'+n.k+'" aria-label="Open '+esc(n.n)+(n.k?', '+esc(n.hyb):'')+'" data-a="'+on(n.tap)+'" data-en="'+on(n.enter)+'" data-lv="'+on(n.leave)+'" style="opacity: 0"><span>'+(n.k?esc(n.n)+' <b>'+esc(n.hyb)+'</b>':'ME')+'</span></button>').join('');}
   /* update the activity buttons in place when only hover or selection changed, so a click is never lost */
@@ -494,9 +502,9 @@ $('orb').addEventListener('pointerdown',e=>C.grab(Object.assign(e,{})));
 /* inside a nucleus, a click on the dark space around the cloud goes back to the system */
 {let d0=null;$('main').addEventListener('pointerdown',e=>{d0=[e.clientX,e.clientY];},true);
  $('main').addEventListener('click',e=>{if(C.state.mode!=='focus'||C.state.pop||!d0)return;if(Math.hypot(e.clientX-d0[0],e.clientY-d0[1])>6)return;
-  if(e.target.closest('button,a,input,label,[data-e3],#card,.ltop'))return;
+  if(e.target.closest('button,a,input,label,[data-e3],#card'))return;
   /* in the heading area, only the words themselves count; the empty space beside them is dark space */
-  const tp=e.target.closest('#top');if(tp&&e.target!==tp){const r=document.createRange();r.selectNodeContents(e.target);
+  const tp=e.target.closest('.ltop');if(tp&&e.target!==tp){const r=document.createRange();r.selectNodeContents(e.target);
     if([...r.getClientRects()].some(q=>e.clientX>=q.left-4&&e.clientX<=q.right+4&&e.clientY>=q.top-4&&e.clientY<=q.bottom+4))return;}
   /* on the canvas, look at what is actually drawn under the click: dark means empty space, glow means the cloud */
   const cv=$('cv'),o=cv.getBoundingClientRect();if(o.width&&e.clientX>o.left&&e.clientX<o.right&&e.clientY>o.top&&e.clientY<o.bottom){
