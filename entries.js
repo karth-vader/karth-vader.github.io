@@ -9,8 +9,9 @@ var E = [
   "Project 2: Developing an interface to manipulate these structures, designed to be accessible to biochemists without a computational background",
   "Project 3: Expanding BioBIGSMILES into downstream peptoid applications within the DOE Genesis Mission's multi-agent AI workflow, in collaboration with NVIDIA, PNNL, and MIT"]},
  {c:"computation",s:"Mar 2026",d:"March 2026 – Present",t:"Research Assistant, Yang / Baker Lab",pf:"eow-microfluidics",all:1,o:"UW Department of Materials Science and Engineering and the Institute for Protein Design. Seattle, WA",b:[
-  "Project 1: Designing microfluidic devices for single-cell isolation of circulating tumor cells, optimizing channel geometries to improve trapping efficiency, with COMSOL CFD simulations of pressure-driven flow to validate isolation performance",
-  "Project 2: Developing a deep learning extension of the single-cell sensing work, training surrogate models on simulation data for inverse design of trap geometries"]},
+  "Designing a machine-learning inverse-design pipeline for hydrodynamic single-cell traps in PDMS microfluidic chips, aimed at raising single-particle capture for circulating tumor cell isolation",
+  "Built a Python prototype that screens trap geometries with a fast hydraulic-resistance model, checks top candidates with 3D finite-element Stokes simulations (scikit-fem, gmsh), and corrects the fast model with a Gaussian-process surrogate",
+  "Validated the finite-element toolchain against analytical duct-flow solutions and benchmarked a conditional VAE generator against simpler search baselines on synthetic physics; working toward a first-author paper"]},
  /* research */
  {c:"research",s:"Sep 2025",d:"Sept 2025 – Sept 2026",t:"Research Assistant, Njuguna Lab",ref:"pub-mortality",pub:"prep",o:"Global Center for Integrated Health of Women, Adolescents and Children (WACh). Seattle, WA",b:[
   "Restructured a maternal viral load dataset (2,000+ participants) from wide to long format in R, implementing time-window restrictions and clinical filtering criteria for pregnancy transmission analysis",
