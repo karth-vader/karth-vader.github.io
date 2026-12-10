@@ -69,6 +69,9 @@ var E = [
 ];
 
 var P = [
+ {c:"computation",g:"https://github.com/karth-vader/h2-circuit-compilation",t:"Reducing Two-Qubit Gate Count in an H2 VQE Circuit",k:"Python, Cirq, OpenFermion, PySCF, scikit-learn",b:[
+  "Built the H2 VQE circuit in Cirq and wrote a sort-and-cancel compiler pass that cuts two-qubit gates from 48 to 40 (34 CZ after Cirq CZ compilation), with unitary equivalence verified by tests",
+  "Lowered energy error under simulated noise by about 14% with the pass alone and about 20% with CZ compilation, tested a small ML error-mitigation model, and tied the work to CHEM 550 and CHEM 542 coursework"]},
  {c:"computation",g:"https://github.com/karth-vader/MLPotentials",t:"Machine-Learned Interatomic Potentials for Molecular Dynamics",k:"Python, JAX, PyTorch, NequIP",b:[
   "Built a molecular dynamics pipeline from NumPy to JAX, benchmarking classical, Behler-Parrinello neural network, and NequIP (E(3)-equivariant GNN) force fields on DFT-quality rMD17 data, cutting force error 11× (11.89 → 0.73 kcal/mol/Å) with the equivariant model",
   "Re-architected the velocity-Verlet engine with JIT-compiled JAX force evaluation for a ~100× speedup, and validated all three force fields via 20,000-step, 300K NVT trajectories against DFT bond-length distributions"]},
