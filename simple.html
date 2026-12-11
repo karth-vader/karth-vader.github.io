@@ -14,7 +14,7 @@
 <style>
 
 html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:#1c1c1c;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.55}
+body{margin:0;background:#fff;color:#1c1c1c;font-family:system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif;font-size:16px;line-height:1.55}
 a{color:#4b2e83;text-decoration:none}
 a:hover{text-decoration:underline}
 a:focus-visible,summary:focus-visible{outline:2px solid #4b2e83;outline-offset:2px}
@@ -121,7 +121,7 @@ body{background:var(--bg);color:var(--ink)}
 a{color:var(--ink);text-decoration:underline;text-decoration-color:#cbc3b0;text-underline-offset:3px;text-decoration-thickness:1px}
 a:hover{color:var(--accent);text-decoration-color:var(--accent)}
 a:focus-visible,summary:focus-visible{outline:2px solid var(--accent)}
-h1,h2,.sub2,.me{font-family:Georgia,"Times New Roman",serif}
+h1,h2,.sub2,.me{font-family:system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif}
 .bar{background:rgba(250,248,243,.97);border-bottom:1px solid var(--line)}
 .bar .wrap{display:block;padding-top:8px;padding-bottom:0}
 .top{display:flex;align-items:center;gap:14px;padding:2px 0 4px}
@@ -156,7 +156,7 @@ nav a.ext svg,.pl svg{width:15px;height:15px;fill:none;stroke:currentColor;strok
 .hl li{border-bottom:1px solid var(--line);margin:0}
 .hl a{grid-template-columns:190px 1fr;border:0;border-radius:0;padding:16px 0;text-decoration:none;color:var(--ink);transition:padding .15s,box-shadow .15s}
 .hl a:hover{background:transparent;padding-left:12px;box-shadow:inset 2px 0 0 var(--accent)}
-.hl .k{font-family:Georgia,serif;font-size:1.05rem;color:var(--ink)}
+.hl .k{font-family:system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif;font-size:1.05rem;color:var(--ink)}
 .hl a:hover .k{color:var(--accent)}
 .hl .go{color:var(--muted)}
 .hl a:hover .go{color:var(--accent)}
@@ -190,7 +190,7 @@ nav.site a:hover{color:var(--accent);text-decoration:underline;text-underline-of
 @media (max-width:760px){.top{flex-wrap:wrap}nav.site{margin-left:0;width:100%;gap:0 14px;padding:2px 0 4px}}
 .skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--bg);padding:8px 14px;z-index:99}
 .skip:focus{left:12px;top:8px}
-.pron{font-size:1.05rem;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--muted);font-weight:400;letter-spacing:0;margin-left:6px;white-space:nowrap}
+.pron{font-size:1.05rem;font-family:system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif;color:var(--muted);font-weight:400;letter-spacing:0;margin-left:6px;white-space:nowrap}
 .hero{display:flex;gap:28px;align-items:flex-start}
 .hero .txt{flex:1;min-width:0}
 .portrait{flex:0 0 170px;margin:6px 0 0}
@@ -214,7 +214,7 @@ footer p{margin:0 0 4px}
 .links{margin:4px 0 0;font-size:.95rem}
 .links .dot{color:var(--muted);margin:0 10px}
 .muted{color:var(--muted);font-size:.88rem}
-.kw{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:1.15rem;margin:14px 0 10px}
+.kw{font-family:system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif;font-style:italic;font-size:1.15rem;margin:14px 0 10px}
 .pfig,.pfig.wide{float:none;margin:6px 0 22px;width:300px}
 .pfig.wide{width:360px}
 .pfig img{border-radius:0}
@@ -222,6 +222,7 @@ footer p{margin:0 0 4px}
 @media (max-width:640px){.hl a,.hl a:hover{grid-template-columns:1fr}}
 .cite{margin:6px 0 4px;color:var(--muted);font-size:.86rem;line-height:1.5;max-width:72ch}
 .cite b{color:var(--ink);font-weight:600}
+h1,h2,h3,.bar .me{font-weight:600!important;letter-spacing:-.015em}
 </style>
 </head>
 <body>
