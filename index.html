@@ -331,11 +331,13 @@ class Solar extends Component {
     return{cv,x0,y1,Z,dw:(x1-x0)*Z,dh:2*y1*Z};}
   /* where the camera sits: the whole atom, or riding along with one packet so it holds still while ME sits below */
   camFor(i,W,H){const G=this.geo(W,H);if(!i)return{ox:W/2,oy:H/2,Z:2.4,tx:0,ty:0,g:0};
-    const rk=G.rad(i),th=this.ang(i),sa=this.pk[i].sa,Z=Math.min(W*0.62,H*0.56)/(2*2.3*sa*rk);
-    return{ox:W/2,oy:H*0.58,Z,tx:rk*Math.cos(th),ty:rk*Math.sin(th),g:-Math.PI/2-th};}
+    const rk=G.rad(i),th=this.ang(i),sa=this.pk[i].sa,Z=Math.min(W*0.92,H*0.9)/(2*2.3*sa*rk);
+    /* the packet sits in the middle of the view; ME is just below, where the orbit curves down to */
+    const oy=H*0.5;
+    return{ox:W/2,oy,Z,tx:rk*Math.cos(th),ty:rk*Math.sin(th),g:-Math.PI/2-th};}
   sysCam(W,H){return{ox:W/2,oy:H/2,Z:1,tx:0,ty:0,g:0};}
   go(i,sel){const n=SLIDES.length;i=(i+n)%n;const s=this.state,cv=document.querySelector('canvas[data-den]'),W=cv?cv.clientWidth:1000,H=cv?cv.clientHeight:700;
-    this.from=this.cam||this.sysCam(W,H);this.fade=0;this.big=null;this.backK=null;this.yaw=0.55;this.pitch=-0.38;this.y0=this.state.mode==='focus'?this.yawE||0:0;this.p0=this.state.mode==='focus'?this.pitchE||0:0;
+    this.from=this.cam||this.sysCam(W,H);this.fade=0;this.big=null;this.backK=null;this.yaw=0.32;this.pitch=-0.3;this.y0=this.state.mode==='focus'?this.yawE||0:0;this.p0=this.state.mode==='focus'?this.pitchE||0:0;
     this.setState({i,mode:'focus',sel:sel||null,rail:false});
     if(!sel)setTimeout(()=>{const a=document.activeElement;if(!a||a===document.body||a.closest('[data-nb]')){const b=document.getElementById('backBtn');b&&b.focus({preventScroll:true});}},60);}
   back(){if(this.state.mode!=='focus')return;const k=this.state.i;this.from=this.cam;this.fade=0;this.backK=k;this.y0=this.yawE||0;this.p0=this.pitchE||0;this.setState({mode:'system',sel:null});
@@ -411,6 +413,7 @@ class Solar extends Component {
       const ox=Math.min(P1.x+P1.w,P2.x+P2.w)-Math.max(P1.x-22,P2.x-22),dy=P2.y-P1.y,oy=38-Math.abs(dy);
       if(ox>0&&oy>0){const m=oy/2+0.5,sgn=dy>=0?1:-1;P1.y-=m*sgn;P2.y+=m*sgn;}}
     els.forEach((el,j)=>{const Q=pos[j];if(!Q){el.style.opacity='0';el.style.pointerEvents='none';return;}
+      Q.x=Math.max(26,Math.min(W-Q.w-6,Q.x));Q.y=Math.max(24,Math.min(H-40,Q.y));
       el.style.transform='translate('+(Q.x-22).toFixed(1)+'px,'+(Q.y-22).toFixed(1)+'px)';el.style.zIndex=String(8+Math.round(Q.z/10));el.style.opacity=String(e*(Q.z<-20?0.7:1));el.style.pointerEvents=e>0.5?'auto':'none';});}
   renderVals(){const v=super.renderVals(),s=this.state,sys=s.mode==='system';
     v.mode=s.mode;v.back=()=>this.back();
