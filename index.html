@@ -419,7 +419,7 @@ class Solar extends Component {
     v.nucs=SLIDES.map((S,k)=>({k,n:S.n,hyb:S.hyb,tap:()=>this.go(k),enter:()=>{this.paused=true;this.nucOf=k;this.dirty=true;this.wake();},leave:()=>{this.paused=false;this.nucOf=null;this.wake();}}));
     v.isMe=!sys&&s.i===0;
     if(v.isMe){v.place='About';v.cur={n:'Karthikeya Kusuma (he/him)',hyb:'',sub:'B.S. in Public-Global Health and B.S. in Biochemistry, University of Washington, Class of 2028. Minors in Statistics and Applied Mathematics.',b:'Learn it deeply, explain it simply, ask who is missing.',aria:'The center: me'};}
-    if(sys){v.place='';v.cur={n:'My portfolio',hyb:'',sub:'Each one highlights one aspect of my professional life.',b:'Click on any one to take a look!',aria:'My portfolio'};
+    if(sys){v.place='';v.cur={n:'My portfolio',hyb:'',sub:'I am the nucleus in the middle. Each glowing cloud around me is a hybridized orbital, and each one holds a different part of my work.',b:'Click on any one to get a glimpse into my professional life!',aria:'My portfolio'};
       v.items=[];v.hasCall=false;v.groups.forEach(g=>g.on=false);}
     v.keys=e=>{if(sys&&(e.key==='ArrowRight'||e.key==='ArrowLeft')&&!(e.target&&e.target.matches&&e.target.matches('input'))){e.preventDefault();this.ov=(e.key==='ArrowRight'?1:-1)*0.006;this.active=performance.now();this.wake();return;}if(e.key==='Escape'){if(s.sel)this.setState({sel:null});else this.back();}else if(!sys&&e.key==='ArrowRight'){e.preventDefault();this.go(s.i+1);}else if(!sys&&e.key==='ArrowLeft'){e.preventDefault();this.go(s.i-1);}};
     v.wheel=()=>{};
