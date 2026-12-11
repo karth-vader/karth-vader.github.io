@@ -310,16 +310,16 @@ class Solar extends Component {
      takes n³ units of time, so inner shells go round faster, as in a real (Rydberg) atom. Fields with more work sit higher. */
   constructor(p){super(p);this.state.mode='system';this.state.sel=null;this.slots=[];this.fade=1;this.T=0;this.cam=null;}
   componentDidMount(){super.componentDidMount();
-    /* soft dots that fade out at the edge, so many of them blend into a cloud instead of piling up as beads */
-    this.sprites=PAL.map(c=>{const s=document.createElement('canvas');s.width=s.height=32;const g=s.getContext('2d'),r=g.createRadialGradient(16,16,0,16,16,16);
-      r.addColorStop(0,c);r.addColorStop(.4,c+'99');r.addColorStop(1,c+'00');g.fillStyle=r;g.fillRect(0,0,32,32);return s;});
+    /* crisp little dots with a slightly soft rim, the same colours as before; drawn faint so they read as a cloud of points, not a blob */
+    this.sprites=PAL.map(c=>{const s=document.createElement('canvas');s.width=s.height=24;const g=s.getContext('2d'),r=g.createRadialGradient(10,10,0,12,12,11.5);
+      r.addColorStop(0,'#fff8ec');r.addColorStop(.3,c);r.addColorStop(.85,c);r.addColorStop(1,c+'00');g.fillStyle=r;g.beginPath();g.arc(12,12,11.5,0,7);g.fill();return s;});
     const ks=SLIDES.map((S,k)=>k).filter(k=>k>0).sort((a,b)=>SLIDES[a].items.length-SLIDES[b].items.length||a-b);
     this.shell=[];ks.forEach((k,j)=>{this.shell[k]=7+j;});
     this.phase0=SLIDES.map((S,k)=>k*2.39);
     /* each packet is a cloud of points: spread along its orbit (angle) and a little across it (radius) */
     let seed=17;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;},gau=()=>{let u=0;while(!u)u=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*rnd());};
     this.pk=SLIDES.map((S,k)=>{if(!k)return null;const n=4200,a=new Float32Array(n),r=new Float32Array(n),z=new Float32Array(n),c=new Uint8Array(n),sa=0.30/Math.sqrt(this.shell[k]/10);
-      for(let i=0;i<n;i++){const ga=gau(),gr=gau(),gz=gau();a[i]=ga*sa;r[i]=gr*0.07;z[i]=gz*0.07;c[i]=Math.min(5,Math.floor(Math.exp(-(ga*ga+gr*gr+gz*gz)/2)*7));}return{a,r,z,c,sa};});
+      for(let i=0;i<n;i++){const ga=gau(),gr=gau(),gz=gau();a[i]=ga*sa;r[i]=gr*0.07;z[i]=gz*0.07;c[i]=Math.min(6,Math.floor(Math.exp(-(ga*ga+gr*gr+gz*gz)/2)*7.5));}return{a,r,z,c,sa};});
     this.cache=[];this.big=null;this.wake();}
   period(k){return 120*Math.pow(this.shell[k]/13,3);}
   ang(k){return this.phase0[k]+2*Math.PI*this.T/this.period(k);}
@@ -329,8 +329,8 @@ class Solar extends Component {
   bake(k,rk,Z,dpr,many){const P=this.pk[k],ext=Math.min(Math.PI*0.9,P.sa*3.2),x0=rk*Math.cos(ext)*(1-0.3),x1=rk*1.3,y1=rk*Math.sin(ext)+rk*0.3,
       w=Math.ceil((x1-x0)*Z*dpr),h=Math.ceil(2*y1*Z*dpr),cv=document.createElement('canvas');cv.width=Math.min(4096,w);cv.height=Math.min(4096,h);
     const g=cv.getContext('2d'),s=cv.width/((x1-x0)*Z);g.setTransform(s,0,0,s,0,0);g.globalCompositeOperation='lighter';
-    const n=Math.min(P.a.length,many),sz=Math.max(3,Math.min(9,rk*Z*0.024)),half=sz/2;
-    for(let i=0;i<n;i++){const th=P.a[i],rr=rk*(1+P.r[i]),x=(rr*Math.cos(th)-x0)*Z,y=(rr*Math.sin(th)+y1)*Z;g.globalAlpha=0.21;g.drawImage(this.sprites[P.c[i]],x-half,y-half,sz,sz);}
+    const n=Math.min(P.a.length,many),sz=Math.max(2,Math.min(5.5,rk*Z*0.014)),half=sz/2;
+    for(let i=0;i<n;i++){const th=P.a[i],rr=rk*(1+P.r[i]),x=(rr*Math.cos(th)-x0)*Z,y=(rr*Math.sin(th)+y1)*Z;g.globalAlpha=0.26;g.drawImage(this.sprites[P.c[i]],x-half,y-half,sz,sz);}
     return{cv,x0,y1,Z,dw:(x1-x0)*Z,dh:2*y1*Z};}
   /* where the camera sits: the whole atom, or riding along with one packet so it holds still while ME sits below */
   camFor(i,W,H){const G=this.geo(W,H);if(!i)return{ox:W/2,oy:H/2,Z:2.4,tx:0,ty:0,g:0};
@@ -388,9 +388,9 @@ class Solar extends Component {
       const rk=G.rad(live3);g.beginPath();for(let j=0;j<=160;j++){const f=(j/160-0.5)*2*Math.PI,q=T3(live3,rk*Math.sin(f),rk*Math.cos(f)-rk,0);j?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]);}
       g.strokeStyle='rgba(239,176,98,0.28)';g.lineWidth=1;g.stroke();}
     for(let k=1;k<SLIDES.length;k++){const rk=G.rad(k),th=this.ang(k);
-      if(k===live3){const Pk=this.pk[k],n=this.lite?2600:Pk.a.length,sz=Math.max(3,Math.min(11,rk*cam.Z*0.026));g.globalCompositeOperation='lighter';
+      if(k===live3){const Pk=this.pk[k],n=this.lite?2600:Pk.a.length,sz=Math.max(2,Math.min(6,rk*cam.Z*0.015));g.globalCompositeOperation='lighter';
         for(let i=0;i<n;i++){const rr=rk*(1+Pk.r[i]),X=rr*Math.sin(Pk.a[i]),Y=rr*Math.cos(Pk.a[i])-rk,q=T3(k,X,Y,rk*Pk.z[i]),dz=Math.max(-1,Math.min(1,q[2]/(rk*0.2)));
-          g.globalAlpha=0.14+0.05*dz;const z2=sz*(1+0.18*dz);g.drawImage(this.sprites[Pk.c[i]],q[0]-z2/2,q[1]-z2/2,z2,z2);}
+          g.globalAlpha=0.17+0.07*dz;const z2=sz*(1+0.18*dz);g.drawImage(this.sprites[Pk.c[i]],q[0]-z2/2,q[1]-z2/2,z2,z2);}
         g.globalCompositeOperation='source-over';
         const pc=P(rk*Math.cos(th),rk*Math.sin(th));slots[k]={x:pc[0],y:pc[1],r:Math.max(24,this.pk[k].sa*rk*cam.Z*0.9),d:0};continue;}
       const B=this.cache[k]||(this.cache[k]=this.bake(k,rk,1,dpr,this.lite?1100:1800));
