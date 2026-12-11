@@ -304,6 +304,7 @@ const X='<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><pat
 const BIG=arr('M10.500 3H15v4.500M15 3l-5 5M7.500 15H3v-4.500M3 15l5-5'),OUTA=arr('M7 4h7v7M14 4L4.500 13.500');
 const hash=location.hash.slice(1),startI=Math.max(0,SLIDES.findIndex(s=>s.f===hash));
 
+const s0ok=C0=>C0.fade>=1;
 class Solar extends Component {
   /* ME is the nucleus. Each field is an electron wave packet orbiting it in its own shell: radius grows as n², and one orbit
      takes n³ units of time, so inner shells go round faster, as in a real (Rydberg) atom. Fields with more work sit higher. */
@@ -314,8 +315,8 @@ class Solar extends Component {
     this.phase0=SLIDES.map((S,k)=>k*2.39);
     /* each packet is a cloud of points: spread along its orbit (angle) and a little across it (radius) */
     let seed=17;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;},gau=()=>{let u=0;while(!u)u=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*rnd());};
-    this.pk=SLIDES.map((S,k)=>{if(!k)return null;const n=4200,a=new Float32Array(n),r=new Float32Array(n),c=new Uint8Array(n),sa=0.30/Math.sqrt(this.shell[k]/10);
-      for(let i=0;i<n;i++){const ga=gau(),gr=gau();a[i]=ga*sa;r[i]=gr*0.07;c[i]=Math.min(6,Math.floor(Math.exp(-(ga*ga+gr*gr)/2)*7.2));}return{a,r,c,sa};});
+    this.pk=SLIDES.map((S,k)=>{if(!k)return null;const n=4200,a=new Float32Array(n),r=new Float32Array(n),z=new Float32Array(n),c=new Uint8Array(n),sa=0.30/Math.sqrt(this.shell[k]/10);
+      for(let i=0;i<n;i++){const ga=gau(),gr=gau(),gz=gau();a[i]=ga*sa;r[i]=gr*0.07;z[i]=gz*0.07;c[i]=Math.min(6,Math.floor(Math.exp(-(ga*ga+gr*gr+gz*gz)/2)*8));}return{a,r,z,c,sa};});
     this.cache=[];this.big=null;this.wake();}
   period(k){return 120*Math.pow(this.shell[k]/13,3);}
   ang(k){return this.phase0[k]+2*Math.PI*this.T/this.period(k);}
@@ -330,19 +331,19 @@ class Solar extends Component {
     return{cv,x0,y1,Z,dw:(x1-x0)*Z,dh:2*y1*Z};}
   /* where the camera sits: the whole atom, or riding along with one packet so it holds still while ME sits below */
   camFor(i,W,H){const G=this.geo(W,H);if(!i)return{ox:W/2,oy:H/2,Z:2.4,tx:0,ty:0,g:0};
-    const rk=G.rad(i),th=this.ang(i),sa=this.pk[i].sa,Z=Math.min((W*0.70)/(2*2.3*sa*rk),(H*0.50)/(rk*0.07*5));
-    return{ox:W/2,oy:H*0.47,Z,tx:rk*Math.cos(th),ty:rk*Math.sin(th),g:-Math.PI/2-th};}
+    const rk=G.rad(i),th=this.ang(i),sa=this.pk[i].sa,Z=Math.min(W*0.62,H*0.56)/(2*2.3*sa*rk);
+    return{ox:W/2,oy:H*0.58,Z,tx:rk*Math.cos(th),ty:rk*Math.sin(th),g:-Math.PI/2-th};}
   sysCam(W,H){return{ox:W/2,oy:H/2,Z:1,tx:0,ty:0,g:0};}
   go(i,sel){const n=SLIDES.length;i=(i+n)%n;const s=this.state,cv=document.querySelector('canvas[data-den]'),W=cv?cv.clientWidth:1000,H=cv?cv.clientHeight:700;
-    this.from=this.cam||this.sysCam(W,H);this.fade=0;this.big=null;
+    this.from=this.cam||this.sysCam(W,H);this.fade=0;this.big=null;this.backK=null;this.yaw=0.55;this.pitch=-0.38;this.y0=this.state.mode==='focus'?this.yawE||0:0;this.p0=this.state.mode==='focus'?this.pitchE||0:0;
     this.setState({i,mode:'focus',sel:sel||null,rail:false});
     if(!sel)setTimeout(()=>{const a=document.activeElement;if(!a||a===document.body||a.closest('[data-nb]')){const b=document.getElementById('backBtn');b&&b.focus({preventScroll:true});}},60);}
-  back(){if(this.state.mode!=='focus')return;const k=this.state.i;this.from=this.cam;this.fade=0;this.setState({mode:'system',sel:null});
+  back(){if(this.state.mode!=='focus')return;const k=this.state.i;this.from=this.cam;this.fade=0;this.backK=k;this.y0=this.yawE||0;this.p0=this.pitchE||0;this.setState({mode:'system',sel:null});
     setTimeout(()=>{const b=document.querySelector('[data-nb="'+k+'"]');b&&b.focus({preventScroll:true});},60);}
   /* the packets keep going round while the page is on screen; drawing them is cheap, one image each */
   spinning(t){return!this.still&&!this.dragging&&!this.state.pop&&this.state.mode==='system'&&!this.paused;}
   /* dragging the atom runs time forward or back */
-  grab(e){if(this.state.mode!=='system'||e.button)return;const v=e.currentTarget,sx=e.clientX,sy=e.clientY,T0=this.T;this.dragging=true;this.moved=false;this.wake();
+  grab(e){if(this.state.mode==='focus'&&s0ok(this))return super.grab(e);if(this.state.mode!=='system'||e.button)return;const v=e.currentTarget,sx=e.clientX,sy=e.clientY,T0=this.T;this.dragging=true;this.moved=false;this.wake();
     const move=ev=>{if(!this.moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)<6)return;if(!this.moved){this.moved=true;v.classList.add('drag');}this.T=T0+(ev.clientX-sx)*0.08;this.dirty=true;};
     const end=()=>{this.dragging=false;this.active=performance.now();this.wake();v.classList.remove('drag');this.off();
       if(this.moved){const stop=ev=>{ev.stopPropagation();ev.preventDefault();};window.addEventListener('click',stop,true);setTimeout(()=>window.removeEventListener('click',stop,true),0);}};
@@ -363,18 +364,34 @@ class Solar extends Component {
     const sysA=sys?e:1-e,focusK=sys?-1:s.i;
     /* the shells, faint */
     const ME=P(0,0);
-    g.lineWidth=1;for(let k=1;k<SLIDES.length;k++){g.beginPath();g.arc(ME[0],ME[1],G.rad(k)*cam.Z,0,2*Math.PI);g.strokeStyle=k===focusK?'rgba(239,176,98,0.35)':'rgba(120,108,140,'+(0.22*Math.max(0.25,sysA)).toFixed(3)+')';g.stroke();}
+    g.lineWidth=1;if(sysA>0.02)for(let k=1;k<SLIDES.length;k++){g.beginPath();g.arc(ME[0],ME[1],G.rad(k)*cam.Z,0,2*Math.PI);g.strokeStyle='rgba(120,108,140,'+(0.22*sysA).toFixed(3)+')';g.stroke();}
     /* the nucleus: tiny, as real nuclei are */
     const nr=Math.min(40,9*Math.sqrt(cam.Z)),ng=g.createRadialGradient(ME[0],ME[1],0,ME[0],ME[1],nr*2.4);ng.addColorStop(0,'rgba(250,236,200,1)');ng.addColorStop(0.18,'rgba(239,176,98,0.55)');ng.addColorStop(1,'rgba(239,176,98,0)');
     g.fillStyle=ng;g.fillRect(ME[0]-nr*2.4,ME[1]-nr*2.4,nr*4.8,nr*4.8);
     /* the packets: each baked once, then rotated into place */
     const slots=[{x:ME[0],y:ME[1],r:Math.max(22,nr),d:0}];
-    for(let k=1;k<SLIDES.length;k++){const rk=G.rad(k),th=this.ang(k),hero=k===focusK&&cam.Z>1.6;
-      let B;if(hero){if(!this.big||this.big.k!==k||Math.abs(this.big.b.Z-goal.Z)>1e-6)this.big={k,b:this.bake(k,rk,goal.Z,dpr,4200)};B=this.big.b;}
-      else{B=this.cache[k]||(this.cache[k]=this.bake(k,rk,1,dpr,this.lite?1100:1800));}
+    /* how far the opened packet is turned: eased in on the way in, eased flat on the way out */
+    const live3=sys?(this.backK!=null&&u<1?this.backK:-1):s.i>0?s.i:-1;
+    const yE=sys?(this.y0||0)*(1-e):(this.y0||0)+((this.yaw||0)-(this.y0||0))*e,pE=sys?(this.p0||0)*(1-e):(this.p0||0)+((this.pitch||0)-(this.p0||0))*e;
+    this.yawE=yE;this.pitchE=pE;if(sys&&u>=1)this.backK=null;
+    const cy3=Math.cos(yE),sy3=Math.sin(yE),cp3=Math.cos(pE),sp3=Math.sin(pE);
+    /* a point given along the orbit (X), outward from ME (Y) and out of the orbit's plane (Z), turned and placed in the picture */
+    const T3=(k,X,Y,Z)=>{const th=this.ang(k),rk=G.rad(k),X1=X*cy3+Z*sy3,Z1=-X*sy3+Z*cy3,Y1=Y*cp3-Z1*sp3,Z2=Y*sp3+Z1*cp3,cx0=rk*Math.cos(th),cy0=rk*Math.sin(th),tx=-Math.sin(th),ty=Math.cos(th),rx=Math.cos(th),ry=Math.sin(th);
+      const q=P(cx0+X1*tx+Y1*rx,cy0+X1*ty+Y1*ry);return[q[0],q[1],Z2];};
+    this.T3=T3;
+    if(live3>0){/* the orbit and ME, turned with the packet, so you can see where you are */
+      const rk=G.rad(live3);g.beginPath();for(let j=0;j<=160;j++){const f=(j/160-0.5)*2*Math.PI,q=T3(live3,rk*Math.sin(f),rk*Math.cos(f)-rk,0);j?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]);}
+      g.strokeStyle='rgba(239,176,98,0.28)';g.lineWidth=1;g.stroke();}
+    for(let k=1;k<SLIDES.length;k++){const rk=G.rad(k),th=this.ang(k);
+      if(k===live3){const Pk=this.pk[k],n=this.lite?2600:Pk.a.length,sz=Math.max(2.2,Math.min(8,rk*cam.Z*0.02));g.globalCompositeOperation='lighter';
+        for(let i=0;i<n;i++){const rr=rk*(1+Pk.r[i]),X=rr*Math.sin(Pk.a[i]),Y=rr*Math.cos(Pk.a[i])-rk,q=T3(k,X,Y,rk*Pk.z[i]),dz=Math.max(-1,Math.min(1,q[2]/(rk*0.2)));
+          g.globalAlpha=0.30+0.10*dz;const z2=sz*(1+0.18*dz);g.drawImage(this.sprites[Pk.c[i]],q[0]-z2/2,q[1]-z2/2,z2,z2);}
+        g.globalCompositeOperation='source-over';
+        const pc=P(rk*Math.cos(th),rk*Math.sin(th));slots[k]={x:pc[0],y:pc[1],r:Math.max(24,this.pk[k].sa*rk*cam.Z*0.9),d:0};continue;}
+      const B=this.cache[k]||(this.cache[k]=this.bake(k,rk,1,dpr,this.lite?1100:1800));
       const sc=cam.Z/B.Z,c=P(0,0);
-      g.save();g.translate(c[0],c[1]);g.rotate(th+cam.g);g.scale(sc,sc);g.globalAlpha=k===focusK?1:Math.max(0.12,sysA);
-      g.drawImage(B.cv,B.x0*B.Z,-B.y1*B.Z,B.dw,B.dh);g.restore();
+      g.save();g.translate(c[0],c[1]);g.rotate(th+cam.g);g.scale(sc,sc);g.globalAlpha=sys?Math.max(0.12,sysA):Math.max(0,0.25*(1-e));
+      if(g.globalAlpha>0.01)g.drawImage(B.cv,B.x0*B.Z,-B.y1*B.Z,B.dw,B.dh);g.restore();
       const pc=P(rk*Math.cos(th),rk*Math.sin(th));slots[k]={x:pc[0],y:pc[1],r:Math.max(24,this.pk[k].sa*rk*cam.Z*0.9),d:0};}
     g.globalAlpha=1;this.slots=slots;
     /* the buttons follow their packets */
@@ -385,15 +402,16 @@ class Solar extends Component {
     const S=SLIDES[s.i],els=[...document.querySelectorAll('[data-e3]')],pos=[];
     els.forEach(el=>{const j=+el.getAttribute('data-e3'),it=S&&S.items[j];if(!it||sys){pos.push(null);return;}
       let x,y;if(!s.i){const q=P(0,0);x=q[0]+90;y=q[1]-40;}
-      else{const n=S.items.length,rows=n>3?2:1,cols=Math.ceil(n/rows),col=j%cols,row=Math.floor(j/cols),sa=this.pk[s.i].sa,rk=G.rad(s.i),th=this.ang(s.i);
-        const a=th+(cols>1?(col/(cols-1)-0.5):0)*2*1.7*sa,rr=rk*(1+(rows>1?(row?-0.05:0.05):0)+(col%2?0.012:-0.012)),q=P(rr*Math.cos(a),rr*Math.sin(a));x=q[0];y=q[1];}
-      pos.push({x,y,w:Math.min(190,40+7.2*(it.n||'').length)});});
+      else{const n=S.items.length,rows=n>3?2:1,cols=Math.ceil(n/rows),col=j%cols,row=Math.floor(j/cols),sa=this.pk[s.i].sa,rk=G.rad(s.i);
+        const a=(cols>1?(col/(cols-1)-0.5):0)*2*1.7*sa,rr=rk*(1+(rows>1?(row?-0.05:0.05):0)+(col%2?0.012:-0.012)),zz=rk*0.06*((j%3)-1);
+        const q=T3(s.i,rr*Math.sin(a),rr*Math.cos(a)-rk,zz);x=q[0];y=q[1];var dz=q[2];}
+      pos.push({x,y,z:typeof dz==='number'?dz:0,w:Math.min(190,40+7.2*(it.n||'').length)});});
     const live=pos.filter(Boolean);
     for(let pass=0;pass<8;pass++)for(let a=0;a<live.length;a++)for(let b=a+1;b<live.length;b++){const P1=live[a],P2=live[b];
       const ox=Math.min(P1.x+P1.w,P2.x+P2.w)-Math.max(P1.x-22,P2.x-22),dy=P2.y-P1.y,oy=38-Math.abs(dy);
       if(ox>0&&oy>0){const m=oy/2+0.5,sgn=dy>=0?1:-1;P1.y-=m*sgn;P2.y+=m*sgn;}}
     els.forEach((el,j)=>{const Q=pos[j];if(!Q){el.style.opacity='0';el.style.pointerEvents='none';return;}
-      el.style.transform='translate('+(Q.x-22).toFixed(1)+'px,'+(Q.y-22).toFixed(1)+'px)';el.style.zIndex='8';el.style.opacity=String(e);el.style.pointerEvents=e>0.5?'auto':'none';});}
+      el.style.transform='translate('+(Q.x-22).toFixed(1)+'px,'+(Q.y-22).toFixed(1)+'px)';el.style.zIndex=String(8+Math.round(Q.z/10));el.style.opacity=String(e*(Q.z<-20?0.7:1));el.style.pointerEvents=e>0.5?'auto':'none';});}
   renderVals(){const v=super.renderVals(),s=this.state,sys=s.mode==='system';
     v.mode=s.mode;v.back=()=>this.back();
     v.nucs=SLIDES.map((S,k)=>({k,n:S.n,hyb:S.hyb,tap:()=>this.go(k),enter:()=>{this.paused=true;this.nucOf=k;this.dirty=true;this.wake();},leave:()=>{this.paused=false;this.nucOf=null;this.wake();}}));
@@ -458,7 +476,7 @@ render=function(){
   const want=v.mode==='focus'?'#'+SLIDES[C.state.i].f:'';if(location.hash!==want){try{history.replaceState(null,'',want||location.pathname+location.search);}catch(e){}}
   $('cv').setAttribute('aria-label',v.cur.aria);
   const sys=v.mode==='system';$('stage').parentElement.classList.toggle('sys',sys);$('stage').parentElement.classList.toggle('focus',!sys);
-  $('hint').textContent=sys?'Click one to open it. Drag sideways to run time forward or back.':'Click the empty space to go back.';
+  $('hint').textContent=sys?'Click one to open it. Drag sideways to run time forward or back.':'Drag to turn it in 3D. Click the empty space to go back.';
   const nb=$('nbs');if(nb.childElementCount===v.nucs.length){v.nucs.forEach(n=>{const el=nb.querySelector('[data-nb="'+n.k+'"]');el.dataset.a=on(n.tap);el.dataset.en=on(n.enter);el.dataset.lv=on(n.leave);});}
   else{$('nbs').innerHTML=v.nucs.map(n=>'<button type="button" class="nb'+(n.k?'':' core')+'" data-nb="'+n.k+'" data-k="nb:'+n.k+'" aria-label="Open '+esc(n.n)+'" data-a="'+on(n.tap)+'" data-en="'+on(n.enter)+'" data-lv="'+on(n.leave)+'" style="opacity: 0"><span>'+(n.k?esc(n.n):'ME')+'</span></button>').join('');}
   /* update the activity buttons in place when only hover or selection changed, so a click is never lost */
