@@ -324,7 +324,7 @@ class Solar extends Component {
   period(k){return 120*Math.pow(this.shell[k]/13,3);}
   ang(k){return this.phase0[k]+2*Math.PI*this.T/this.period(k);}
   /* geometry of the system view, in px, for the current canvas size */
-  geo(W,H){const tall=H>W*1.1,Rout=tall?W*0.39:Math.min(H*0.46,W*0.42);return{Rout,rad:k=>Rout*Math.pow(this.shell[k]/13,2)};}
+  geo(W,H){const tall=H>W*1.1,Rout=tall?W*0.36:Math.min(H*0.38,W*0.38);return{Rout,rad:k=>Rout*Math.pow(this.shell[k]/13,2)};}
   /* draws one packet, centred on the +x axis at its shell radius, into its own canvas; it is then just rotated about ME */
   bake(k,rk,Z,dpr,many){const P=this.pk[k],ext=Math.min(Math.PI*0.9,P.sa*3.2),x0=rk*Math.cos(ext)*(1-0.3),x1=rk*1.3,y1=rk*Math.sin(ext)+rk*0.3,
       w=Math.ceil((x1-x0)*Z*dpr),h=Math.ceil(2*y1*Z*dpr),cv=document.createElement('canvas');cv.width=Math.min(4096,w);cv.height=Math.min(4096,h);
