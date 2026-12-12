@@ -220,6 +220,11 @@ function popVals(self,group,fieldName){
 }
 function popOpen(self,pop){self.popFrom=document.activeElement;self.setState({pop});setTimeout(()=>{const e=document.querySelector('[data-pop]');if(e)e.focus({preventScroll:true});},40);}
 
+/* clouds holding many pieces of work: push their points further out along the lobes so the labels have room */
+SLIDES.forEach(S=>{const n=S.items.length;if(S.f==='me'||n<5)return;
+ /* spread the points evenly over a ball the size of the cloud (a Fibonacci sphere), so no two labels start on top of each other */
+ const R=S.items.reduce((t,it)=>t+Math.hypot(...it.p),0)/n*1.25;
+ S.items.forEach((it,j)=>{const y=1-2*(j+0.5)/n,r=Math.sqrt(1-y*y),a=j*2.39996+0.7;it.p=[Math.cos(a)*r*R*0.7,y*R,Math.sin(a)*r*R];});});
 {const me=SLIDES.find(x=>x.f==='me'),AB={clinical:'Cw',computation:'Co',research:'Hr',leading:'Le',pubs:'Pt',teaching:'Te',projects:'Pr'};
  ORDER.forEach((f,j)=>{const a=(j+0.5)/ORDER.length*2*Math.PI,b=Math.sin(3*a)*0.9;me.items.push({id:'go-'+f,s:AB[f],n:FN[f],y:'',go:f,p:[Math.sin(b)*0.6,Math.cos(a)*4.3,Math.sin(a)*4.3]});});}
 const BY={},AT={};SLIDES.forEach((S,i)=>S.items.forEach(e=>{BY[e.id]={...e,f:S.f};AT[e.id]=i;}));
