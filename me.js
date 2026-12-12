@@ -8,6 +8,13 @@ window.ABOUT_ME = {
     ["Studying", "B.S. in Public-Global Health and B.S. in Biochemistry, minors in Statistics and Applied Mathematics"],
     ["Where", "University of Washington, Class of 2028"]
   ],
+  /* Links shown on the About me page. Same-site pages open in this tab. */
+  links: [
+    {t: "Work Showcase", p: "Three areas of my work, each with examples and the artifacts behind them", u: "showcase.html"},
+    {t: "Simple view", p: "My whole portfolio on one plain, easy-to-read page", u: "simple.html"},
+    {t: "CV", p: "My resume as a PDF, updated December 2026", u: "Karthikeya_Kusuma_CV.pdf"},
+    {t: "Acknowledgements and copyright", p: "The people who helped me, how I used AI, and copyright", u: "acknowledgements.html"}
+  ],
   sections: [
     {
       h: "Philosophy",
