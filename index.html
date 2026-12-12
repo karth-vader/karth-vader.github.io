@@ -180,7 +180,7 @@ h1,h2,h3,.bar .me{font-weight:600!important;letter-spacing:-.015em}
 </div>
 <noscript><p style="position: fixed; inset: auto 16px 16px; margin: 0; padding: 14px 16px; background: #fffdf9; color: #1f1d1a; border-radius: 10px">This page needs JavaScript to show my work. You can still read <a href="Karthikeya_Kusuma_CV.pdf">my CV</a> or go back to the <a href="index.html">home page</a>.</p></noscript>
 <div id="popwrap"></div>
-<script src="me.js?v=2"></script>
+<script src="me.js?v=3"></script>
 <script>
 {
 /* A tiny stand-in for the design tool's component base: setState redraws the page. */
@@ -210,7 +210,7 @@ function popVals(self,group,fieldName){
       else if(e.key==='Tab'){const box=e.currentTarget.querySelector('.viewer')||e.currentTarget,f=[...box.querySelectorAll('button,a[href]')].filter(x=>x.offsetParent);if(!f.length)return;const a=document.activeElement;if(e.shiftKey&&(a===f[0]||a===e.currentTarget)){e.preventDefault();f[f.length-1].focus();}else if(!e.shiftKey&&a===f[f.length-1]){e.preventDefault();f[0].focus();}}},
     view:{},viewing:false,facts:[],shots:[],arts:[],paras:[],li:[]};
   if(s.about){const A=window.ABOUT_ME||{},sec=(A.sections||[]).map(x=>({h:x.h||'',q:x.quote||'',p:(x.p||[]).filter(Boolean),li:(x.li||[]).filter(Boolean)})).filter(x=>x.q||x.p.length||x.li.length);
-    return{...base,isWork:true,isGroup:false,isAbout:true,t:A.title||'About me',many:false,up:false,facts:(A.facts||[]).filter(x=>x&&x[1]).map(([k,v])=>({k,v})),hasStrip:false,shots:[],hasArts:!!(A.links&&A.links.length),arts:(A.links||[]).map(x=>({...x,same:true})),hasH:false,paras:[],hasLi:false,li:[],hasRel:false,rows:[],secs:sec,viewing:false,view:{}};}
+    return{...base,isWork:true,isGroup:false,isAbout:true,t:A.title||'About me',many:false,up:false,facts:(A.facts||[]).filter(x=>x&&x[1]).map(([k,v])=>({k,v})),hasStrip:false,shots:[],hasArts:false,arts:[],hasH:false,paras:[],hasLi:false,li:[],hasRel:false,rows:[],secs:sec,viewing:false,view:{}};}
   if(!p)return{...base,many:false,up:false,isWork:false,isGroup:true,t:G.n,b:G.b,rows:G.ids.map(row)};
   return{...base,isWork:true,isGroup:false,t:p.t,many:n>1&&i>=0,place:(i+1)+' of '+n+' in '+G.s,prev:step(-1),next:step(1),up:n>1,upLabel:'See all '+n+' in '+G.s,goUp:()=>{set({w:null,img:null});top();},
     facts:[['Role',p.role],['Where',p.org],['Built with',p.kit],['When',p.d],['Field',fieldName(s.w)]].filter(x=>x[1]).map(([k,v])=>({k,v})),
@@ -220,6 +220,8 @@ function popVals(self,group,fieldName){
 }
 function popOpen(self,pop){self.popFrom=document.activeElement;self.setState({pop});setTimeout(()=>{const e=document.querySelector('[data-pop]');if(e)e.focus({preventScroll:true});},40);}
 
+{const me=SLIDES.find(x=>x.f==='me'),AB={clinical:'Cw',computation:'Co',research:'Hr',leading:'Le',pubs:'Pt',teaching:'Te',projects:'Pr'};
+ ORDER.forEach((f,j)=>{const a=(j+0.5)/ORDER.length*2*Math.PI,b=Math.sin(3*a)*0.9;me.items.push({id:'go-'+f,s:AB[f],n:FN[f],y:'',go:f,p:[Math.sin(b)*0.9,Math.cos(a)*2.7,Math.sin(a)*2.7]});});}
 const BY={},AT={};SLIDES.forEach((S,i)=>S.items.forEach(e=>{BY[e.id]={...e,f:S.f};AT[e.id]=i;}));
 const RADIO='act-werc-and-l-i-radio-script-internship-sep-2025';
 class Component extends DCLogic {
@@ -426,7 +428,7 @@ class Solar extends Component {
     v.wheel=()=>{};
     /* one click opens an activity's full page, from the cloud or from the list */
     const S=SLIDES[s.i],openIt=(k,id)=>popOpen(this,id==='about-me'?{g:'me',about:true,full:false,img:null}:{g:SLIDES[k].f,w:id,full:false,img:null});
-    v.items=v.items.map(it=>({...it,tap:()=>{if(it.id!=='about-me')this.setState({sel:it.id});openIt(s.i,it.id);}}));
+    v.items=v.items.map(it=>({...it,aria:it.go?'Go to '+it.n:it.aria,tap:it.go?()=>this.go(SLIDES.findIndex(x=>x.f===it.go)):()=>{if(it.id!=='about-me')this.setState({sel:it.id});openIt(s.i,it.id);}}));
     v.groups.forEach(g=>g.items.forEach(it=>{const k=AT[it.id];it.tap=()=>{this.go(k,it.id);openIt(k,it.id);};}));
     v.hasCall=false;
     return v;}
@@ -474,7 +476,7 @@ render=function(){
   $('list').innerHTML=(v.none?'<p style="margin: 8px; font-size: 14px; color: #5f5a51">Nothing matches that.</p>':'')+v.groups.map(g=>'<div style="margin-bottom: 8px"><button type="button" class="row" data-k="g:'+esc(g.n)+'" aria-pressed="'+g.on+'" data-a="'+on(g.tap)+'" style="min-height: 34px; background: '+g.bg+'"><span style="flex: none; width: 12px; height: 12px; border-radius: 50%; background: '+g.col+'"></span><span style="font-size: 15px; font-weight: 600; color: '+g.ink+'">'+esc(g.n)+'</span><span class="how">'+esc(g.how)+'</span></button>'
     +g.items.map(it=>'<button type="button" class="row" data-k="it:'+esc(it.id)+'" aria-pressed="'+it.on+'" data-a="'+on(it.tap)+'" data-en="'+on(it.enter)+'" data-lv="'+on(it.leave)+'" style="min-height: 28px; background: '+it.bg+'"><span style="flex: none; width: 24px; font-size: 12px; font-weight: 700; color: '+g.ink+'">'+esc(it.s)+'</span><span style="font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">'+esc(it.n)+'</span><span class="how">'+esc(it.y)+'</span></button>').join('')+'</div>').join('');
   $('top').innerHTML='<div style="font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #b9b2c6">'+esc(v.place)+'</div><h2 aria-live="polite" style="margin: 4px 0 0; font-family:system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif; font-weight: 400; font-size: 36px; line-height: 1.1">'+esc(v.cur.n)+'</h2><p style="margin: 6px 0 0; font-size: 15px; color: #b9b2c6">'+esc(v.cur.sub)+'</p><p style="margin: 8px 0 0; max-width: 64ch; font-size: 15px; line-height: 1.5; color: #d9d3e3">'+esc(v.cur.b)+'</p>';
-  if(v.isMe)$('top').insertAdjacentHTML('beforeend','<p style="margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px"><a href="Karthikeya_Kusuma_CV.pdf" target="_blank" rel="noopener" style="color: #efb062">My CV (PDF)</a><button type="button" data-a="'+on(()=>popOpen(C,{g:'me',about:true,full:false,img:null}))+'" style="padding: 0; border: 0; background: none; color: #efb062; font: inherit; text-decoration: underline; cursor: pointer">About me</button><a href="showcase.html" style="color: #efb062">Work Showcase</a><a href="simple.html" style="color: #efb062">Simple view</a><a href="acknowledgements.html" style="color: #efb062">Acknowledgements</a><a href="mailto:karth@uw.edu" style="color: #efb062">karth@uw.edu</a></p>');
+  if(v.isMe)$('top').insertAdjacentHTML('beforeend','<p style="margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px"><a href="Karthikeya_Kusuma_CV.pdf" target="_blank" rel="noopener" style="color: #efb062">My CV (PDF)</a><button type="button" data-a="'+on(()=>popOpen(C,{g:'me',about:true,full:false,img:null}))+'" style="padding: 0; border: 0; background: none; color: #efb062; font: inherit; text-decoration: underline; cursor: pointer">About me</button><a href="mailto:karth@uw.edu" style="color: #efb062">karth@uw.edu</a></p>');
   const want=v.mode==='focus'?'#'+SLIDES[C.state.i].f:'';if(location.hash!==want){try{history.replaceState(null,'',want||location.pathname+location.search);}catch(e){}}
   $('cv').setAttribute('aria-label',v.cur.aria);
   const sys=v.mode==='system';$('stage').parentElement.classList.toggle('sys',sys);$('stage').parentElement.classList.toggle('focus',!sys);
