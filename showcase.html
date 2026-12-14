@@ -165,6 +165,8 @@ nav{flex-wrap:wrap}
 h1,h2,h3,.bar .me{font-weight:600!important;letter-spacing:-.015em}
 .tabs{display:grid!important;grid-template-columns:repeat(3,1fr);gap:0 24px}.tabs button{margin:0!important;text-align:left;line-height:1.35;align-self:stretch}
 @media(max-width:640px){.tabs{grid-template-columns:1fr}}
+/* phones: every page link visible (no hidden sideways scroll), bigger tap targets */
+@media (max-width:760px){.bar{position:static}nav[aria-label="Site"]{flex-wrap:wrap!important;overflow:visible!important;gap:0 18px!important}nav[aria-label="Site"] a{display:inline-flex;align-items:center;min-height:38px;padding:6px 0 4px}.bar .me{white-space:nowrap}}
 </style>
 </head>
 <body>

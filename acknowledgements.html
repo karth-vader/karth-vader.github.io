@@ -154,6 +154,8 @@ figure.ackfig{float:right;width:220px;margin:4px 0 16px 28px}
 @media (max-width:640px){figure.ackfig{float:none;width:200px;margin:12px 0}}
 
 h1,h2,h3,.bar .me{font-weight:600!important;letter-spacing:-.015em}
+/* phones: every page link visible (no hidden sideways scroll), bigger tap targets */
+@media (max-width:760px){.bar{position:static}nav[aria-label="Site"]{flex-wrap:wrap!important;overflow:visible!important;gap:0 18px!important}nav[aria-label="Site"] a{display:inline-flex;align-items:center;min-height:38px;padding:6px 0 4px}.bar .me{white-space:nowrap}}
 </style>
 </head>
 <body>

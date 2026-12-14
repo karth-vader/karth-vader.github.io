@@ -55,7 +55,7 @@ nav.site a.on{color:#1f1d1a;text-decoration:underline;text-decoration-color:#1f1
 @media(max-width:760px){.top{flex-wrap:wrap;gap:6px 10px}.vr{display:none}nav.site{width:100%;margin:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0 16px}nav.site a{display:inline-flex;align-items:center;min-height:36px}.wrap{padding:0 16px}}
 .capp{height:100vh;height:100dvh}
 .railx{display:none}
-@media(max-width:760px){.crail.up .railx{display:inline-flex}.ltop .phone{display:inline-flex}.crail.up{z-index:30;isolation:isolate}body.listup #nbs{visibility:hidden}}
+@media(max-width:760px){.crail.up .railx{display:inline-flex}.ltop .phone{display:inline-flex}.crail.up{z-index:30;isolation:isolate}body.listup #nbs{visibility:hidden}body.listup .lab{visibility:hidden}}
 
 .veil{position:fixed;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:0;background:rgba(31,29,26,.46);z-index:40;cursor:zoom-out;animation:fade .2s}
 .pop{position:fixed;z-index:41;left:50%;top:40px;max-height:calc(100% - 80px);width:min(940px,calc(100% - 64px));transform:translateX(-50%);display:flex;flex-direction:column;background:#fffdf9;border-radius:14px;box-shadow:0 30px 80px rgba(40,28,10,.34);overflow:hidden;animation:rise .32s cubic-bezier(.16,1,.3,1);user-select:text;-webkit-user-select:text}
@@ -139,6 +139,10 @@ html,body{overflow-x:clip}
 @media(max-width:760px){.nb span{font-size:11px;padding:1px 5px}.nb.core span{font-size:15px}}
 .loading{position:absolute;inset:0;display:grid;place-items:center;color:#8f879c;font-size:14px;pointer-events:none}
 h1,h2,h3,.bar .me{font-weight:600!important;letter-spacing:-.015em}
+/* phones: every page link visible (no hidden sideways scroll), bigger tap targets */
+@media(max-width:760px){nav.site{flex-wrap:wrap!important;overflow:visible!important;gap:0 18px!important}nav.site a{min-height:40px}.soc a{width:40px;height:40px}
+.clist .row{min-height:48px!important}.rkey{display:block}}
+.rkey{display:none;margin:8px 0 0;font-size:13px;line-height:1.45;color:#5f5a51}
 </style>
 </head>
 <body>
@@ -154,7 +158,7 @@ h1,h2,h3,.bar .me{font-weight:600!important;letter-spacing:-.015em}
 <img src="img/headshot.jpg" alt="Karthikeya Kusuma" width="120" height="134" style="display: block; width: 120px; height: 134px; object-fit: cover; border: 1px solid #e4dfd3; border-radius: 6px">
 <p style="margin: 12px 0 0; font-size: 17px; line-height: 1.3; color: #1f1d1a">Karthikeya Kusuma <span style="font-size: 14px; color: #5f5a51">(he/him)</span></p><p style="margin: 3px 0 0; font-size: 13px; line-height: 1.4; color: #5f5a51">B.S. Public-Global Health and B.S. Biochemistry, University of Washington, Class of 2028</p>
 <p style="margin: 8px 0 0; font-size: 14px"><button type="button" id="aboutBtn" style="padding: 0; border: 0; background: none; color: #9c4a2f; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">Read about me</button></p>
-<p style="margin: 10px 0 0; font-size: 14px; line-height: 1.45; color: #5f5a51">Pick anything here, or click a cloud.</p>
+<p style="margin: 10px 0 0; font-size: 14px; line-height: 1.45; color: #5f5a51">Pick anything below, or choose a cloud.</p><p class="rkey" style="display: block">Each area has its own color dot. The two letters beside an item are its short label, the same one shown on its bubble in the cloud.</p>
 <label style="display: block; margin-top: 12px"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">Find</span><input id="find" type="search" placeholder="Find a job, project or paper" style="width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid #cbc3b0; border-radius: 8px; background: #fffdf9; font: inherit; font-size: 16px; color: #1f1d1a"></label>
 </div>
 <div class="clist" id="list"></div>
@@ -182,6 +186,7 @@ h1,h2,h3,.bar .me{font-weight:600!important;letter-spacing:-.015em}
 <noscript><p style="position: fixed; inset: auto 16px 16px; margin: 0; padding: 14px 16px; background: #fffdf9; color: #1f1d1a; border-radius: 10px">This page needs JavaScript to show my work. You can still read <a href="Karthikeya_Kusuma_CV.pdf">my CV</a> or go back to the <a href="index.html">home page</a>.</p></noscript>
 <div id="popwrap"></div>
 <script src="me.js?v=4"></script>
+<script>var TOUCH=window.matchMedia&&matchMedia("(hover: none)").matches;</script>
 <script>
 {
 /* A tiny stand-in for the design tool's component base: setState redraws the page. */
@@ -253,7 +258,7 @@ class Component extends DCLogic {
   componentWillUnmount(){cancelAnimationFrame(this.raf);this.raf=0;this.off&&this.off();this.io&&this.io.disconnect();document.removeEventListener('visibilitychange',this.onVis);window.removeEventListener('resize',this.onRes);}
   wake(){this.dirty=true;if(!this.raf)this.raf=requestAnimationFrame(this.tick);}
   spinning(t){return!this.still&&!this.paused&&!this.dragging&&!this.state.pop&&t-this.active<20000;}
-  tick(t){this.raf=0;if(!this.vis||document.hidden)return;
+  tick(t){this.raf=0;if(!this.vis||document.hidden||document.body.classList.contains('listup'))return;
     const spin=this.spinning(t),busy=this.dragging||this.fade<1||this.dirty;
     if(!spin&&!busy){this.last=0;return;}
     if(!busy&&t-this.lastDraw<33){this.raf=requestAnimationFrame(this.tick);return;}
@@ -314,7 +319,7 @@ const BIG=arr('M10.500 3H15v4.500M15 3l-5 5M7.500 15H3v-4.500M3 15l5-5'),OUTA=ar
 const hash=location.hash.slice(1),startI=Math.max(0,SLIDES.findIndex(s=>s.f===hash));
 
 class Solar extends Component {
-  constructor(p){super(p);this.state.mode='system';this.state.sel=null;this.orbit=0.35;this.slots=[];this.fade=1;}
+  constructor(p){super(p);this.state.mode='system';this.state.sel=null;this.orbit=0.35;this.slots=[];this.fade=1;if(window.innerWidth<760&&!/[?&]hq/.test(location.search))this.q=1;}
   componentDidMount(){super.componentDidMount();
     this.resub();
     this.glows=PAL.map(c=>{const s=document.createElement('canvas');s.width=s.height=64;const g=s.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);
@@ -428,7 +433,7 @@ class Solar extends Component {
     v.nucs=SLIDES.map((S,k)=>({k,n:S.n,hyb:S.hyb,tap:()=>this.go(k),enter:()=>{this.paused=true;this.nucOf=k;this.dirty=true;this.wake();},leave:()=>{this.paused=false;this.nucOf=null;this.wake();}}));
     v.isMe=!sys&&s.i===0;
     if(v.isMe){v.place='About';v.cur={n:'Karthikeya Kusuma (he/him)',hyb:'',sub:'B.S. in Public-Global Health and B.S. in Biochemistry, University of Washington, Class of 2028. Minors in Statistics and Applied Mathematics.',b:'Learn it deeply, explain it simply, ask who is missing.',aria:'The center: me'};}
-    if(sys){v.place='';v.cur={n:'My portfolio',hyb:'',sub:'I am the nucleus in the middle. Each glowing cloud around me is a hybridized orbital, and each one holds a different part of my work.',b:'Click on any one to get a glimpse into my professional life!',aria:'My portfolio'};
+    if(sys){v.place='';v.cur={n:'My portfolio',hyb:'',sub:'I am the nucleus in the middle. Each glowing cloud around me is a hybridized orbital, and each one holds a different part of my work.',b:(TOUCH?'Tap':'Click')+' on any one to get a glimpse into my professional life!',aria:'My portfolio'};
       v.items=[];v.hasCall=false;v.groups.forEach(g=>g.on=false);}
     v.keys=e=>{if(sys&&(e.key==='ArrowRight'||e.key==='ArrowLeft')&&!(e.target&&e.target.matches&&e.target.matches('input'))){e.preventDefault();this.ov=(e.key==='ArrowRight'?1:-1)*0.006;this.active=performance.now();this.wake();return;}if(e.key==='Escape'){if(s.sel)this.setState({sel:null});else this.back();}else if(!sys&&e.key==='ArrowRight'){e.preventDefault();this.go(s.i+1);}else if(!sys&&e.key==='ArrowLeft'){e.preventDefault();this.go(s.i-1);}};
     v.wheel=()=>{};
@@ -487,7 +492,7 @@ render=function(){
   const want=v.mode==='focus'?'#'+SLIDES[C.state.i].f:'';if(location.hash!==want){try{history.replaceState(null,'',want||location.pathname+location.search);}catch(e){}}
   $('cv').setAttribute('aria-label',v.cur.aria);
   const sys=v.mode==='system';$('stage').parentElement.classList.toggle('sys',sys);$('stage').parentElement.classList.toggle('focus',!sys);
-  $('hint').textContent=sys?'Click an area to open it. Drag to spin.':'Drag to turn it. Click the empty space to go back.';
+  $('hint').textContent=TOUCH?(sys?'Tap an area to open it. Drag to spin.':'Drag to turn it. Tap Back or the empty space to go back.'):(sys?'Click an area to open it. Drag to spin.':'Drag to turn it. Click the empty space to go back.');
   const nb=$('nbs');if(nb.childElementCount===v.nucs.length){v.nucs.forEach(n=>{const el=nb.querySelector('[data-nb="'+n.k+'"]');el.dataset.a=on(n.tap);el.dataset.en=on(n.enter);el.dataset.lv=on(n.leave);});}
   else{$('nbs').innerHTML=v.nucs.map(n=>'<button type="button" class="nb'+(n.k?'':' core')+'" data-nb="'+n.k+'" data-k="nb:'+n.k+'" aria-label="Open '+esc(n.n)+'" data-a="'+on(n.tap)+'" data-en="'+on(n.enter)+'" data-lv="'+on(n.leave)+'" style="opacity: 0"><span>'+(n.k?esc(n.n):'ME')+'</span></button>').join('');}
   /* update the activity buttons in place when only hover or selection changed, so a click is never lost */
@@ -525,7 +530,7 @@ $('orb').addEventListener('pointerdown',e=>C.grab(Object.assign(e,{})));
       if(n&&sum/n>5)return;}catch(err){}}
   C.back();});}
 $('find').addEventListener('input',e=>C.setState({q:e.target.value}));
-const sync=()=>document.body.classList.toggle('listup',$('rail').classList.contains('up'));$('railBtn').addEventListener('click',()=>{V.railUp();setTimeout(sync)});$('railX').addEventListener('click',()=>{V.railUp();setTimeout(sync)});new MutationObserver(sync).observe($('rail'),{attributes:true,attributeFilter:['class']});
+const sync=()=>{const up=$('rail').classList.contains('up'),was=document.body.classList.contains('listup');document.body.classList.toggle('listup',up);if(was&&!up)document.dispatchEvent(new Event('visibilitychange'));};$('railBtn').addEventListener('click',()=>{V.railUp();setTimeout(sync)});$('railX').addEventListener('click',()=>{V.railUp();setTimeout(sync)});new MutationObserver(sync).observe($('rail'),{attributes:true,attributeFilter:['class']});
 $('backBtn').addEventListener('click',()=>V.back());
 $('prevA').addEventListener('click',()=>V.prev());$('nextA').addEventListener('click',()=>V.next());
 render();
