@@ -223,6 +223,21 @@ footer p{margin:0 0 4px}
 .cite{margin:6px 0 4px;color:var(--muted);font-size:.86rem;line-height:1.5;max-width:72ch}
 .cite b{color:var(--ink);font-weight:600}
 h1,h2,h3,.bar .me{font-weight:600!important;letter-spacing:-.015em}
+/* paper tags: plain words instead of bare dots */
+.ptag{display:inline-block;margin-left:8px;padding:1px 8px;border:1px solid var(--line);border-radius:999px;font-size:.76rem;font-weight:400;line-height:1.5;color:var(--muted);vertical-align:2px;white-space:nowrap}
+.ptag.done{border-color:#b9b09b;color:var(--ink)}
+.bar{background:var(--bg)}
+/* phones: only the section tabs stay pinned; every page link visible; tabs hint that they scroll */
+@media (max-width:760px){
+.bar{top:calc(-1 * var(--hide, 0px))}
+nav.site{flex-wrap:wrap;gap:0 18px;padding:0 0 4px}
+nav.site a{display:inline-flex;align-items:center;min-height:40px}
+
+nav[aria-label="Experience"] ul{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:40px}
+nav[aria-label="Experience"] a{padding:12px 8px 10px;min-height:44px}
+.item[id]{scroll-margin-top:70px}
+.t .ptag{display:table;margin:6px 0 2px}
+}
 </style>
 </head>
 <body>
@@ -277,13 +292,13 @@ h1,h2,h3,.bar .me{font-weight:600!important;letter-spacing:-.015em}
 
 <main id="p-computation" class="page" data-title="Computation and ML">
   <h2 class="pt c-b"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></i>Computation and ML</h2>
-  <p class="key"><span class="mk">&#9679;</span> Resulted in a published or accepted paper &nbsp;&nbsp; <span class="mk">&#9675;</span> Paper in preparation &nbsp;&nbsp; No symbol: no paper yet. Click an underlined title to see its paper in <a href="#/publications">Publications</a>.</p>
+  <p class="key">A tag next to a title shows whether that work has led to a paper. Underlined titles open the paper in <a href="#/publications">Publications</a>.</p>
   <div id="s-computation"></div>
 </main>
 
 <main id="p-research" class="page" data-title="Health research">
   <h2 class="pt c-g"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M8 14h8"/></svg></i>Health research</h2>
-  <p class="key"><span class="mk">&#9679;</span> Resulted in a published or accepted paper &nbsp;&nbsp; <span class="mk">&#9675;</span> Paper in preparation &nbsp;&nbsp; No symbol: no paper yet. Click an underlined title to see its paper in <a href="#/publications">Publications</a>.</p>
+  <p class="key">A tag next to a title shows whether that work has led to a paper. Underlined titles open the paper in <a href="#/publications">Publications</a>.</p>
   <div id="s-research"></div>
 </main>
 
@@ -297,12 +312,12 @@ h1,h2,h3,.bar .me{font-weight:600!important;letter-spacing:-.015em}
   <h2 class="pt c-s"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></i>Publications</h2>
   <p>Full list on <a href="https://orcid.org/0009-0002-6812-4299">ORCID</a>.</p>
 
-  <div class="item" id="pub-hpv"><div class="when"><span class="mk">&#9679;</span> Published</div><div class="what"><div class="t"><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0360427">HPV Awareness, Vaccination, and Screening Disparities Among Bisexual-Identifying Populations: A Systematic Review</a></div><div class="o">PLOS ONE, 2026. Lawley Lab, UW School of Public Health. doi:10.1371/journal.pone.0360427</div><ul class="pb"><li>Systematic review of HPV awareness, vaccination, and screening disparities among bisexual-identifying populations</li><li>Database searches and eligibility screening across PubMed, CINAHL, and PsycINFO (PROSPERO CRD420251252015)</li></ul></div></div>
-  <div class="item" id="pub-lipidome"><div class="when"><span class="mk">&#9679;</span> Published</div><div class="what"><div class="t"><a href="https://www.sciencedirect.com/science/article/pii/S0002916526004740">Combined Fish Oil and Fermentable Fiber Supplementation Substantially Remodel the Circulating Lipidome in a Randomized Trial in Older Healthy Adults</a></div><div class="o"><i>The American Journal of Clinical Nutrition</i>, 2026, article 101665. Lampe Lab, Fred Hutchinson Cancer Center</div><p class="cite">Navarro SL, Levy L, Woods P, Ivanov IV, Moosavi D, Djkovic D, Partida-Aguilar M, Mullens DA, Fan YY, <b>Kusuma K</b>, Zhang Z, Randolph TW, Hullar MA, Raftery D, Chapkin RS, Lampe JW. Combined fish oil and fermentable fiber supplementation substantially remodel the circulating lipidome in a randomized trial in older healthy adults. <i>Am J Clin Nutr</i>. 2026:101665. doi:<a href="https://doi.org/10.1016/j.ajcnut.2026.101665">10.1016/j.ajcnut.2026.101665</a>. PMID: 43148836.</p><ul class="pb"><li>Randomized crossover trial of fish oil and fermentable fiber in older healthy adults, 107+ participants</li><li>Analysis of 1,444 lipids and 372 aqueous metabolites using linear mixed models, PCA, and LDA</li></ul></div></div>
-  <div class="item" id="pub-mortality"><div class="when"><span class="mk">&#9675;</span> In preparation</div><div class="what"><div class="t">Similar Post-Neonatal 3-Year Mortality Among Children With and Without Perinatal HIV Exposure</div><div class="o">Njuguna Lab, WACh. In prep, 2026</div><ul class="pb"><li>Compares 3-year post-neonatal mortality between children with and without perinatal HIV exposure</li><li>Data restructuring, cleaning, and validation in R for the cohort analysis</li></ul></div></div>
-  <div class="item" id="pub-biobigsmiles"><div class="when"><span class="mk">&#9675;</span> In progress</div><div class="what"><div class="t">BioBIGSMILES: A Line Notation for Polymers</div><div class="o">Karthikeya Kusuma (first author). Olsen Lab, MIT Chemical Engineering. In progress, 2026</div><ul class="pb"><li>Line notation extending BigSMILES to represent stochastic protein bioconjugate structures in a machine-readable form</li></ul></div></div>
-  <div class="item" id="pub-al"><div class="when"><span class="mk">&#9675;</span> In progress</div><div class="what"><div class="t">Al<sup>3+</sup> and Cl<sup>&minus;</sup> Ion Pairing in Water from Machine-Learned Interatomic Potentials (working title)</div><div class="o">Dinpajooh Group, Pacific Northwest National Laboratory. In progress, 2026</div><ul class="pb"><li>Potential of mean force for Al<sup>3+</sup> and Cl<sup>&minus;</sup> ion pairing in water using umbrella sampling and WHAM</li><li>MACE-Polar machine-learned interatomic potentials, benchmarked against a custom-trained model</li></ul></div></div>
-  <div class="item" id="pub-employment"><div class="when"><span class="mk">&#9675;</span> In progress</div><div class="what"><div class="t"><a href="employment-anxiety-study.pdf">Employment Status and General Anxiety Among Undergraduate Students: A Cross-Sectional Study</a></div><div class="o">UW School of Public Health. In progress, 2026</div><ul class="pb"><li>Cross-sectional survey of paid work hours and generalized anxiety (GAD-7) among UW undergraduates, n = 81</li><li>Crude and Mantel-Haenszel adjusted prevalence ratios stratified by socioeconomic status</li></ul></div></div>
+  <div class="item" id="pub-hpv"><div class="when">Published</div><div class="what"><div class="t"><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0360427">HPV Awareness, Vaccination, and Screening Disparities Among Bisexual-Identifying Populations: A Systematic Review</a></div><div class="o">PLOS ONE, 2026. Lawley Lab, UW School of Public Health. doi:10.1371/journal.pone.0360427</div><ul class="pb"><li>Systematic review of HPV awareness, vaccination, and screening disparities among bisexual-identifying populations</li><li>Database searches and eligibility screening across PubMed, CINAHL, and PsycINFO (PROSPERO CRD420251252015)</li></ul></div></div>
+  <div class="item" id="pub-lipidome"><div class="when">Published</div><div class="what"><div class="t"><a href="https://www.sciencedirect.com/science/article/pii/S0002916526004740">Combined Fish Oil and Fermentable Fiber Supplementation Substantially Remodel the Circulating Lipidome in a Randomized Trial in Older Healthy Adults</a></div><div class="o"><i>The American Journal of Clinical Nutrition</i>, 2026, article 101665. Lampe Lab, Fred Hutchinson Cancer Center</div><p class="cite">Navarro SL, Levy L, Woods P, Ivanov IV, Moosavi D, Djkovic D, Partida-Aguilar M, Mullens DA, Fan YY, <b>Kusuma K</b>, Zhang Z, Randolph TW, Hullar MA, Raftery D, Chapkin RS, Lampe JW. Combined fish oil and fermentable fiber supplementation substantially remodel the circulating lipidome in a randomized trial in older healthy adults. <i>Am J Clin Nutr</i>. 2026:101665. doi:<a href="https://doi.org/10.1016/j.ajcnut.2026.101665">10.1016/j.ajcnut.2026.101665</a>. PMID: 43148836.</p><ul class="pb"><li>Randomized crossover trial of fish oil and fermentable fiber in older healthy adults, 107+ participants</li><li>Analysis of 1,444 lipids and 372 aqueous metabolites using linear mixed models, PCA, and LDA</li></ul></div></div>
+  <div class="item" id="pub-mortality"><div class="when">In preparation</div><div class="what"><div class="t">Similar Post-Neonatal 3-Year Mortality Among Children With and Without Perinatal HIV Exposure</div><div class="o">Njuguna Lab, WACh. In prep, 2026</div><ul class="pb"><li>Compares 3-year post-neonatal mortality between children with and without perinatal HIV exposure</li><li>Data restructuring, cleaning, and validation in R for the cohort analysis</li></ul></div></div>
+  <div class="item" id="pub-biobigsmiles"><div class="when">In progress</div><div class="what"><div class="t">BioBIGSMILES: A Line Notation for Polymers</div><div class="o">Karthikeya Kusuma (first author). Olsen Lab, MIT Chemical Engineering. In progress, 2026</div><ul class="pb"><li>Line notation extending BigSMILES to represent stochastic protein bioconjugate structures in a machine-readable form</li></ul></div></div>
+  <div class="item" id="pub-al"><div class="when">In progress</div><div class="what"><div class="t">Al<sup>3+</sup> and Cl<sup>&minus;</sup> Ion Pairing in Water from Machine-Learned Interatomic Potentials (working title)</div><div class="o">Dinpajooh Group, Pacific Northwest National Laboratory. In progress, 2026</div><ul class="pb"><li>Potential of mean force for Al<sup>3+</sup> and Cl<sup>&minus;</sup> ion pairing in water using umbrella sampling and WHAM</li><li>MACE-Polar machine-learned interatomic potentials, benchmarked against a custom-trained model</li></ul></div></div>
+  <div class="item" id="pub-employment"><div class="when">In progress</div><div class="what"><div class="t"><a href="employment-anxiety-study.pdf">Employment Status and General Anxiety Among Undergraduate Students: A Cross-Sectional Study</a></div><div class="o">UW School of Public Health. In progress, 2026</div><ul class="pb"><li>Cross-sectional survey of paid work hours and generalized anxiety (GAD-7) among UW undergraduates, n = 81</li><li>Crude and Mantel-Haenszel adjusted prevalence ratios stratified by socioeconomic status</li></ul></div></div>
 
   <div class="sub2">Talks</div>
 
@@ -353,8 +368,8 @@ function title(e){
   return e.ref?'<a class="tl" href="#/publications/'+e.ref+'" title="Go to the publication">'+e.t+'</a>':e.t;
 }
 function mark(e){
-  if(e.pub==="pub") return ' <span class="mk" title="Resulted in a published or accepted paper">&#9679;</span>';
-  if(e.pub==="prep") return ' <span class="mk" title="Paper in preparation">&#9675;</span>';
+  if(e.pub==="pub") return ' <span class="ptag done">Published paper</span>';
+  if(e.pub==="prep") return ' <span class="ptag">Paper in progress</span>';
   return "";
 }
 function body(e){
@@ -383,7 +398,14 @@ function route(){
   if(el){el.classList.add("hit");el.scrollIntoView();}else{window.scrollTo(0,0);}
 }
 window.addEventListener("hashchange",route);
-route();
+/* on phones the name and site links scroll away and only the section tabs stay pinned */
+function pinTabs(){var b=document.querySelector(".bar"),t=b&&b.querySelector(".top");if(!t)return;
+  var h=window.matchMedia("(max-width:760px)").matches?t.offsetHeight+t.offsetTop:0;b.style.setProperty("--hide",h+"px");}
+window.addEventListener("resize",pinTabs);pinTabs();
+function showTab(){var a=document.querySelector('nav[aria-label="Experience"] a.on'),u=a&&a.closest("ul");if(!u)return;
+  u.scrollLeft=Math.max(0,a.parentNode.offsetLeft-(u.clientWidth-a.offsetWidth)/2);}
+window.addEventListener("hashchange",showTab);
+route();showTab();
 </script>
 </body>
 </html>
