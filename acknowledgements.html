@@ -156,22 +156,34 @@ figure.ackfig{float:right;width:220px;margin:4px 0 16px 28px}
 h1,h2,h3,.bar .me{font-weight:600!important;letter-spacing:-.015em}
 /* phones: every page link visible (no hidden sideways scroll), bigger tap targets */
 @media (max-width:760px){.bar{position:static}nav[aria-label="Site"]{flex-wrap:wrap!important;overflow:visible!important;gap:0 18px!important}nav[aria-label="Site"] a{display:inline-flex;align-items:center;min-height:38px;padding:6px 0 4px}.bar .me{white-space:nowrap}}
+
+/* shared header: the same row on every page (icons, name, then the site links on the right; links wrap under the name on phones) */
+.bar .top{display:flex;align-items:center;gap:4px 14px;min-height:56px;padding:6px 0}
+.bar nav.site{margin-left:auto;display:flex;flex-wrap:wrap;gap:0 20px;font-size:.92rem;padding:0;width:auto;position:static;overflow:visible}
+.bar nav.site a{display:inline-flex;align-items:center;min-height:40px;padding:0;border:0;color:#6b665d;text-decoration:none;font-weight:400;white-space:nowrap}
+.bar nav.site a:hover{color:#9c4a2f;text-decoration:none}
+.bar nav.site a.on{color:#1f1d1a;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px;text-decoration-color:#1f1d1a}
+@media(max-width:760px){.bar .top{flex-wrap:wrap;min-height:0;padding:8px 0 0}.bar .vr{display:none}.bar nav.site{margin:0;width:100%;gap:0 16px}.bar nav.site a{min-height:34px}}
+
+/* small labels in sentence case, and cards with an even border instead of a coloured bar down one side */
+.art .ty,.pubc .ty,.card .ty,.idx b,.sc .tag,.n2,.panel h2 small,.sub{text-transform:none;letter-spacing:0;font-weight:600;font-size:.84rem}
+.art,.pubc{border-left-width:1px;border-left-color:var(--line);border-radius:6px}
+.art:hover{border-color:#b9ae99}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="bar"><div class="wrap">
-  <div class="top"><div class="soc"><a href="https://github.com/karth-vader" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a><a href="https://linkedin.com/in/karthikeya-kusuma" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a><a href="https://orcid.org/0009-0002-6812-4299" aria-label="ORCID" title="ORCID"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8.5 10.5v6M12 10.5h2.2a3 3 0 0 1 0 6H12z"/><circle cx="8.5" cy="7.8" r=".6"/></svg></a><a href="mailto:karth@uw.edu" aria-label="Email" title="karth@uw.edu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M22 6l-10 7L2 6"/></svg></a></div><span class="vr"></span><a class="me" href="index.html">Karthikeya Kusuma</a></div>
-  <nav aria-label="Site"><a href="index.html">Home</a><a href="simple.html">Simple view</a><a href="showcase.html">Work Showcase</a><a href="Karthikeya_Kusuma_CV.pdf" target="_blank" rel="noopener">CV</a><a class="on" aria-current="page" href="acknowledgements.html">Acknowledgements</a></nav>
+  <div class="top"><div class="soc"><a href="https://github.com/karth-vader" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a><a href="https://linkedin.com/in/karthikeya-kusuma" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a><a href="https://orcid.org/0009-0002-6812-4299" aria-label="ORCID" title="ORCID"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8.5 10.5v6M12 10.5h2.2a3 3 0 0 1 0 6H12z"/><circle cx="8.5" cy="7.8" r=".6"/></svg></a><a href="mailto:karth@uw.edu" aria-label="Email" title="karth@uw.edu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M22 6l-10 7L2 6"/></svg></a></div><span class="vr"></span><a class="me" href="index.html">Karthikeya Kusuma</a><nav class="site" aria-label="Site"><a href="index.html">Home</a><a href="simple.html">Simple view</a><a href="showcase.html">Work Showcase</a><a href="Karthikeya_Kusuma_CV.pdf" target="_blank" rel="noopener">CV</a><a class="on" aria-current="page" href="acknowledgements.html">Acknowledgements</a></nav></div>
 </div></div>
 <div class="wrap">
 <main id="main">
 <div class="ack">
 <h1>Acknowledgements and Copyright</h1>
-<figure class="ackfig"><img src="portfolio/street-medicine/t/page-01.jpg" alt="Cover of the University District Resource Guide, with purple title text over a light map of the University District and the U-District Street Medicine logo" width="420" height="420" loading="lazy"><figcaption>The University District Resource Guide, made together with the U-District Street Medicine education team. Almost nothing on this site was done alone.</figcaption></figure>
 <p class="lead">Every role on this site came with people who taught me, trusted me with real work, and made time for my questions. Thank you.</p>
 
 <h2>Looking back</h2>
+<figure class="ackfig"><img src="portfolio/street-medicine/t/page-01.jpg" alt="Cover of the University District Resource Guide, with purple title text over a light map of the University District and the U-District Street Medicine logo" width="420" height="420" loading="lazy"><figcaption>The University District Resource Guide, made together with the U-District Street Medicine education team. Almost nothing on this site was done alone.</figcaption></figure>
 <p>When I started at the University of Washington, I thought of health mostly as something that happens inside a clinic or a lab. The UW School of Public Health changed that. My professors and classmates in the Public-Global Health major pushed me to ask who a study counts, who a program reaches, and who gets left out, and those questions now shape how I approach every project on this site, from a lipid analysis to a resource guide handed out on the street.</p>
 <p>I am grateful to the faculty who gave me room to follow my curiosity across fields, to the mentors who let an undergraduate do real work, and to my family and friends who supported me through all of it. This portfolio is a record of what I have learned, but it is just as much a record of the people who taught me. I hope to carry their example into whatever comes next, and into the communities I will serve.</p>
 
