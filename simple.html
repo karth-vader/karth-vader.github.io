@@ -238,6 +238,19 @@ nav[aria-label="Experience"] a{padding:12px 8px 10px;min-height:44px}
 .item[id]{scroll-margin-top:70px}
 .t .ptag{display:table;margin:6px 0 2px}
 }
+
+/* shared header: the same row on every page (icons, name, then the site links on the right; links wrap under the name on phones) */
+.bar .top{display:flex;align-items:center;gap:4px 14px;min-height:56px;padding:6px 0}
+.bar nav.site{margin-left:auto;display:flex;flex-wrap:wrap;gap:0 20px;font-size:.92rem;padding:0;width:auto;position:static;overflow:visible}
+.bar nav.site a{display:inline-flex;align-items:center;min-height:40px;padding:0;border:0;color:#6b665d;text-decoration:none;font-weight:400;white-space:nowrap}
+.bar nav.site a:hover{color:#9c4a2f;text-decoration:none}
+.bar nav.site a.on{color:#1f1d1a;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px;text-decoration-color:#1f1d1a}
+@media(max-width:760px){.bar .top{flex-wrap:wrap;min-height:0;padding:8px 0 0}.bar .vr{display:none}.bar nav.site{margin:0;width:100%;gap:0 16px}.bar nav.site a{min-height:34px}}
+
+/* small labels in sentence case, and cards with an even border instead of a coloured bar down one side */
+.art .ty,.pubc .ty,.card .ty,.idx b,.sc .tag,.n2,.panel h2 small,.sub{text-transform:none;letter-spacing:0;font-weight:600;font-size:.84rem}
+.art,.pubc{border-left-width:1px;border-left-color:var(--line);border-radius:6px}
+.art:hover{border-color:#b9ae99}
 </style>
 </head>
 <body>
@@ -261,9 +274,8 @@ nav[aria-label="Experience"] a{padding:12px 8px 10px;min-height:44px}
   <div class="hero"><div class="txt">
   <h1>Karthikeya Kusuma <span class="pron">(he/him)</span></h1>
   <p class="o">B.S. in Public-Global Health and B.S. in Biochemistry, University of Washington, Class of 2028. Minors in Statistics and Applied Mathematics.</p>
-  </div><figure class="portrait" hidden><img src="img/headshot.jpg" alt="Portrait of Karthikeya Kusuma" onload="this.parentNode.hidden=false" onerror="this.parentNode.remove()"></figure></div>
-
   <p class="links"><a href="showcase.html">Work Showcase</a><span class="dot">&middot;</span><a href="index.html">Interactive portfolio</a><span class="dot">&middot;</span><a href="Karthikeya_Kusuma_CV.pdf" target="_blank" rel="noopener">CV</a> <span class="muted">(PDF, updated December 2026)</span></p>
+  </div><figure class="portrait" hidden><img src="img/headshot.jpg" alt="Portrait of Karthikeya Kusuma" onload="this.parentNode.hidden=false" onerror="this.parentNode.remove()"></figure></div>
 
   <div class="sub2" id="about">About me</div>
   <p style="margin-top:14px">I am an undergraduate at the University of Washington studying Public-Global Health and Biochemistry, with minors in Statistics and Applied Mathematics. I am drawn to the places where lab science, data, and patient care meet, and most of what I do sits somewhere along that line.</p>
