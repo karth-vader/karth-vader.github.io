@@ -155,7 +155,7 @@ var ALCHEMY = {
   "edu-uw": {t:"University of Washington, Seattle", o:"B.S. in Public-Global Health and B.S. Biochemistry; Minors in Statistics and Applied Mathematics", d:"2025 – 2028",
    b:["Coursework: Biochemistry, Physical Chemistry, Advanced Bio-Organic Chemistry, Organic Chemistry, General Chemistry, General Biology, Calculus-Based Physics, Biostatistics, Graduate Global Health, Graduate Chemistry and Materials Science"]},
 
-  "pub-hpv": {t:"Prevalence of Human Papillomavirus and HPV Vaccination Among Cisgender Bisexual Women: Protocol for a Systematic Review and Meta-Analysis", o:"PLOS ONE, 2026. Lawley Lab, UW School of Public Health", d:"Published",
+  "pub-hpv": {t:"Prevalence of Human Papillomavirus and HPV Vaccination Among Cisgender Bisexual Women: Protocol for a Systematic Review and Meta-Analysis", o:"PLOS ONE, 2026. Lawley Lab, UW School of Public Health. doi:10.1371/journal.pone.0360427", d:"Published",
    href:"https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0360427", hl:"Read the paper"},
   "pub-lipidome": {t:"Combined Fish Oil and Fermentable Fiber Supplementation Substantially Remodel the Circulating Lipidome in a Randomized Trial in Older Healthy Adults", o:"The American Journal of Clinical Nutrition, 2026, article 101665. Lampe Lab, Fred Hutchinson Cancer Center", d:"Published", page:"#/publications"},
   "pub-mortality": {t:"Similar Post-Neonatal 3-Year Mortality Among Children With and Without Perinatal HIV Exposure", o:"Njuguna Lab, WACh", d:"In preparation", page:"#/publications"},
