@@ -76,9 +76,9 @@ var P = [
  {c:"computation",g:"https://github.com/karth-vader/ethanol-forcefield-comparison",t:"Machine-Learned Interatomic Potentials for Molecular Dynamics",k:"Python, JAX, PyTorch, NequIP",b:[
   "Built a molecular dynamics pipeline from NumPy to JAX, benchmarking classical, Behler-Parrinello neural network, and NequIP (E(3)-equivariant GNN) force fields on DFT-quality rMD17 data, cutting force error 16× (11.89 → 0.73 kcal/mol/Å) with the equivariant model",
   "Re-architected the velocity-Verlet engine with JIT-compiled JAX force evaluation for a ~100× speedup, and validated all three force fields via 20,000-step, 300K NVT trajectories against DFT bond-length distributions"]},
- {c:"computation",t:"Hydrogel Polymer Inverse Design via Conditional VAE",k:"Python, PyTorch",b:[
+ {c:"computation",g:"https://github.com/karth-vader/multi_objective_material_profiler",t:"Hydrogel Polymer Inverse Design via Conditional VAE",k:"Python, PyTorch",b:[
   "Developed a Conditional VAE for inverse design of conducting, biocompatible hydrogels for neural interfaces, mapping target properties to molecular structures using SELFIES representations and Fourier Neural Operator layers",
-  "Applied Kendall uncertainty weighting to balance five competing property targets: conductivity, elastic modulus, glass transition temperature, cytotoxicity, and degradability"]},
+  "Applied Kendall uncertainty weighting to balance five competing property targets: conductivity, elastic modulus, glass transition temperature, cytotoxicity, and degradability; proof of concept on synthetic data"]},
  {c:"computation",g:"https://github.com/karth-vader/ProteinCage",t:"ProteinCage: Symmetric Self-Assembling Nanocages",k:"Python, ProteinMPNN, ESMFold",b:[
   "Built a pipeline for symmetric self-assembling protein nanocages, using procedural geometry to generate scaffolds, ProteinMPNN for sequence design, and ESMFold for structure validation"]},
  {c:"computation",t:"Lattice Boltzmann Fluid Simulation: Cylinder Wake",k:"Python, NumPy, Pillow",b:[
